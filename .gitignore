@@ -1,3 +1,4 @@
 node_modules/
 .DS_Store
 _stats-worker/.wrangler/
+_backup/

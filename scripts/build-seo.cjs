@@ -10,7 +10,7 @@ const repo = cfg.basePath ? path.resolve(root, '..') : root;  // folder served a
 const BASE = cfg.basePath;                             // '' when the site is served at the domain root
 const ORIGIN = cfg.siteUrl;                            // e.g. https://nomorenarrowroom.com
 const abs = p => ORIGIN + p;
-const ASSET_V = '20261123detail';
+const ASSET_V = '20261209ux';
 
 const CITIES = [
   {slug: 'fukuoka', name: '후쿠오카', en: 'FUKUOKA', file: 'fukuoka.html', data: 'data/hotels.js',
@@ -229,7 +229,7 @@ function shell({head, current, body}) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   ${head}
-  <link rel="stylesheet" href="${BASE}/assets/site.css?v=20261122app">
+  <link rel="stylesheet" href="${BASE}/assets/site.css?v=20261209ux">
   <link rel="stylesheet" href="${BASE}/assets/seo.css?v=${ASSET_V}">
 </head>
 <body class="seo-page">
@@ -238,7 +238,7 @@ function shell({head, current, body}) {
   <main class="wrap seo-main" id="content">
 ${body}
     <p class="affiliate-note"><b>제휴 안내</b> · 일부 예약 링크는 제휴 링크입니다. 해당 링크를 통해 예약이 이루어지면 운영자에게 수수료가 지급됩니다.</p>
-    <footer><p>객실 면적과 대욕장 정보는 호텔 공식 자료를 우선해 확인합니다. 기본 객실 면적은 2인 투숙 가능한 기본 객실 중 확인된 가장 작은 방 기준이며, 요금은 날짜와 예약 조건에 따라 달라집니다.</p><span>NoMoreNarrowRoom</span></footer>
+    <footer><p>객실 면적과 대욕장 정보는 호텔 공식 자료를 우선해 확인합니다. 기본 객실 면적은 2인 투숙 가능한 기본 객실 중 확인된 가장 작은 방 기준이며, 요금은 날짜와 예약 조건에 따라 달라집니다. <a href="${BASE}/guide/room-terms/">침대 사이즈·객실 용어</a></p><span>NoMoreNarrowRoom</span></footer>
   </main>
 </body>
 </html>
@@ -249,13 +249,21 @@ const crumbLd = items => ({'@context': 'https://schema.org', '@type': 'Breadcrum
 const faqHtml = faqs => `<section class="faq" aria-labelledby="faqTitle"><h2 id="faqTitle">자주 묻는 질문</h2>${faqs.map(f => `<details><summary><h3>${esc(f.q)}</h3></summary><p>${esc(f.a)}</p></details>`).join('')}</section>`;
 const faqLd = faqs => ({'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}}))});
 const webPageLd = (name, desc, url, updated) => ({'@context': 'https://schema.org', '@type': 'WebPage', name, description: desc, url: abs(url), inLanguage: 'ko-KR', dateModified: updated, isPartOf: {'@type': 'WebSite', name: cfg.siteName, url: abs(BASE + '/')}});
-const tripLink = h => h.tripUrl ? `<a class="booking-link" href="${esc(h.tripUrl)}" target="_blank" rel="sponsored noopener">트립닷컴에서 가격 보기 <span aria-hidden="true">↗</span></a>` : '';
+// 한국어 조사: 이름 끝 글자의 받침을 보고 은/는·이/가·을/를을 고른다(숫자·영문은 읽는 소리로 대강 판단).
+const hasBatchim = w => { const s = String(w).trim(); const ch = s[s.length - 1] || ''; const c = ch.charCodeAt(0); if (c >= 0xAC00 && c <= 0xD7A3) return (c - 0xAC00) % 28 !== 0; if (/[0-9]/.test(ch)) return /[013678]/.test(ch); if (/[a-z]/i.test(ch)) return /[lmnr]/i.test(ch); return false; };
+const jo = (w, a, b) => `${w}${hasBatchim(w) ? a : b}`;
+const tripLink = h => h.tripUrl ? `<a class="booking-link" href="${esc(h.tripUrl)}" data-track="${esc(h.name)}" target="_blank" rel="sponsored noopener">트립닷컴에서 가격 보기 <span aria-hidden="true">↗</span></a>` : '';
 
 // Ranked hotel cards used on every landing page. Each name links to its own hotel page.
 function hotelCards(list, pax = 2) {
+  // 목록 한 줄 = 이름 / 면적·객실·대욕장·가까운 역 / 예약 버튼 하나. 상세 내용은 호텔 페이지(이름 링크)에서 본다.
   return `<ol class="rank-list">${list.map((h, i) => {
     const s = bathStatus(h);
-    return `<li class="rank-item"><span class="rank-no">${i + 1}</span><div class="rank-body"><h3><a href="${hotelUrl(h)}">${esc(h.name)}</a></h3><p class="rank-meta"><b>${esc(pax === 2 ? sizeText(h) : paxSizeText(h, pax))}</b> ${esc(pax === 2 ? roomFeel(h.minRoom2Pax) : `${pax}인 객실 · 2인 기본 객실 ${sizeText(h)}`)} · <span class="bath-${s}">${s === 'yes' ? '♨ ' : ''}${esc(s === 'yes' ? h.bathLabel : bathText(h))}</span> · ${esc(h.area)}${h.community ? ` · 후기 언급 ${h.community.mentions}건` : ''}</p><p class="rank-note">${esc((pax === 2 ? h.roomType : paxRoom(h, pax)) || h.roomType)} 기준${isBoilerplate(h.reviewNote) ? '' : ` · ${esc(h.reviewNote)}`}</p></div><div class="rank-actions"><a class="detail-link" href="${hotelUrl(h)}">방 크기 자세히</a>${tripLink(h)}</div></li>`;
+    const room = (pax === 2 ? h.roomType : paxRoom(h, pax)) || h.roomType;
+    const st = h.details && h.details.access && h.details.access[0];
+    const where = st ? `${st.station} ${st.min === 0 ? '직결' : `도보 ${st.min}분`}` : h.area;
+    const bath = s === 'yes' ? `♨ ${h.bathFeatures && h.bathFeatures.onsen ? '온천 대욕장' : '대욕장'}` : bathText(h);
+    return `<li class="rank-item"><span class="rank-no">${i + 1}</span><div class="rank-body"><h3><a href="${hotelUrl(h)}">${esc(h.name)}</a></h3><p class="rank-meta"><b>${esc(pax === 2 ? sizeText(h) : paxSizeText(h, pax))}</b> ${esc(room)} · <span class="bath-${s}">${esc(bath)}</span> · ${esc(where)}</p>${isBoilerplate(h.reviewNote) ? '' : `<p class="rank-note">${esc(h.reviewNote)}</p>`}</div><div class="rank-actions">${tripLink(h)}</div></li>`;
   }).join('')}</ol>`;
 }
 const itemListLd = (name, list) => ({'@context': 'https://schema.org', '@type': 'ItemList', name, numberOfItems: list.length, itemListElement: list.map((h, i) => ({'@type': 'ListItem', position: i + 1, name: h.name, url: abs(hotelUrl(h))}))});
@@ -287,7 +295,7 @@ function landing({c, hotels, kind, area, feature, pax}) {
     const P = PAX[pax], pmed = median(hotels.map(h => paxSize(h, pax)));
     kw = `${c.name} ${P.kw}`; url = paxUrl(c, pax); sorted = [...hotels].sort(byPaxGroup(pax)); imgName = `${c.slug}-${P.slug}`;
     const gc = g => hotels.filter(h => paxGroup(h, pax) === g).length;
-    intro = `${c.name}에서 성인 ${pax}명이 한 방에 묵을 수 있는 호텔·숙소 ${n}곳입니다. ${pax === 3 ? `처음부터 3인용인 트리플룸·화양실(침대 3개)이 있는 곳 ${gc('dedicated')}곳, 트윈·더블에 엑스트라 베드나 소파베드를 넣는 곳 ${gc('extra')}곳` : `침대 4개·화양실·패밀리룸처럼 처음부터 4인용 객실이 있는 곳 ${gc('dedicated')}곳, 트리플·트윈에 추가 침대를 넣는 곳 ${gc('extra')}곳`}${gc('suite') ? `, ${SUITE}㎡ 이상 넓은 객실 ${gc('suite')}곳` : ''}으로 나눠 ${pax}인 객실 면적이 넓은 순서로 정리했습니다. 대욕장이 있는 곳은 ${baths}곳이고, ${pax}인 객실 면적 중앙값은 ${pmed ?? '-'}㎡입니다.`;
+    intro = `성인 ${pax}명이 한 방에 묵을 수 있는 ${c.name} 숙소 ${n}곳입니다. ${pax === 3 ? '트리플룸·화양실' : '4인용 객실'} ${gc('dedicated')}곳, ${pax === 3 ? '트윈+엑스트라 베드' : '추가 침대 객실'} ${gc('extra')}곳${gc('suite') ? `, ${SUITE}㎡ 이상 ${gc('suite')}곳` : ''}이고 대욕장 있는 곳은 ${baths}곳, ${pax}인 객실 면적 중앙값은 ${pmed ?? '-'}㎡입니다.`;
     guide = `${pax}인 가능 여부는 일본 현지 예약 사이트에서 성인 ${pax}명으로 검색했을 때 예약 플랜이 있는지로 확인했고, 면적은 그 플랜에 나오는 객실 중 가장 작은 방 기준입니다. 트윈에 추가 침대나 소파베드를 넣는 객실도 포함되니, 침대 구성과 ${pax}인 요금은 예약 화면에서 다시 확인하세요. 트리플룸이 없는 호텔은 방 2개로 나누는 것이 낫습니다.`;
   } else if (kind === 'family') {
     kw = `${c.name} 가족 숙소`; url = familyUrl(c); imgName = `${c.slug}-family`;
@@ -344,7 +352,7 @@ function landing({c, hotels, kind, area, feature, pax}) {
     top && {q: `${kw} 중 방이 가장 넓은 곳은 어디인가요?`, a: `이 목록에서 2인 기본 객실이 가장 넓은 곳은 ${top.name}(${top.minRoom2Pax}㎡, ${top.roomType})입니다. ${top.bath === true ? `대욕장도 있습니다(${top.bathLabel}).` : `대욕장 정보: ${bathText(top)}.`}`},
     {q: `${kw} 중 ${LARGE}㎡ 이상인 곳은 몇 곳인가요?`, a: `${n}곳 중 ${large}곳입니다${large ? `: ${sorted.filter(h => h.minRoom2Pax >= LARGE).slice(0, 6).map(h => `${h.name}(${h.minRoom2Pax}㎡)`).join(', ')}${large > 6 ? ' 등' : ''}.` : '.'}`},
     !['bath', 'feature'].includes(kind) && {q: `${kw} 중 대욕장이 있는 곳은?`, a: baths ? `${sorted.filter(h => h.bath === true).map(h => h.name).join(', ')}입니다.` : '이 목록에는 대욕장이 확인된 호텔이 없습니다.'},
-    kind === 'feature' && ['onsen', 'rotenburo', 'sauna'].filter(k => k !== feature).map(k => ({q: `${kw} 중 ${FEATURES[k].ko}도 있는 곳은?`, a: hotels.some(h => hasFeature(h, k)) ? `${sorted.filter(h => hasFeature(h, k)).map(h => h.name).join(', ')}입니다.` : `이 목록에는 ${FEATURES[k].ko}이 확인된 호텔이 없습니다.`})),
+    kind === 'feature' && ['onsen', 'rotenburo', 'sauna'].filter(k => k !== feature).map(k => ({q: `${kw} 중 ${FEATURES[k].ko}도 있는 곳은?`, a: hotels.some(h => hasFeature(h, k)) ? `${sorted.filter(h => hasFeature(h, k)).map(h => h.name).join(', ')}입니다.` : `이 목록에는 ${jo(FEATURES[k].ko, '이', '가')} 확인된 호텔이 없습니다.`})),
     {q: '기본 객실 면적은 어떤 기준인가요?', a: '2인이 투숙할 수 있는 기본 객실 중 호텔 공식 자료 등으로 확인된 가장 작은 방의 면적입니다. 상위 객실은 더 넓을 수 있습니다.'},
     ['bath', 'feature'].includes(kind) && {q: `${kw} 중 3인·4인이 한 방에 묵을 수 있는 곳은?`, a: `${n}곳 중 3인 플랜이 있는 곳은 ${hotels.filter(h => h.pax3).length}곳, 4인은 ${hotels.filter(h => h.pax4).length}곳입니다${hotels.some(h => h.pax3) ? `. 3인 객실이 넓은 순으로 ${[...hotels].filter(h => h.pax3).sort(byPax(3)).slice(0, 5).map(h => `${h.name}(${paxSizeText(h, 3)})`).join(', ')}${hotels.filter(h => h.pax3).length > 5 ? ' 등' : ''}` : ''}.`},
     ['bath', 'feature'].includes(kind) && {q: '대욕장은 어떻게 이용하나요? 옷·수건·문신은요?', a: BATH_HOWTO},
@@ -360,7 +368,6 @@ function landing({c, hotels, kind, area, feature, pax}) {
       <h1>${esc(kw)} 추천 ${n}곳</h1>
       <p class="lead">${esc(intro)}</p>
       <p class="updated">정보 확인 ${esc(updated)} · 호텔 공식 자료 우선</p>
-      <img class="seo-card" src="${img}" width="1200" height="630" alt="${esc(kw)} ${n}곳 방 크기·대욕장 비교">
     </section>
     <section aria-labelledby="listTitle"><h2 id="listTitle">${esc(kw)} ${kind === 'area' ? '목록' : kind === 'pax' ? '객실 유형별 목록' : kind === 'family' ? '인원별 목록' : ['bath', 'feature'].includes(kind) ? '후기 언급 많은 순' : '방 넓은 순'}</h2>${kind === 'pax' ? groupedCards(sorted, pax) : kind === 'family' ? `${sorted.some(h => h.pax4) ? `<h3 class="group-title">4인 가족이 한 방에 <small>${sorted.filter(h => h.pax4).length}곳</small></h3>${hotelCards(sorted.filter(h => h.pax4), 4)}` : ''}${sorted.some(h => !h.pax4) ? `<h3 class="group-title">3인 가족까지 <small>${sorted.filter(h => !h.pax4).length}곳</small></h3>${hotelCards(sorted.filter(h => !h.pax4), 3)}` : ''}` : hotelCards(sorted, 2)}</section>
     ${kind === 'pax' ? areaSections(c, sorted, pax) : kind === 'family' ? areaSections(c, sorted.filter(h => h.pax4), 4) : ''}
@@ -408,7 +415,7 @@ function hotelPage(h, c, cityHotels) {
   const lines = [];
   if (num(h.minRoom2Pax)) {
     lines.push(`${h.name}의 2인 기본 객실은 ${h.roomType} ${h.minRoom2Pax}㎡로, ${roomFeel(h.minRoom2Pax)} 수준입니다.`);
-    if (med != null && rank) lines.push(`NoMoreNarrowRoom에서 비교하는 ${c.name} 호텔 ${sized.length}곳 중 기본 객실 면적이 ${rank}번째로 넓고, ${c.name} 중앙값(${med}㎡)보다 ${Math.abs(Math.round((h.minRoom2Pax - med) * 10) / 10)}㎡ ${h.minRoom2Pax >= med ? '넓습니다' : '좁습니다'}.`);
+    if (med != null && rank) lines.push(`NoMoreNarrowRoom에서 비교하는 ${c.name} 호텔 ${sized.length}곳 중 기본 객실 면적이 ${rank}번째로 넓고, ${c.name} 중앙값(${med}㎡)${Math.round((h.minRoom2Pax - med) * 10) === 0 ? '과 같습니다' : `보다 ${Math.abs(Math.round((h.minRoom2Pax - med) * 10) / 10)}㎡ ${h.minRoom2Pax > med ? '넓습니다' : '좁습니다'}`}.`);
     if (areaHotels.length > 1 && areaRank) lines.push(`${h.area} 지역 ${areaHotels.length}곳 중에서는 ${areaRank}번째로 넓습니다.`);
   } else lines.push(`${h.name}의 기본 객실 면적은 아직 공식 자료로 확인 중입니다.`);
   if (s === 'yes' && h.bathFeatures) { const yes = ['onsen', 'rotenburo', 'sauna'].filter(k => h.bathFeatures[k]).map(k => FEATURES[k].ko), no = ['onsen', 'rotenburo', 'sauna'].filter(k => !h.bathFeatures[k]).map(k => FEATURES[k].ko); lines.push(!yes.length ? '대욕장은 실내탕만 있고, 천연온천·노천탕·사우나 시설은 없습니다.' : !no.length ? `대욕장에는 ${yes.join('·')} 시설이 모두 있습니다.` : `대욕장에는 ${yes.join('·')} 시설이 있고, ${no.join('·')} 시설은 없습니다.`); }
@@ -424,12 +431,12 @@ function hotelPage(h, c, cityHotels) {
     {q: `${h.name} 방 크기는 몇 ㎡인가요?`, a: num(h.minRoom2Pax) ? `2인 기본 객실(${h.roomType}) 기준 ${h.minRoom2Pax}㎡입니다. 상위 객실은 더 넓을 수 있습니다.` : '기본 객실 면적은 확인 중입니다.'},
     {q: `${h.name}에 대욕장이 있나요?`, a: s === 'yes' ? `네, 있습니다(${h.bathLabel}).` : s === 'no' ? '대욕장은 없습니다.' : '대욕장 여부는 확인 중입니다.'},
     s === 'yes' && h.bathFeatures && {q: `${h.name} 대욕장에 온천이나 노천탕, 사우나가 있나요?`, a: `${featureText(h)}입니다.`},
-    {q: `${h.name}은 어느 지역에 있나요?`, a: `${c.name} ${h.area} 지역에 있습니다. 같은 지역 호텔 ${areaHotels.length}곳과 비교할 수 있습니다.`},
+    {q: `${jo(h.name, '은', '는')} 어느 지역에 있나요?`, a: `${c.name} ${h.area} 지역에 있습니다. 같은 지역 호텔 ${areaHotels.length}곳과 비교할 수 있습니다.`},
     (h.pax3 !== undefined || h.pax4 !== undefined) && {q: `${h.name}에 3명이나 4명이 한 방에 묵을 수 있나요?`, a: `${paxText(h, 3)}, ${paxText(h, 4)}입니다. ${h.pax3 || h.pax4 ? '침대 구성과 인원별 요금은 예약 화면에서 확인하세요.' : '2인 객실 2개로 나누어 예약하는 것이 일반적입니다.'}`},
     {q: `${h.name} 객실 유형은 어떤 차이가 있나요?`, a: `2인 기본 객실은 ${h.roomType} ${sizeText(h)}입니다.${h.pax3 ? ` 3인은 ${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)},` : ' 3인 플랜은 없고,'}${h.pax4 ? ` 4인은 ${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}입니다.` : ' 4인 플랜은 없습니다.'} 상위 객실은 더 넓고, 요금 차이와 침대 구성은 예약 화면에서 확인하세요.`},
     h.details && h.details.access && h.details.access.length && {q: `${h.name}에서 가장 가까운 역은 어디인가요?`, a: `${accessText(h.details)}입니다.${h.details.conbini ? ' 도보 5분 안에 편의점도 있습니다.' : ''}`},
-    h.details && h.details.amenities && h.details.amenities.yes.length && {q: `${h.name}에 잠옷이나 칫솔 같은 비품이 있나요?`, a: `객실 비품으로 ${h.details.amenities.yes.slice(0, 8).join(', ')}${h.details.amenities.yes.length > 8 ? ' 등' : ''}이 있습니다.${h.details.amenities.no.length ? ` ${h.details.amenities.no.join(', ')}은 없습니다.` : ''}`},
-    h.details && h.details.rooms && h.details.rooms.total && {q: `${h.name}은 객실이 몇 개인가요?`, a: `전체 ${h.details.rooms.total}실입니다${h.details.roomMix && h.details.roomMix.length ? `: ${h.details.roomMix.map(r => `${r.type} ${r.count}실${r.size ? `(${r.size}㎡)` : ''}`).join(', ')}` : ''}.`},
+    h.details && h.details.amenities && h.details.amenities.yes.length && {q: `${h.name}에 잠옷이나 칫솔 같은 비품이 있나요?`, a: `객실 비품으로 ${jo(h.details.amenities.yes.slice(0, 8).join(', ') + (h.details.amenities.yes.length > 8 ? ' 등' : ''), '이', '가')} 있습니다.${h.details.amenities.no.length ? ` ${jo(h.details.amenities.no.join(', '), '은', '는')} 없습니다.` : ''}`},
+    h.details && h.details.rooms && h.details.rooms.total && {q: `${jo(h.name, '은', '는')} 객실이 몇 개인가요?`, a: `전체 ${h.details.rooms.total}실입니다${h.details.roomMix && h.details.roomMix.length ? `: ${h.details.roomMix.map(r => `${r.type} ${r.count}실${r.size ? `(${r.size}㎡)` : ''}`).join(', ')}` : ''}.`},
     s === 'yes' && {q: `${h.name} 대욕장 이용 시간과 조건은?`, a: `${/유료|전용|회원|세 이상/.test(h.bathLabel || '') ? `이 호텔은 '${h.bathLabel}' 조건이 있습니다. ` : '투숙객은 무료로 이용합니다. '}${h.details && h.details.bathHours ? `이용 시간은 ${h.details.bathHours.join(', ')}입니다.${h.details.bathRules && h.details.bathRules.length ? ` ${h.details.bathRules.join(', ')}.` : ''}` : '일본 도심 호텔 대욕장은 보통 15시부터 다음 날 10시 전후까지 열고 심야 청소 시간에는 닫으며, 문신이 있으면 입장이 제한될 수 있습니다.'} 시간은 바뀔 수 있으니 체크인 때 안내문을 확인하세요.`},
     h.community && {q: `${h.name} 대욕장, 한국 여행자 후기에서 많이 언급되나요?`, a: `한국 여행자 커뮤니티 게시글(2023년 1월~2026년 10월) ${h.community.mentions}건이 이 호텔의 대욕장을 언급해, ${c.name} 대욕장 호텔 중 ${h.community.rank}위입니다. 자주 나온 평가는 '${h.community.summary}'입니다.`},
   ].filter(Boolean);
@@ -448,6 +455,7 @@ function hotelPage(h, c, cityHotels) {
       <p class="eyebrow">${c.en} · ${esc(h.area)}</p>
       <h1>${esc(h.name)} 방 크기 · ${esc(roomWordText)} · 대욕장</h1>
       <div class="hotel-facts"><div><span>2인 기본 객실</span><strong>${esc(sizeText(h))}</strong><small>${esc(roomFeel(h.minRoom2Pax))}</small></div><div><span>대욕장</span><strong class="bath-${s}">${s === 'yes' ? '♨ 있음' : s === 'no' ? '없음' : '확인 필요'}</strong><small>${esc(s === 'yes' ? h.bathLabel : '')}</small></div><div><span>지역</span><strong>${esc(h.area)}</strong><small>${esc(c.name)}</small></div></div>
+      <div class="hotel-cta">${num(h.minRoom2Pax) ? `<a class="simulation-link" href="${BASE}/simulator.html?area=${h.minRoom2Pax}">이 방(${h.minRoom2Pax}㎡)에 내 짐 3D로 넣어보기</a>` : ''}${tripLink(h)}</div>
       <div class="hotel-text">${lines.map(l => `<p>${esc(l)}</p>`).join('')}</div>
       <h2>${esc(h.name)} 객실 타입별 크기</h2>
       <table class="room-table"><thead><tr><th>투숙 인원</th><th>객실 타입</th><th>면적</th><th>메모</th></tr></thead><tbody>
@@ -455,12 +463,10 @@ function hotelPage(h, c, cityHotels) {
         <tr><td>3인</td><td>${esc(h.pax3 ? paxRoom(h, 3) || '3인 객실' : h.pax3 === false ? '3인 플랜 없음' : '확인 중')}</td><td>${esc(h.pax3 ? paxSizeText(h, 3) : '-')}</td><td>${esc(h.pax3 ? (/트윈|더블|퀸|킹/.test(paxRoom(h, 3) || '') ? '기존 침대에 추가 침대·소파베드' : '처음부터 3인 기준 객실') : '2인 객실 2개로 나누어 예약')}</td></tr>
         <tr><td>4인</td><td>${esc(h.pax4 ? paxRoom(h, 4) || '4인 객실' : h.pax4 === false ? '4인 플랜 없음' : '확인 중')}</td><td>${esc(h.pax4 ? paxSizeText(h, 4) : '-')}</td><td>${esc(h.pax4 ? (/화양실|패밀리|스위트/.test(paxRoom(h, 4) || '') ? '가족 단위에 맞는 넓은 객실' : '4인 기준 객실') : '2인 객실 2개로 나누어 예약')}</td></tr>
       </tbody></table>
-      <p class="room-note">${esc(roomWords.length ? `${roomWords.join(', ')} 객실이 확인됐습니다. ` : '')}면적은 각 인원으로 예약할 수 있는 객실 중 가장 작은 방 기준이며, 같은 타입이라도 층·전망에 따라 면적이 다를 수 있습니다.</p>
+      <p class="room-note">${esc(roomWords.length ? `${roomWords.join(', ')} 객실이 확인됐습니다. ` : '')}면적은 각 인원으로 예약할 수 있는 객실 중 가장 작은 방 기준이며, 같은 타입이라도 층·전망에 따라 면적이 다를 수 있습니다. <a href="${BASE}/guide/room-terms/">더블·퀸·트윈·엑스트라 베드 뜻 보기 →</a></p>
       ${dx.facts || ''}
       ${dx.bath || ''}
       ${dx.am || ''}
-      <div class="hotel-cta">${num(h.minRoom2Pax) ? `<a class="simulation-link" href="${BASE}/simulator.html?area=${h.minRoom2Pax}">이 방(${h.minRoom2Pax}㎡)에 내 짐 3D로 넣어보기</a>` : ''}${tripLink(h)}</div>
-      <img class="seo-card" src="${img}" width="1200" height="630" alt="${esc(h.name)} 방 크기 ${esc(sizeText(h))} ${esc(bathText(h))}">
       <h2>확인한 정보</h2>
       <dl class="fact-table"><div><dt>확인 객실 타입</dt><dd>${esc(h.roomType)}</dd></div><div><dt>기본 객실 면적</dt><dd>${esc(sizeText(h))}</dd></div><div><dt>대욕장 / 온욕시설</dt><dd>${esc(h.bathLabel)}</dd></div>${s === 'yes' && h.bathFeatures ? `<div><dt>온천·노천탕·사우나</dt><dd>${esc(featureText(h))}</dd></div>` : ''}${h.pax3 !== undefined || h.pax4 !== undefined ? `<div><dt>3인 객실</dt><dd>${esc(h.pax3 ? `${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)}` : h.pax3 === false ? '3인 플랜 없음' : '확인 중')}</dd></div><div><dt>4인 객실</dt><dd>${esc(h.pax4 ? `${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}` : h.pax4 === false ? '4인 플랜 없음' : '확인 중')}</dd></div>` : ''}${h.community ? `<div><dt>후기 언급</dt><dd>${h.community.mentions}건 · ${esc(c.name)} 대욕장 호텔 중 ${h.community.rank}위 (2023~2026년 게시글, ${esc(h.community.checkedAt)} 집계)</dd></div>` : ''}<div><dt>확인 근거</dt><dd>${esc(h.verification)}</dd></div><div><dt>정보 확인일</dt><dd>${esc(h.verifiedAt)}</dd></div></dl>
       ${h.reviewSourceUrl ? `<p class="sources"><a href="${esc(h.reviewSourceUrl)}" target="_blank" rel="noopener">트립닷컴 후기 ↗</a></p>` : ''}
@@ -522,7 +528,6 @@ function cityPage(c, hotels) {
       <h2 id="guideTitle">${esc(c.name)} 호텔, 조건별로 바로 보기</h2>
       <p>${esc(c.name)} 호텔 ${n}곳 중 대욕장이 있는 곳은 ${baths.length}곳(천연온천 ${hotels.filter(h => hasFeature(h, 'onsen')).length}곳, 노천탕 ${hotels.filter(h => hasFeature(h, 'rotenburo')).length}곳, 사우나 ${hotels.filter(h => hasFeature(h, 'sauna')).length}곳), 2인 기본 객실이 ${LARGE}㎡ 이상인 곳은 ${large.length}곳, 3인이 한 방에 묵을 수 있는 곳은 ${hotels.filter(h => h.pax3).length}곳, 4인은 ${hotels.filter(h => h.pax4).length}곳입니다. 기본 객실 면적 중앙값은 ${median(hotels.map(h => h.minRoom2Pax))}㎡이며, 정보는 ${esc(updated)} 기준으로 확인했습니다.</p>
       <ul class="guide-links">${landingLinks[c.slug].map(l => `<li><a href="${l.url}">${esc(l.label)} <small>${l.count}곳</small></a></li>`).join('')}</ul>
-      <img class="seo-card" src="${img}" width="1200" height="630" alt="${esc(c.name)} 호텔 ${n}곳 방 크기·대욕장 비교" loading="lazy">
       <h2>${esc(c.name)} 호텔별 상세</h2>
       <ul class="hotel-index">${[...hotels].sort((a, b) => a.name.localeCompare(b.name, 'ko')).map(h => `<li><a href="${hotelUrl(h)}">${esc(h.name)} 방 크기</a></li>`).join('')}</ul>
     </section>
@@ -531,6 +536,69 @@ function cityPage(c, hotels) {
   html = replaceBetween(html, '<!-- seo-content:start -->', '<!-- seo-content:end -->', content, (h, block) => h.replace(/(\s*<footer>)/, '\n    ' + block + '$1'));
   if (!html.includes('assets/seo.css')) html = html.replace(/(<link rel="stylesheet" href="assets\/site\.css[^"]*">)/, `$1\n  <link rel="stylesheet" href="assets/seo.css?v=${ASSET_V}">`);
   fs.writeFileSync(file, html);
+  pages.push({url, title, desc, updated});
+}
+
+// 객실·침대 용어 페이지: '더블베드 사이즈', '대욕장 뜻', '엑스트라 베드 뜻' 같은 검색에 답하는 한 페이지.
+// 침대 폭은 이 사이트가 확인한 일본 호텔 객실 설명에 자주 나온 값이고, 면적 통계는 비교 중인 호텔 데이터에서 계산한다.
+function roomTermsPage() {
+  const url = `${BASE}/guide/room-terms/`, updated = maxDate(all);
+  const TYPES = ['세미더블', '더블', '트윈', '퀸', '킹', '싱글'];
+  const by = {}; all.filter(h => num(h.minRoom2Pax)).forEach(h => { const t = TYPES.find(t => (h.roomType || '').includes(t)); if (t) (by[t] = by[t] || []).push(h); });
+  const statRow = t => { const l = by[t] || []; return l.length ? `${l.length}곳 · 면적 중앙값 ${median(l.map(h => h.minRoom2Pax))}㎡` : '비교 호텔에 없음'; };
+  const beds = [
+    ['싱글', '100~110cm', '한 명용. 일본 가구 표준은 97cm지만 호텔은 100cm 이상이 많아요.', '싱글'],
+    ['세미더블', '120cm', '혼자 넉넉하게, 둘이면 좁은 폭이에요. 비즈니스호텔 2인 객실에 자주 쓰여요.', '세미더블'],
+    ['더블', '140cm', '둘이 한 침대를 쓰는 가장 흔한 폭이에요. 길이는 195~200cm.', '더블'],
+    ['퀸', '160cm', '한국 매트리스로 치면 킹(160cm 전후)에 가까워요.', '퀸'],
+    ['킹', '180cm 이상', '고급 호텔·상위 객실에 많아요.', '킹'],
+    ['트윈', '100~120cm 침대 2개', '침대가 두 개라 따로 자기 편하고, 방이 더블보다 조금 넓은 경우가 많아요.', '트윈'],
+  ];
+  const terms = [
+    ['엑스트라 베드', '기존 객실에 접이식 침대를 하나 더 넣는 것이에요. 보통 싱글보다 좁고, 넣으면 통로가 거의 없어져요. 일본 호텔은 정원이 정해져 있어 예약할 때 인원을 3명으로 넣어야 추가돼요.'],
+    ['소파베드', '낮에는 소파, 밤에는 침대로 펴서 쓰는 가구예요. 3인 객실에서 세 번째 자리로 많이 쓰여요.'],
+    ['벙크베드', '2층 침대예요. 가족·그룹 객실이나 캡슐형 숙소에 많아요.'],
+    ['트리플룸', '처음부터 3명이 자도록 침대 3개(또는 더블+싱글)를 둔 객실이에요. 트윈에 엑스트라 베드를 넣은 방과 달리 바닥 공간이 남아요.'],
+    ['화양실(和洋室)', '침대가 있는 양실 공간과 다다미가 깔린 화실 공간이 한 방에 있는 객실이에요. 아이가 다다미에서 자거나 놀 수 있어 가족에게 인기가 많아요.'],
+    ['모더레이트', '호텔마다 뜻이 조금 다르지만, 스탠다드보다 작거나 같은 기본 등급 객실 이름으로 많이 쓰여요. 이름보다 면적(㎡)을 보고 판단하세요.'],
+    ['스탠다드·슈페리어·디럭스', '보통 이 순서로 등급과 면적이 올라가요. 같은 호텔 안에서만 비교가 맞고, 다른 호텔끼리는 면적이 더 정확해요.'],
+    ['대욕장(大浴場)', '호텔 투숙객이 함께 쓰는 남녀 별도 대형 목욕탕이에요. 수영복 없이 들어가고, 샴푸·드라이어가 비치돼 있어요. 이용 시간은 보통 15시부터 다음 날 오전까지예요.'],
+    ['노천탕·반노천탕', '노천탕은 바깥 공기에 열린 탕이고, 반노천탕은 지붕이나 벽이 일부 있는 탕이에요.'],
+    ['천연온천·인공온천·탄산천', '천연온천은 땅에서 나온 온천수를 쓰고, 인공온천은 광물 등을 넣어 만든 물이에요. 탄산천은 탄산가스를 녹인 탕이에요.'],
+    ['소이네(添い寝)', '미취학 아동이 부모와 같은 침대에서 자는 조건으로, 침대를 따로 주지 않는 대신 무료이거나 싸게 받는 제도예요. 인원에는 넣어야 해요.'],
+    ['커넥팅룸', '안쪽 문으로 이어진 객실 두 개예요. 4인 이상 가족이 방 두 개를 쓰면서 오갈 때 써요.'],
+  ];
+  const kw = '호텔 침대 사이즈와 객실 용어';
+  const title = '호텔 침대 사이즈·객실 용어 - 더블·퀸·트윈·대욕장 뜻';
+  const desc = `더블 140cm, 퀸 160cm처럼 일본 호텔 침대 폭과 엑스트라 베드·화양실·대욕장 뜻을 정리했어요. 비교 호텔 ${all.length}곳 객실 통계 포함.`;
+  const faqs = [
+    {q: '더블베드 사이즈는 얼마인가요?', a: '일본 호텔 더블 침대는 폭 140cm, 길이 195~200cm가 가장 흔합니다. 둘이 쓰면 한 사람당 70cm라 한국 퀸(150cm 전후)보다 좁게 느껴질 수 있습니다.'},
+    {q: '더블과 퀸은 얼마나 다른가요?', a: '더블은 폭 140cm, 퀸은 160cm로 20cm 차이입니다. 일본 퀸은 한국 매트리스의 킹(160cm 전후)과 비슷합니다.'},
+    {q: '엑스트라 베드는 무슨 뜻인가요?', a: terms[0][1]},
+    {q: '벙크베드는 무슨 뜻인가요?', a: terms[2][1]},
+    {q: '모더레이트 룸은 어떤 방인가요?', a: terms[5][1]},
+    {q: '대욕장은 무슨 뜻인가요?', a: terms[7][1]},
+    {q: '더블과 트윈 중 어느 쪽이 넓은가요?', a: `이 사이트가 비교하는 호텔 기준으로 기본 객실이 더블인 곳은 ${statRow('더블')}, 트윈인 곳은 ${statRow('트윈')}입니다. 같은 호텔이면 트윈이 조금 넓은 경우가 많습니다.`},
+  ];
+  const img = card('room-terms', {title: '호텔 침대 사이즈·객실 용어', sub: '더블·퀸·트윈·엑스트라 베드·대욕장'});
+  const trail = [{name: '홈', url: `${BASE}/`}, {name: kw, url}];
+  const body = `    ${crumbs(trail)}
+    <article class="hotel-page guide-page">
+      <p class="eyebrow">ROOM GUIDE</p>
+      <h1>${esc(kw)}</h1>
+      <p class="lead">일본 호텔 더블은 폭 140cm, 퀸은 160cm, 트윈은 100~120cm 침대 두 개가 가장 흔해요. 이름만 보고 고르면 생각보다 좁은 경우가 많아서, 침대 폭과 객실 면적(㎡)을 같이 보는 게 좋아요.</p>
+      <h2>일본 호텔 침대 사이즈</h2>
+      <table class="room-table bed-table"><thead><tr><th>침대</th><th>폭</th><th>설명</th><th>비교 호텔 기본 객실</th></tr></thead><tbody>${beds.map(([n, w, d, t]) => `<tr><td data-label="침대"><b>${esc(n)}</b></td><td data-label="폭">${esc(w)}</td><td data-label="설명">${esc(d)}</td><td data-label="비교 호텔 기본 객실">${esc(statRow(t))}</td></tr>`).join('')}</tbody></table>
+      <p class="room-note">폭은 이 사이트가 확인한 일본 호텔 객실 설명에 자주 나온 값이에요. 같은 이름이라도 호텔마다 다를 수 있으니 객실 설명의 '베드 폭'을 확인하세요. 오른쪽 칸은 비교 중인 호텔 ${all.length}곳의 2인 기본 객실을 침대 종류별로 센 것이에요.</p>
+      <h2>객실·침대 용어</h2>
+      <dl class="fact-table term-list">${terms.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <h2>방 크기로 다시 고르기</h2>
+      <p>침대 이름보다 면적이 정확해요. 도시별로 2인 기본 객실 면적과 3인·4인 객실을 비교해 보세요.</p>
+      <ul class="guide-links">${cityData.map(({c}) => `<li><a href="${paxUrl(c, 3)}">${esc(c.name)} ${esc(PAX[3].kw)}</a></li><li><a href="${largeUrl(c)}">${esc(c.name)} 넓은 호텔</a></li>`).join('')}<li><a href="${BASE}/simulator.html">내 짐을 3D 방에 넣어보기</a></li></ul>
+    </article>
+    ${faqHtml(faqs)}`;
+  const head = headTags({title, desc, url, image: img, updated, jsonld: [webPageLd(title, desc, url, updated), crumbLd(trail), faqLd(faqs)]});
+  write(url.slice(1) + 'index.html', shell({head, current: '', body}));
   pages.push({url, title, desc, updated});
 }
 
@@ -575,6 +643,7 @@ function homePage() {
     }
   }
   homePage();
+  roomTermsPage();
   // The simulator page is hand-written, so only the analytics tag is added to it.
   const simFile = path.join(root, 'simulator.html');
   const sim = fs.readFileSync(simFile, 'utf8');

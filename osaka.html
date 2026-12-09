@@ -32,8 +32,8 @@
   <!-- seo-head:end -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-  <link rel="stylesheet" href="assets/site.css?v=20261122app">
-  <link rel="stylesheet" href="assets/seo.css?v=20261123detail">
+  <link rel="stylesheet" href="assets/site.css?v=20261209ux">
+  <link rel="stylesheet" href="assets/seo.css?v=20261209ux">
   <script src="data/osaka-hotels.js?v=20261029names" defer></script>
   <script src="assets/site.js?v=20261107nolinks" defer></script>
   <script src="assets/hotel-map.js?v=20261029names" defer></script>
@@ -60,11 +60,12 @@
       <div class="filterend"><label class="search" for="search">호텔명 검색<input id="search" type="search" placeholder="호텔 이름" autocomplete="off"></label><button id="reset" class="reset">조건 초기화</button></div>
     </section>
     <section class="region-map osaka-region-map hotel-region-map" aria-labelledby="mapTitle">
-      <div class="maphead"><div><h2 id="mapTitle">오사카 숙박 지역 지도</h2><p>지역을 고르면 호텔의 실제 위치를 볼 수 있습니다.</p></div><div class="map-actions"><button type="button" id="mapDetail" aria-pressed="false">도로 자세히</button><button type="button" id="mapOverview">오사카 전체 보기</button></div></div>
+      <div class="maphead"><div><h2 id="mapTitle">오사카 숙박 지역 지도</h2><p>지역을 고르면 호텔의 실제 위치를 볼 수 있습니다.</p></div><div class="map-actions"><button type="button" id="mapToggle" class="map-toggle" aria-expanded="false">지도 보기</button><button type="button" id="mapDetail" aria-pressed="false">도로 자세히</button><button type="button" id="mapOverview">오사카 전체 보기</button></div></div>
       <div id="osakaMap" class="geographic-map" data-city="osaka" data-tiles="https://tile.openstreetmap.org/{z}/{x}/{y}.png" aria-label="확대와 이동이 가능한 오사카 숙박 지역 지도"><p id="mapLoadMessage">지도를 불러오는 중입니다. 위의 지역 필터로도 호텔을 찾을 수 있습니다.</p></div>
       <p id="mapSelection" role="status" aria-live="polite">지역 핀을 누르면 아래 호텔 목록이 바뀝니다.</p>
       <p class="map-basis">큰 지역명은 대표 역·장소, 호텔 점은 실제 호텔 위치입니다. 호텔 좌표는 현지 예약 사이트와 공식 안내의 지도 정보를 기준으로 확인했습니다. 겹친 점은 연결선으로 실제 위치를 표시합니다.</p>
     </section>
+    <script>(function(){var b=document.getElementById('mapToggle');if(!b)return;var sec=b.closest('.hotel-region-map');b.addEventListener('click',function(){var open=sec.classList.toggle('open');b.setAttribute('aria-expanded',String(open));b.textContent=open?'지도 접기':'지도 보기';if(open){window.dispatchEvent(new Event('resize'));setTimeout(function(){var o=document.getElementById('mapOverview');if(o)o.click()},80)}})})();</script>
     </div>
     <p class="affiliate-note"><b>제휴 안내</b> · 일부 예약 링크는 제휴 링크입니다. 해당 링크를 통해 예약이 이루어지면 운영자에게 수수료가 지급됩니다.</p>
     <div class="toolbar"><p id="count" role="status" aria-live="polite" aria-atomic="true">31곳 / 전체 31곳</p><label for="sort">정렬 <select id="sort"><option value="community" selected>후기 언급순</option><option value="name">호텔명순</option><option value="popular">인기순</option><option value="room">방 넓은 순</option><option value="small">방 작은 순</option><option value="bath">대욕장 · 방 넓은 순</option></select></label></div>
@@ -79,7 +80,6 @@
       <h2 id="guideTitle">오사카 호텔, 조건별로 바로 보기</h2>
       <p>오사카 호텔 31곳 중 대욕장이 있는 곳은 19곳(천연온천 9곳, 노천탕 6곳, 사우나 13곳), 2인 기본 객실이 20㎡ 이상인 곳은 11곳, 3인이 한 방에 묵을 수 있는 곳은 26곳, 4인은 21곳입니다. 기본 객실 면적 중앙값은 18㎡이며, 정보는 2026-10-29 기준으로 확인했습니다.</p>
       <ul class="guide-links"><li><a href="/osaka/bath/">오사카 대욕장 호텔 <small>19곳</small></a></li><li><a href="/osaka/large-room/">오사카 넓은 호텔 (20㎡+) <small>11곳</small></a></li><li><a href="/osaka/onsen/">오사카 천연온천 호텔 <small>9곳</small></a></li><li><a href="/osaka/rotenburo/">오사카 노천탕 호텔 <small>6곳</small></a></li><li><a href="/osaka/sauna/">오사카 사우나 호텔 <small>13곳</small></a></li><li><a href="/osaka/triple/">오사카 3인 숙소 <small>26곳</small></a></li><li><a href="/osaka/quad/">오사카 4인 가족 숙소 <small>21곳</small></a></li><li><a href="/osaka/family/">오사카 가족 숙소 <small>27곳</small></a></li><li><a href="/osaka/namba/">난바 호텔 <small>11곳</small></a></li><li><a href="/osaka/shinsaibashi/">신사이바시 호텔 <small>4곳</small></a></li><li><a href="/osaka/umeda/">우메다 호텔 <small>4곳</small></a></li><li><a href="/osaka/honmachi/">혼마치 호텔 <small>4곳</small></a></li><li><a href="/osaka/nipponbashi/">닛폰바시 호텔 <small>3곳</small></a></li></ul>
-      <img class="seo-card" src="/assets/og/osaka.png" width="1200" height="630" alt="오사카 호텔 31곳 방 크기·대욕장 비교" loading="lazy">
       <h2>오사카 호텔별 상세</h2>
       <ul class="hotel-index"><li><a href="/hotel/osaka-17/">그랑벨 호텔 오사카 방 크기</a></li><li><a href="/hotel/osaka-03/">도미인 프리미엄 난바 방 크기</a></li><li><a href="/hotel/osaka-04/">도미인 프리미엄 난바 아넥스 방 크기</a></li><li><a href="/hotel/osaka-11/">리베르 호텔 오사카 방 크기</a></li><li><a href="/hotel/osaka-30/">목시 오사카 혼마치 방 크기</a></li><li><a href="/hotel/osaka-15/">미쓰이 가든 호텔 오사카 프리미어 방 크기</a></li><li><a href="/hotel/osaka-05/">빌라 폰테인 그랜드 오사카 우메다 방 크기</a></li><li><a href="/hotel/osaka-31/">소테츠 그랜드 프레사 오사카 난바 방 크기</a></li><li><a href="/hotel/osaka-16/">슈퍼호텔 오사카 천연온천 방 크기</a></li><li><a href="/hotel/osaka-19/">슈퍼호텔 프리미어 난바 신사이바시 방 크기</a></li><li><a href="/hotel/osaka-21/">스위소텔 난카이 오사카 방 크기</a></li><li><a href="/hotel/osaka-13/">스파월드 호텔 앤 리조트 방 크기</a></li><li><a href="/hotel/osaka-27/">시타딘 난바 오사카 방 크기</a></li><li><a href="/hotel/osaka-07/">신사이바시 아티 인 방 크기</a></li><li><a href="/hotel/osaka-29/">오사카 엑셀 호텔 도큐 방 크기</a></li><li><a href="/hotel/osaka-09/">오사카 히노데 호텔 닛폰바시 방 크기</a></li><li><a href="/hotel/osaka-02/">온야도 노노 난바 방 크기</a></li><li><a href="/hotel/osaka-12/">온야도 노노 오사카 요도야바시 방 크기</a></li><li><a href="/hotel/osaka-01/">칸데오 호텔 오사카 난바 방 크기</a></li><li><a href="/hotel/osaka-08/">칸데오 호텔 오사카 더 타워 방 크기</a></li><li><a href="/hotel/osaka-06/">칸데오 호텔 오사카 신사이바시 방 크기</a></li><li><a href="/hotel/osaka-20/">크로스 호텔 오사카 방 크기</a></li><li><a href="/hotel/osaka-28/">하톤 호텔 신사이바시 방 크기</a></li><li><a href="/hotel/osaka-26/">호텔 게이한 난바 그랑데 방 크기</a></li><li><a href="/hotel/osaka-25/">호텔 닛코 오사카 방 크기</a></li><li><a href="/hotel/osaka-24/">호텔 로얄 클래식 오사카 방 크기</a></li><li><a href="/hotel/osaka-23/">호텔 몬토레 그라스미어 오사카 방 크기</a></li><li><a href="/hotel/osaka-18/">호텔 소비알 난바 다이코쿠초 방 크기</a></li><li><a href="/hotel/osaka-10/">호텔 인터게이트 오사카 우메다 방 크기</a></li><li><a href="/hotel/osaka-22/">호텔 한큐 레스파이어 오사카 방 크기</a></li><li><a href="/hotel/osaka-14/">OMO7 오사카 by 호시노 리조트 방 크기</a></li></ul>
     </section>
