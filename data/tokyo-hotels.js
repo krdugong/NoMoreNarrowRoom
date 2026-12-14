@@ -6239,5 +6239,2776 @@ window.NMNR_HOTELS = [
       },
       "checkedAt": "2026-11-23"
     }
+  },
+  {
+    "id": "tokyo_70",
+    "name": "APA 호텔 우에노 에키마에",
+    "city": "도쿄",
+    "area": "우에노",
+    "minRoom2Pax": 11,
+    "roomType": "스탠다드 더블(2인 이용)",
+    "bath": true,
+    "bathLabel": "대욕장·노천탕",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.jalan.net/yad309641/room/",
+    "reviewNote": "우에노역 3번 출구 도보 1분 · 최상층 15층 대욕장과 노천탕",
+    "tripHotelId": "123269150",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=123269150&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad309641/",
+    "location": {
+      "lat": 35.710278,
+      "lng": 139.777052,
+      "sourceUrl": "https://www.jalan.net/yad309641/",
+      "verifiedAt": "2026-12-14"
+    },
+    "bathFeatures": {
+      "onsen": false,
+      "rotenburo": true,
+      "sauna": false,
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": false,
+    "minRoom3Pax": null,
+    "roomType3Pax": null,
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=309641&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "아파호텔 우에노 에키마에",
+      "APA 호텔 우에노역앞"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "우에노역",
+          "min": 1
+        },
+        {
+          "station": "JR 우에노역",
+          "min": 3
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 421
+      },
+      "roomMix": [
+        {
+          "type": "더블",
+          "count": 420,
+          "size": "11"
+        },
+        {
+          "type": "트윈",
+          "count": 1,
+          "size": "25"
+        }
+      ],
+      "bathHours": [
+        "06:00~10:00",
+        "15:00~다음 날 02:00"
+      ],
+      "bathRules": [
+        "숙박객 전용 무료",
+        "노천탕·쓰보유 있음"
+      ],
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "면도기",
+          "빗",
+          "면봉",
+          "샤워캡",
+          "비데",
+          "오리털 이불",
+          "유카타"
+        ],
+        "no": [
+          "잠옷",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_71",
+    "name": "센츄리온 호텔 우에노",
+    "city": "도쿄",
+    "area": "우에노",
+    "minRoom2Pax": 11,
+    "roomType": "카주얼 싱글(세미더블) · 2인 가능",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.centurion-hotel.com/ueno/rooms/",
+    "reviewNote": "오카치마치역 도보 3분 · 대욕장은 없고 일부 스위트에 객실 노천탕",
+    "tripHotelId": "846392",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=846392&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad314739/",
+    "location": {
+      "lat": 35.708459,
+      "lng": 139.771827,
+      "sourceUrl": "https://www.jalan.net/yad314739/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 14,
+    "roomType3Pax": "스페리어 싱글(소파 베드, 본관)",
+    "pax4": true,
+    "minRoom4Pax": null,
+    "roomType4Pax": "패밀리 트윈(본관 최상층)",
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=314739&adultNum=3&roomCount=1&stayYear=2027&stayMonth=2&stayDay=10&stayCount=1&dateUndecided=0&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "센추리온 호텔 우에노",
+      "센츄리온 우에노"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "오카치마치역",
+          "min": 3
+        },
+        {
+          "station": "유시마역",
+          "min": 2
+        },
+        {
+          "station": "게이세이 우에노역",
+          "min": 5
+        }
+      ],
+      "parking": false,
+      "rooms": {
+        "total": 118
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 75,
+          "size": "11~12"
+        },
+        {
+          "type": "더블",
+          "count": 31,
+          "size": null
+        },
+        {
+          "type": "트윈",
+          "count": 8,
+          "size": null
+        },
+        {
+          "type": "스위트",
+          "count": 11,
+          "size": null
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "잠옷",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "면도기",
+          "빗",
+          "면봉",
+          "비데",
+          "오리털 이불"
+        ],
+        "no": [
+          "샤워캡",
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_72",
+    "name": "소테츠 프레사 인 우에노 오카치마치",
+    "city": "도쿄",
+    "area": "우에노",
+    "minRoom2Pax": 9.7,
+    "roomType": "스탠다드 더블",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://sotetsu-hotels.com/fresa-inn/okachimachi/rooms/",
+    "reviewNote": "오카치마치역 북쪽 출구 도보 3분 · 대욕장은 없고 시몬스 침대 전 객실",
+    "tripHotelId": "10930000",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=10930000&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad363022/",
+    "location": {
+      "lat": 35.707935,
+      "lng": 139.772537,
+      "sourceUrl": "https://www.jalan.net/yad363022/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": false,
+    "minRoom3Pax": null,
+    "roomType3Pax": null,
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=363022&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "소테츠 프레사인 우에노 오카치마치",
+      "소테츠 프레사 인 우에노 오카치마치"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "오카치마치역",
+          "min": 3
+        },
+        {
+          "station": "우에노역",
+          "min": 7
+        }
+      ],
+      "parking": false,
+      "rooms": {
+        "total": 155
+      },
+      "roomMix": [
+        {
+          "type": "더블",
+          "count": 143,
+          "size": "9.7~11.5"
+        },
+        {
+          "type": "트윈",
+          "count": 11,
+          "size": "14.4"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "잠옷",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "면도기",
+          "빗",
+          "면봉",
+          "샤워캡",
+          "비데",
+          "오리털 이불"
+        ],
+        "no": [
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_73",
+    "name": "미마루 도쿄 우에노 노스",
+    "city": "도쿄",
+    "area": "우에노",
+    "minRoom2Pax": 34,
+    "roomType": "패밀리 아파트먼트(2인 이용 가능)",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://mimaruhotels.com/ja/hotel/ueno-north/",
+    "reviewNote": "우에노역 도보 4분 · 전 객실 키친이 있는 34㎡부터의 가족 객실",
+    "tripHotelId": "13671810",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=13671810&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad369430/",
+    "location": {
+      "lat": 35.716543,
+      "lng": 139.780367,
+      "sourceUrl": "https://www.jalan.net/yad369430/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 34,
+    "roomType3Pax": "패밀리 아파트먼트",
+    "pax4": true,
+    "minRoom4Pax": 34,
+    "roomType4Pax": "패밀리 아파트먼트",
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=369430&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "미마루 도쿄 우에노 노스",
+      "MIMARU 도쿄 우에노 노스",
+      "미마루 우에노 노스"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "우에노역",
+          "min": 4
+        }
+      ],
+      "parking": false,
+      "rooms": {
+        "total": 40
+      },
+      "roomMix": [
+        {
+          "type": "패밀리",
+          "count": 30,
+          "size": "34"
+        },
+        {
+          "type": "패밀리",
+          "count": null,
+          "size": "37"
+        },
+        {
+          "type": "패밀리",
+          "count": null,
+          "size": "50~52"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "잠옷",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "비데",
+          "오리털 이불"
+        ],
+        "no": [
+          "칫솔·치약",
+          "면도기",
+          "빗",
+          "면봉",
+          "샤워캡",
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_74",
+    "name": "타비 우에노",
+    "city": "도쿄",
+    "area": "우에노",
+    "minRoom2Pax": 37.94,
+    "roomType": "츠키(月) 와모던 · 6인 정원",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://hotel-monday.com/tabi/locations/ueno/",
+    "reviewNote": "우에노역 도보 3분 · 2026년 4월 개업, 전 객실 38㎡ 이상 키친·세탁기 객실",
+    "tripHotelId": "133409687",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=133409687&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad338445/",
+    "location": {
+      "lat": 35.710419,
+      "lng": 139.777539,
+      "sourceUrl": "https://www.jalan.net/yad338445/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 37.94,
+    "roomType3Pax": "츠키(月) 와모던",
+    "pax4": true,
+    "minRoom4Pax": 37.94,
+    "roomType4Pax": "츠키(月) 와모던",
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=338445&adultNum=3&roomCount=1&stayYear=2027&stayMonth=2&stayDay=10&stayCount=1&dateUndecided=0&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "타비 우에노",
+      "TABI 우에노",
+      "타비 우에노 호텔"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "우에노역",
+          "min": 1
+        },
+        {
+          "station": "JR 우에노역",
+          "min": 3
+        },
+        {
+          "station": "게이세이 우에노역",
+          "min": 6
+        }
+      ],
+      "rooms": {
+        "total": 35
+      },
+      "roomMix": [
+        {
+          "type": "패밀리",
+          "count": null,
+          "size": "37.9~39.8"
+        },
+        {
+          "type": "스위트",
+          "count": null,
+          "size": "87.8"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "잠옷",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "비데"
+        ],
+        "no": [
+          "면도기",
+          "빗",
+          "면봉",
+          "샤워캡",
+          "오리털 이불",
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_75",
+    "name": "미쓰이 가든 호텔 우에노",
+    "city": "도쿄",
+    "area": "우에노",
+    "minRoom2Pax": 18,
+    "roomType": "스탠다드 더블",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.gardenhotels.co.jp/ueno/room/",
+    "reviewNote": "우에노역 도보 1~2분 · 판다 객실이 있고 대욕장은 없음",
+    "tripHotelId": "688243",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688243&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad345040/",
+    "location": {
+      "lat": 35.711863,
+      "lng": 139.778187,
+      "sourceUrl": "https://www.jalan.net/yad345040/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 25,
+    "roomType3Pax": "슈페리어 트윈(소파 베드)",
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=345040&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "미츠이 가든 호텔 우에노",
+      "미쓰이 가든 호텔 우에노",
+      "미츠이 가든 우에노"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "우에노역",
+          "min": 1
+        },
+        {
+          "station": "JR 우에노역",
+          "min": 2
+        },
+        {
+          "station": "게이세이 우에노역",
+          "min": 6
+        }
+      ],
+      "parking": false,
+      "rooms": {
+        "total": 242
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 121,
+          "size": "18"
+        },
+        {
+          "type": "더블",
+          "count": 72,
+          "size": "18~20"
+        },
+        {
+          "type": "트윈",
+          "count": 49,
+          "size": "18~25"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "잠옷",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "면도기",
+          "빗",
+          "면봉",
+          "샤워캡",
+          "비데",
+          "오리털 이불"
+        ],
+        "no": [
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_76",
+    "name": "APA 호텔 앤 리조트 롯폰기 에키히가시",
+    "city": "도쿄",
+    "area": "롯폰기",
+    "minRoom2Pax": 11,
+    "roomType": "스탠다드 더블",
+    "bath": true,
+    "bathLabel": "대욕장·노천탕",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.jalan.net/yad375033/room/",
+    "reviewNote": "롯폰기역 5번 출구 도보 6분 · 최상층 대욕장과 노천탕",
+    "tripHotelId": "123268818",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=123268818&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad375033/",
+    "location": {
+      "lat": 35.661589,
+      "lng": 139.737721,
+      "sourceUrl": "https://www.jalan.net/yad375033/",
+      "verifiedAt": "2026-12-14"
+    },
+    "bathFeatures": {
+      "onsen": false,
+      "rotenburo": true,
+      "sauna": false,
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": false,
+    "minRoom3Pax": null,
+    "roomType3Pax": null,
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=375033&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "아파호텔 앤 리조트 롯폰기 에키히가시",
+      "APA 호텔 롯폰기역동쪽",
+      "APA 호텔 앤 리조트 롯폰기역 히가시"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "롯폰기역",
+          "min": 6
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 696
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 488,
+          "size": "11"
+        },
+        {
+          "type": "더블",
+          "count": 180,
+          "size": "11"
+        },
+        {
+          "type": "트윈",
+          "count": 28,
+          "size": "15~23"
+        }
+      ],
+      "bathHours": [
+        "06:00~10:00",
+        "15:00~다음 날 02:00"
+      ],
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "면도기",
+          "빗",
+          "면봉",
+          "샤워캡",
+          "비데",
+          "오리털 이불",
+          "유카타"
+        ],
+        "no": [
+          "잠옷",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_77",
+    "name": "APA 호텔 롯폰기 식스",
+    "city": "도쿄",
+    "area": "롯폰기",
+    "minRoom2Pax": 11,
+    "roomType": "스탠다드 더블",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.jalan.net/yad382598/room/",
+    "reviewNote": "롯폰기잇초메역 도보 3분 · 1001실 규모, 대욕장은 없음",
+    "tripHotelId": "123269116",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=123269116&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad382598/",
+    "location": {
+      "lat": 35.666183,
+      "lng": 139.737454,
+      "sourceUrl": "https://www.jalan.net/yad382598/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": false,
+    "minRoom3Pax": null,
+    "roomType3Pax": null,
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=382598&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "아파호텔 롯폰기 식스",
+      "APA 호텔 롯폰기 SIX",
+      "APA 호텔 록폰기 식스"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "롯폰기잇초메역",
+          "min": 3
+        },
+        {
+          "station": "롯폰기역",
+          "min": 7
+        }
+      ],
+      "conbini": true,
+      "parking": true,
+      "rooms": {
+        "total": 1001
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 779,
+          "size": "11"
+        },
+        {
+          "type": "더블",
+          "count": 216,
+          "size": "11"
+        },
+        {
+          "type": "트윈",
+          "count": 6,
+          "size": "22"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "면도기",
+          "빗",
+          "면봉",
+          "샤워캡",
+          "비데",
+          "오리털 이불",
+          "유카타"
+        ],
+        "no": [
+          "잠옷",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_78",
+    "name": "컴포트 인 도쿄 롯폰기",
+    "city": "도쿄",
+    "area": "롯폰기",
+    "minRoom2Pax": 12,
+    "roomType": "더블 이코노미",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.choice-hotels.jp/inn/roppongi/rooms/",
+    "reviewNote": "롯폰기역 5번 출구 도보 1분 · 31㎡ 4베드 패밀리룸이 있는 호텔",
+    "tripHotelId": "71449286",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=71449286&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad330535/",
+    "location": {
+      "lat": 35.663569,
+      "lng": 139.733754,
+      "sourceUrl": "https://www.jalan.net/yad330535/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 31,
+    "roomType3Pax": "패밀리룸(4베드)",
+    "pax4": true,
+    "minRoom4Pax": 31,
+    "roomType4Pax": "패밀리룸(4베드)",
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=330535&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "컴포트인 도쿄 롯폰기",
+      "컴포트 인 도쿄 롯본기",
+      "콤포트 인 도쿄 롯폰기"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "롯폰기역",
+          "min": 1
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 114
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 7,
+          "size": "10"
+        },
+        {
+          "type": "더블",
+          "count": 16,
+          "size": "12~13"
+        },
+        {
+          "type": "퀸",
+          "count": 16,
+          "size": "16"
+        },
+        {
+          "type": "킹",
+          "count": 7,
+          "size": "15"
+        },
+        {
+          "type": "트윈",
+          "count": 62,
+          "size": "15~31"
+        },
+        {
+          "type": "패밀리",
+          "count": 4,
+          "size": "31"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "잠옷",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "면도기",
+          "빗",
+          "면봉",
+          "비데"
+        ],
+        "no": [
+          "샤워캡",
+          "오리털 이불",
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_79",
+    "name": "소테츠 프레사 인 도쿄 롯폰기",
+    "city": "도쿄",
+    "area": "롯폰기",
+    "minRoom2Pax": 10.1,
+    "roomType": "스탠다드 더블",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://sotetsu-hotels.com/fresa-inn/roppongi/rooms/",
+    "reviewNote": "롯폰기역 5번 출구 도보 1분 · 대욕장은 없고 서타 침대 전 객실",
+    "tripHotelId": "8351625",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=8351625&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad364444/",
+    "location": {
+      "lat": 35.663496,
+      "lng": 139.733601,
+      "sourceUrl": "https://www.jalan.net/yad364444/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": false,
+    "minRoom3Pax": null,
+    "roomType3Pax": null,
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=364444&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "소테츠 프레사인 도쿄 롯폰기",
+      "소테츠 프레사 인 도쿄 롯본기"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "롯폰기역",
+          "min": 1
+        }
+      ],
+      "parking": false,
+      "rooms": {
+        "total": 201
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 9,
+          "size": "10~11"
+        },
+        {
+          "type": "더블",
+          "count": 152,
+          "size": "10~12"
+        },
+        {
+          "type": "트윈",
+          "count": 40,
+          "size": "13~16"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "잠옷",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "면도기",
+          "빗",
+          "면봉",
+          "샤워캡",
+          "비데",
+          "오리털 이불"
+        ],
+        "no": [
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_80",
+    "name": "APA 호텔 아사쿠사 타와라마치 에키마에",
+    "city": "도쿄",
+    "area": "아사쿠사",
+    "minRoom2Pax": 11,
+    "roomType": "더블",
+    "bath": true,
+    "bathLabel": "최상층 대욕장·노천탕",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.jalan.net/yad347008/room/",
+    "reviewNote": "다와라마치역 도보 1분 · 최상층 대욕장과 노천탕",
+    "tripHotelId": "21161347",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=21161347&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad347008/",
+    "location": {
+      "lat": 35.710237,
+      "lng": 139.79012,
+      "sourceUrl": "https://www.jalan.net/yad347008/",
+      "verifiedAt": "2026-12-14"
+    },
+    "bathFeatures": {
+      "onsen": false,
+      "rotenburo": true,
+      "sauna": false,
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": false,
+    "minRoom3Pax": null,
+    "roomType3Pax": null,
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=347008&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "APA 호텔 아사쿠사 다와라마치 에키마에",
+      "아파 호텔 아사쿠사 타와라마치 에키마에"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "타와라마치역",
+          "min": 1
+        },
+        {
+          "station": "아사쿠사역",
+          "min": 8
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 464
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 165,
+          "size": "11"
+        },
+        {
+          "type": "더블",
+          "count": 250,
+          "size": "11"
+        },
+        {
+          "type": "트윈",
+          "count": 49,
+          "size": "14"
+        }
+      ],
+      "bathHours": [
+        "15:00~다음 날 01:00",
+        "06:00~10:00"
+      ],
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "면도기",
+          "빗",
+          "면봉",
+          "샤워캡",
+          "비데",
+          "오리털 이불",
+          "유카타"
+        ],
+        "no": [
+          "잠옷",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_81",
+    "name": "호텔 루트인 그랜드 도쿄 아사쿠사바시",
+    "city": "도쿄",
+    "area": "아사쿠사",
+    "minRoom2Pax": 14,
+    "roomType": "더블",
+    "bath": true,
+    "bathLabel": "대욕장",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.jalan.net/yad370700/room/",
+    "reviewNote": "아사쿠사바시역 도보 2분 · 라듐 대욕장(천연온천 아님, 노천탕·사우나 없음)",
+    "tripHotelId": "17514687",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=17514687&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad370700/",
+    "location": {
+      "lat": 35.69932,
+      "lng": 139.787291,
+      "sourceUrl": "https://www.jalan.net/yad370700/",
+      "verifiedAt": "2026-12-14"
+    },
+    "bathFeatures": {
+      "onsen": false,
+      "rotenburo": false,
+      "sauna": false,
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": false,
+    "minRoom3Pax": null,
+    "roomType3Pax": null,
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=370700&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "호텔 루트인 그랜드 도쿄 아사쿠사바시",
+      "루트인 그랜드 도쿄 아사쿠사바시"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "아사쿠사바시역",
+          "min": 2
+        },
+        {
+          "station": "쿠라마에역",
+          "min": 6
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 200
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 71,
+          "size": "13"
+        },
+        {
+          "type": "더블",
+          "count": 52,
+          "size": "14"
+        },
+        {
+          "type": "트윈",
+          "count": 77,
+          "size": "14~15"
+        }
+      ],
+      "bathHours": [
+        "15:00~다음 날 02:00",
+        "05:00~10:00"
+      ],
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "드라이어",
+          "샴푸",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "면도기",
+          "빗",
+          "면봉",
+          "비데",
+          "오리털 이불",
+          "잠옷"
+        ],
+        "no": [
+          "린스",
+          "샤워캡",
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_82",
+    "name": "APA 호텔 아사쿠사 쿠라마에",
+    "city": "도쿄",
+    "area": "아사쿠사",
+    "minRoom2Pax": 10,
+    "roomType": "뷰룸 (세미더블)",
+    "bath": true,
+    "bathLabel": "최상층 대욕장·노천탕",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.jalan.net/yad390378/room/",
+    "reviewNote": "쿠라마에역 도보 2분 · 최상층 대욕장과 노천탕",
+    "tripHotelId": "22936059",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=22936059&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad390378/",
+    "location": {
+      "lat": 35.705768,
+      "lng": 139.79417,
+      "sourceUrl": "https://www.jalan.net/yad390378/",
+      "verifiedAt": "2026-12-14"
+    },
+    "bathFeatures": {
+      "onsen": false,
+      "rotenburo": true,
+      "sauna": false,
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": false,
+    "minRoom3Pax": null,
+    "roomType3Pax": null,
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=390378&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "APA 호텔 아사쿠사 구라마에",
+      "아파 호텔 아사쿠사 구라마에"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "쿠라마에역",
+          "min": 2
+        },
+        {
+          "station": "아사쿠사역",
+          "min": 4
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 294
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 138,
+          "size": "10"
+        },
+        {
+          "type": "세미더블",
+          "count": 18,
+          "size": "10"
+        },
+        {
+          "type": "더블",
+          "count": 129,
+          "size": "11"
+        },
+        {
+          "type": "트윈",
+          "count": 9,
+          "size": "14~17"
+        }
+      ],
+      "bathHours": [
+        "15:00~다음 날 01:00",
+        "06:00~10:00"
+      ],
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "면도기",
+          "빗",
+          "면봉",
+          "샤워캡",
+          "비데",
+          "오리털 이불",
+          "유카타"
+        ],
+        "no": [
+          "잠옷",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_83",
+    "name": "더 칸자시 도쿄 아사쿠사",
+    "city": "도쿄",
+    "area": "아사쿠사",
+    "minRoom2Pax": 12,
+    "roomType": "모데레이트 더블",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://kanzashi-tokyoasakusa.com/rooms/",
+    "reviewNote": "아사쿠사역(쓰쿠바 익스프레스) 도보 4분 · 24㎡ 트리플룸과 옥상 테라스",
+    "tripHotelId": "72148412",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=72148412&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad372875/",
+    "location": {
+      "lat": 35.716421,
+      "lng": 139.795229,
+      "sourceUrl": "https://www.jalan.net/yad372875/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 24,
+    "roomType3Pax": "스페리어 트리플",
+    "pax4": true,
+    "minRoom4Pax": 24,
+    "roomType4Pax": "디럭스 트윈",
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=372875&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "더 칸자시 도쿄 아사쿠사",
+      "더 간자시 도쿄 아사쿠사",
+      "칸자시 도쿄 아사쿠사"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "아사쿠사역",
+          "min": 4
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 192
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 7,
+          "size": "12"
+        },
+        {
+          "type": "더블",
+          "count": 57,
+          "size": "12"
+        },
+        {
+          "type": "트윈",
+          "count": 116,
+          "size": "17~24"
+        },
+        {
+          "type": "트리플",
+          "count": 12,
+          "size": "24"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "잠옷",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "면도기",
+          "빗",
+          "면봉",
+          "비데",
+          "오리털 이불"
+        ],
+        "no": [
+          "샤워캡",
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_84",
+    "name": "민 아사쿠사 쿠라마에 노스",
+    "city": "도쿄",
+    "area": "아사쿠사",
+    "minRoom2Pax": 22,
+    "roomType": "스마트 버짓 (1베드)",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.tour.ne.jp/j_hotel/69445/",
+    "reviewNote": "쿠라마에역 도보 3분 · 총 14실 소규모 호텔, 3베드 객실 중심",
+    "tripHotelId": "124190701",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=124190701&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad359372/",
+    "location": {
+      "lat": 35.706548,
+      "lng": 139.79196,
+      "sourceUrl": "https://www.jalan.net/yad359372/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 60,
+    "roomType3Pax": "디럭스 스위트 (3베드)",
+    "pax4": true,
+    "minRoom4Pax": 60,
+    "roomType4Pax": "디럭스 스위트 (3베드)",
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=359372&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "민 아사쿠사 쿠라마에 노스",
+      "Minn 아사쿠사 쿠라마에 노스",
+      "민 아사쿠사 구라마에 노스"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "쿠라마에역",
+          "min": 3
+        },
+        {
+          "station": "아사쿠사역",
+          "min": 8
+        }
+      ],
+      "parking": false,
+      "rooms": {
+        "total": 14
+      },
+      "amenities": {
+        "yes": [
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "비데",
+          "오리털 이불"
+        ],
+        "no": [
+          "칫솔·치약",
+          "잠옷",
+          "면도기",
+          "빗",
+          "면봉",
+          "샤워캡",
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_85",
+    "name": "게이세이 리치몬드 호텔 도쿄 오시아게",
+    "city": "도쿄",
+    "area": "오시아게",
+    "minRoom2Pax": 17,
+    "roomType": "스탠다드 더블",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://richmondhotel.jp/keisei-tokyo-oshiage/rooms/",
+    "reviewNote": "오시아게역 도보 1분 · 스카이트리 뷰 객실, 21㎡ 컴포트 더블에서 3인 이용 가능",
+    "tripHotelId": "81141182",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=81141182&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad368910/",
+    "location": {
+      "lat": 35.710947,
+      "lng": 139.814156,
+      "sourceUrl": "https://www.jalan.net/yad368910/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 21,
+    "roomType3Pax": "컴포트 더블 (엑스트라 베드)",
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=368910&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "게이세이 리치몬드 호텔 도쿄 오시아게",
+      "케이세이 리치몬드 호텔 도쿄 오시아게",
+      "게이세이 리치몬드 호텔 도쿄 오시아게"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "오시아게역",
+          "min": 1
+        }
+      ],
+      "parking": false,
+      "rooms": {
+        "total": 145
+      },
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "잠옷",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "면도기",
+          "빗",
+          "면봉",
+          "샤워캡",
+          "비데",
+          "오리털 이불"
+        ],
+        "no": [
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_86",
+    "name": "APA 호텔 앤 리조트 료고쿠 에키마에 타워",
+    "city": "도쿄",
+    "area": "료고쿠",
+    "minRoom2Pax": 11,
+    "roomType": "더블",
+    "bath": true,
+    "bathLabel": "대욕장·노천탕",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.jalan.net/yad346050/room/",
+    "reviewNote": "료고쿠역 도보 3분 · 지하 1층 대욕장과 노천탕, 트리플룸(20㎡) 있음",
+    "tripHotelId": "120443288",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=120443288&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad346050/",
+    "location": {
+      "lat": 35.69731,
+      "lng": 139.794386,
+      "sourceUrl": "https://www.jalan.net/yad346050/",
+      "verifiedAt": "2026-12-14"
+    },
+    "bathFeatures": {
+      "onsen": false,
+      "rotenburo": true,
+      "sauna": false,
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 20,
+    "roomType3Pax": "트리플룸",
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=346050&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "APA 호텔 앤 리조트 료고쿠 에키타워",
+      "아파 호텔 앤 리조트 료고쿠 에키마에 타워"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "료고쿠역",
+          "min": 3
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 1111
+      },
+      "roomMix": [
+        {
+          "type": "더블",
+          "count": 791,
+          "size": "11"
+        },
+        {
+          "type": "퀸",
+          "count": 60,
+          "size": "13"
+        },
+        {
+          "type": "트윈",
+          "count": 242,
+          "size": "13~37"
+        },
+        {
+          "type": "트리플",
+          "count": 18,
+          "size": "20"
+        }
+      ],
+      "bathHours": [
+        "15:00~다음 날 02:00",
+        "06:00~10:00"
+      ],
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "면도기",
+          "빗",
+          "면봉",
+          "샤워캡",
+          "비데",
+          "오리털 이불",
+          "유카타"
+        ],
+        "no": [
+          "잠옷",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_87",
+    "name": "슈퍼호텔 로하스 이케부쿠로",
+    "city": "도쿄",
+    "area": "이케부쿠로",
+    "minRoom2Pax": 11,
+    "roomType": "스탠다드 더블",
+    "bath": true,
+    "bathLabel": "인공 탄산천 대욕장",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.superhotel.co.jp/h_links/ikebukuro/gallery.html",
+    "reviewNote": "이케부쿠로역 도보 약 7분 · 고농도 인공 탄산천 대욕장(천연온천 아님), 트리플룸 13㎡",
+    "tripHotelId": "2863616",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=2863616&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad351775/",
+    "location": {
+      "lat": 35.735083,
+      "lng": 139.710409,
+      "sourceUrl": "https://www.jalan.net/yad351775/",
+      "verifiedAt": "2026-12-14"
+    },
+    "bathFeatures": {
+      "onsen": false,
+      "rotenburo": false,
+      "sauna": false,
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 13,
+    "roomType3Pax": "트리플룸",
+    "pax4": true,
+    "minRoom4Pax": 30,
+    "roomType4Pax": "스페리어룸",
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=351775&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "슈퍼호텔 로하스 이케부쿠로 역 북쪽 출구",
+      "슈퍼 호텔 로하스 이케부쿠로",
+      "슈퍼호텔 이케부쿠로역 북쪽 출구"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "이케부쿠로역",
+          "min": 7
+        }
+      ],
+      "parking": false,
+      "rooms": {
+        "total": 211
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 8,
+          "size": "9"
+        },
+        {
+          "type": "더블",
+          "count": 170,
+          "size": "11~13"
+        },
+        {
+          "type": "트윈",
+          "count": 15,
+          "size": "11~13"
+        }
+      ],
+      "bathHours": [
+        "15:00~다음 날 09:30"
+      ],
+      "amenities": {
+        "yes": [
+          "잠옷",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "비데",
+          "오리털 이불"
+        ],
+        "no": [
+          "칫솔·치약",
+          "빗",
+          "면봉",
+          "샤워캡",
+          "면도기",
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_88",
+    "name": "슈퍼호텔 이케부쿠로 서쪽 출구 천연온천",
+    "city": "도쿄",
+    "area": "이케부쿠로",
+    "minRoom2Pax": 12,
+    "roomType": "스탠다드 더블",
+    "bath": true,
+    "bathLabel": "천연온천 대욕장",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.jalan.net/yad348368/room/",
+    "reviewNote": "이케부쿠로역 C1b 출구 바로 옆 · 오쿠유가와라 천연온천 대욕장(노천탕 없음)",
+    "tripHotelId": "2510498",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=2510498&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad348368/",
+    "location": {
+      "lat": 35.732178,
+      "lng": 139.707007,
+      "sourceUrl": "https://www.jalan.net/yad348368/",
+      "verifiedAt": "2026-12-14"
+    },
+    "bathFeatures": {
+      "onsen": true,
+      "rotenburo": false,
+      "sauna": false,
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": null,
+    "roomType3Pax": "패밀리룸",
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=348368&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "슈퍼호텔 이케부쿠로 니시구치 천연온천",
+      "슈퍼호텔 이케부쿠로 서쪽 출구 천연온천",
+      "슈퍼 호텔 이케부쿠로 니시구치"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "이케부쿠로역",
+          "min": 1
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 201
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 87,
+          "size": "12~15"
+        },
+        {
+          "type": "더블",
+          "count": 86,
+          "size": "12~15"
+        },
+        {
+          "type": "트윈",
+          "count": 28,
+          "size": "12~15"
+        }
+      ],
+      "bathHours": [
+        "15:00~다음 날 09:00"
+      ],
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "비데",
+          "오리털 이불"
+        ],
+        "no": [
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_89",
+    "name": "더 비 이케부쿠로",
+    "city": "도쿄",
+    "area": "이케부쿠로",
+    "minRoom2Pax": 15,
+    "roomType": "스탠다드 더블",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.jalan.net/yad318408/room/",
+    "reviewNote": "이케부쿠로역 동쪽 출구 도보 3분 · 23㎡ 디럭스 트윈에서 3인 이용 가능",
+    "tripHotelId": "993900",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=993900&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad318408/",
+    "location": {
+      "lat": 35.732356,
+      "lng": 139.714271,
+      "sourceUrl": "https://www.jalan.net/yad318408/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 23,
+    "roomType3Pax": "디럭스 트윈",
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=318408&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "더 비 이케부쿠로",
+      "the b 이케부쿠로",
+      "더비 이케부쿠로"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "이케부쿠로역",
+          "min": 3
+        }
+      ],
+      "parking": false,
+      "rooms": {
+        "total": 175
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 71,
+          "size": "12~15"
+        },
+        {
+          "type": "더블",
+          "count": 47,
+          "size": "15~22"
+        },
+        {
+          "type": "트윈",
+          "count": 56,
+          "size": "18~23"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "칫솔·치약",
+          "잠옷",
+          "드라이어",
+          "샴푸",
+          "린스",
+          "바디워시",
+          "목욕 수건",
+          "세면 수건",
+          "면도기",
+          "빗",
+          "비데",
+          "오리털 이불"
+        ],
+        "no": [
+          "면봉",
+          "샤워캡",
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_90",
+    "name": "APA 호텔 앤 리조트 니시신주쿠 고초메 에키마에 타워",
+    "city": "도쿄",
+    "area": "신주쿠",
+    "minRoom2Pax": 10,
+    "roomType": "더블",
+    "bath": true,
+    "bathLabel": "대욕장·노천탕",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.apahotel.com/resort/nishishinjuku-tower/guestroom/",
+    "reviewNote": "니시신주쿠고초메역 도보 1분 · 2층 대욕장과 노천탕",
+    "tripHotelId": "22421892",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=22421892&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.apahotel.com/resort/nishishinjuku-tower/spa/",
+    "location": {
+      "lat": 35.689624,
+      "lng": 139.683523,
+      "sourceUrl": "https://www.jalan.net/yad301471/",
+      "verifiedAt": "2026-12-14"
+    },
+    "bathFeatures": {
+      "onsen": false,
+      "rotenburo": true,
+      "sauna": false,
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 15,
+    "roomType3Pax": "트리플",
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=301471&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "아파 호텔 앤 리조트 니시신주쿠 고초메 에키마에 타워",
+      "APA 호텔 니시신주쿠 고초메 에키마에 타워",
+      "아파호텔 니시신주쿠고초메"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "니시신주쿠고초메역",
+          "min": 1
+        }
+      ],
+      "conbini": true,
+      "parking": true,
+      "rooms": {
+        "total": 710
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 420,
+          "size": "10"
+        },
+        {
+          "type": "세미더블",
+          "count": 93,
+          "size": "10"
+        },
+        {
+          "type": "더블",
+          "count": 142,
+          "size": "10"
+        },
+        {
+          "type": "트윈",
+          "count": 51,
+          "size": "13~26"
+        },
+        {
+          "type": "트리플",
+          "count": 4,
+          "size": "15"
+        }
+      ],
+      "bathHours": [
+        "15:00~다음 날 02:00",
+        "06:00~10:00"
+      ],
+      "bathRules": [
+        "투숙객 전용·무료",
+        "준천연(인공) 입욕수, 대욕전 2층"
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "오리털 이불",
+          "빗",
+          "목욕 수건",
+          "유카타",
+          "면도기",
+          "샴푸",
+          "샤워캡",
+          "린스",
+          "면봉"
+        ],
+        "no": [
+          "잠옷",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_91",
+    "name": "APA 호텔 신주쿠 교엔마에",
+    "city": "도쿄",
+    "area": "신주쿠",
+    "minRoom2Pax": 11,
+    "roomType": "더블",
+    "bath": true,
+    "bathLabel": "대욕장",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.jalan.net/yad333633/room/",
+    "reviewNote": "신주쿠교엔마에역 도보 1분 · 지하 1층 대욕장",
+    "tripHotelId": "22936682",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=22936682&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad333633/",
+    "location": {
+      "lat": 35.688889,
+      "lng": 139.708875,
+      "sourceUrl": "https://www.jalan.net/yad333633/",
+      "verifiedAt": "2026-12-14"
+    },
+    "bathFeatures": {
+      "onsen": false,
+      "rotenburo": false,
+      "sauna": false,
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": false,
+    "minRoom3Pax": null,
+    "roomType3Pax": null,
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=333633&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "아파 호텔 신주쿠 교에마에",
+      "APA 호텔 신주쿠교엔마에",
+      "아파호텔 신주쿠 교엔마에"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "신주쿠교엔마에역",
+          "min": 1
+        },
+        {
+          "station": "신주쿠산초메역",
+          "min": 3
+        },
+        {
+          "station": "신주쿠역",
+          "min": 9
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 411
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 282,
+          "size": "11"
+        },
+        {
+          "type": "더블",
+          "count": 102,
+          "size": "11"
+        },
+        {
+          "type": "트윈",
+          "count": 27,
+          "size": "13~26"
+        }
+      ],
+      "bathHours": [
+        "15:00~24:00",
+        "06:00~10:00"
+      ],
+      "bathRules": [
+        "투숙객 전용·무료",
+        "지하 1층 대욕장"
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "오리털 이불",
+          "빗",
+          "목욕 수건",
+          "유카타",
+          "면도기",
+          "샴푸",
+          "샤워캡",
+          "린스",
+          "면봉"
+        ],
+        "no": [
+          "잠옷",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_92",
+    "name": "APA 호텔 신주쿠 가부키초 타워",
+    "city": "도쿄",
+    "area": "신주쿠",
+    "minRoom2Pax": 11,
+    "roomType": "더블",
+    "bath": true,
+    "bathLabel": "대욕장·노천탕",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.jalan.net/yad355647/room/",
+    "reviewNote": "서부신주쿠역 도보 2분 · 28층 대욕장과 노천탕",
+    "tripHotelId": "22936444",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=22936444&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad355647/",
+    "location": {
+      "lat": 35.695814,
+      "lng": 139.701205,
+      "sourceUrl": "https://www.jalan.net/yad355647/",
+      "verifiedAt": "2026-12-14"
+    },
+    "bathFeatures": {
+      "onsen": false,
+      "rotenburo": true,
+      "sauna": false,
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": false,
+    "minRoom3Pax": null,
+    "roomType3Pax": null,
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=355647&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "아파 호텔 신주쿠 가부키초 타워",
+      "APA 호텔 신주쿠 가부키초타워",
+      "아파호텔 신주쿠 가부키쵸 타워"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "서부신주쿠역",
+          "min": 2
+        },
+        {
+          "station": "신주쿠역",
+          "min": 6
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 620
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 275,
+          "size": "11"
+        },
+        {
+          "type": "더블",
+          "count": 319,
+          "size": "11"
+        },
+        {
+          "type": "트윈",
+          "count": 26,
+          "size": "17~25"
+        }
+      ],
+      "bathHours": [
+        "15:00~다음 날 01:00",
+        "06:00~10:00"
+      ],
+      "bathRules": [
+        "투숙객 전용·무료",
+        "28층 대욕장, 준천연(인공) 입욕수"
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "오리털 이불",
+          "빗",
+          "목욕 수건",
+          "유카타",
+          "면도기",
+          "샴푸",
+          "샤워캡",
+          "린스",
+          "면봉"
+        ],
+        "no": [
+          "잠옷",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_93",
+    "name": "닛폰 세이넨칸 호텔",
+    "city": "도쿄",
+    "area": "신주쿠",
+    "minRoom2Pax": 18,
+    "roomType": "슈페리어 세미더블",
+    "bath": true,
+    "bathLabel": "대욕장",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://nippon-seinenkan.or.jp/room/room_superior.html",
+    "reviewNote": "가이엔마에역 도보 5분 · 10층 대욕장, 1층 패밀리마트",
+    "tripHotelId": "8592221",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=8592221&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://nippon-seinenkan.or.jp/facility/",
+    "location": {
+      "lat": 35.673946,
+      "lng": 139.715808,
+      "sourceUrl": "https://www.jalan.net/yad335762/",
+      "verifiedAt": "2026-12-14"
+    },
+    "bathFeatures": {
+      "onsen": false,
+      "rotenburo": false,
+      "sauna": false,
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 27,
+    "roomType3Pax": "슈페리어 트리플",
+    "pax4": true,
+    "minRoom4Pax": 27,
+    "roomType4Pax": "디럭스 라지베드 트윈(4인)",
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=335762&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "니혼 세이넨칸 호텔",
+      "일본청년관 호텔",
+      "닛폰 세이넨칸 호텔"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "가이엔마에역",
+          "min": 5
+        },
+        {
+          "station": "고쿠리쓰교기조역",
+          "min": 10
+        },
+        {
+          "station": "센다가야역",
+          "min": 12
+        }
+      ],
+      "conbini": true,
+      "parking": true,
+      "rooms": {
+        "total": 220
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 52,
+          "size": "18"
+        },
+        {
+          "type": "더블",
+          "count": 80,
+          "size": "18~22"
+        },
+        {
+          "type": "트윈",
+          "count": 87,
+          "size": "18~27"
+        },
+        {
+          "type": "스위트",
+          "count": 1,
+          "size": null
+        }
+      ],
+      "bathHours": [
+        "06:00~10:00",
+        "16:00~다음 날 01:00"
+      ],
+      "bathRules": [
+        "천연온천 아님",
+        "객실 타월·바스타월 지참",
+        "여성탕은 프런트에서 전용 키를 받아야 입장"
+      ],
+      "amenities": {
+        "yes": [
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "오리털 이불",
+          "빗",
+          "목욕 수건",
+          "면도기",
+          "샴푸",
+          "잠옷",
+          "린스",
+          "면봉"
+        ],
+        "no": [
+          "세면 수건",
+          "유카타",
+          "샤워캡",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_94",
+    "name": "호텔 그루브 신주쿠",
+    "city": "도쿄",
+    "area": "신주쿠",
+    "minRoom2Pax": 21,
+    "roomType": "슈페리어 킹·퀸·트윈",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.panpacific.com/ja/hotels-and-resorts/hotel-groove-shinjuku/sleep/superior-room.html",
+    "reviewNote": "서부신주쿠역 도보 1분 · 2023년 개관, 슈페리어 21~22㎡부터",
+    "tripHotelId": "104599557",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=104599557&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad350894/",
+    "location": {
+      "lat": 35.695814,
+      "lng": 139.700683,
+      "sourceUrl": "https://www.jalan.net/yad350894/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 27,
+    "roomType3Pax": "디럭스 트리플(트윈 + 엑스트라 베드)",
+    "pax4": true,
+    "minRoom4Pax": 61,
+    "roomType4Pax": "재패니즈 스위트(최대 6인)",
+    "paxSourceUrl": "https://www.panpacific.com/ja/hotels-and-resorts/hotel-groove-shinjuku/sleep/deluxe-room.html",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "호텔 그루브 신주쿠",
+      "호텔 그루브 신주쿠 파크로얄",
+      "호텔 그루브 신주쿠, 파크로열 호텔",
+      "파크로얄 호텔 그루브 신주쿠"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "서부신주쿠역",
+          "min": 1
+        },
+        {
+          "station": "신주쿠니시구치역",
+          "min": 6
+        },
+        {
+          "station": "신주쿠역",
+          "min": 7
+        }
+      ],
+      "parking": false,
+      "rooms": {
+        "total": 538
+      },
+      "roomMix": [
+        {
+          "type": "킹",
+          "count": 164,
+          "size": "22~32"
+        },
+        {
+          "type": "트윈",
+          "count": 252,
+          "size": "22~37"
+        },
+        {
+          "type": "트리플",
+          "count": 10,
+          "size": "37"
+        },
+        {
+          "type": "스위트",
+          "count": 3,
+          "size": "53~61"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "오리털 이불",
+          "빗",
+          "목욕 수건",
+          "면도기",
+          "샴푸",
+          "잠옷",
+          "린스",
+          "면봉"
+        ],
+        "no": [
+          "유카타",
+          "샤워캡",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_95",
+    "name": "소테츠 프레사 인 히가시신주쿠",
+    "city": "도쿄",
+    "area": "신주쿠",
+    "minRoom2Pax": 14.5,
+    "roomType": "더블",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.sotetsu-hotels.com/fresa-inn/higashishinjuku/rooms/",
+    "reviewNote": "히가시신주쿠역 도보 1분 · 시몬스 침대, 더블 14.5㎡부터",
+    "tripHotelId": "688315",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688315&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad318247/",
+    "location": {
+      "lat": 35.698523,
+      "lng": 139.70778,
+      "sourceUrl": "https://www.jalan.net/yad318247/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": false,
+    "minRoom3Pax": null,
+    "roomType3Pax": null,
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=318247&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "소테쓰 프레사 인 히가시신주쿠",
+      "소테츠 프레사인 히가시신주쿠",
+      "소테츠 프레사 인 도쿄 히가시신주쿠"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "히가시신주쿠역",
+          "min": 1
+        },
+        {
+          "station": "신오쿠보역",
+          "min": 15
+        },
+        {
+          "station": "신주쿠역",
+          "min": 20
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 311
+      },
+      "roomMix": [
+        {
+          "type": "더블",
+          "count": 270,
+          "size": "14~20"
+        },
+        {
+          "type": "트윈",
+          "count": 41,
+          "size": "21~24"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "오리털 이불",
+          "목욕 수건",
+          "샴푸",
+          "린스"
+        ],
+        "no": [
+          "칫솔·치약",
+          "빗",
+          "유카타",
+          "면도기",
+          "잠옷",
+          "샤워캡",
+          "가운",
+          "면봉"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_96",
+    "name": "사쿠라 호텔 이케부쿠로",
+    "city": "도쿄",
+    "area": "이케부쿠로",
+    "minRoom2Pax": 12,
+    "roomType": "더블",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.sakura-hotel.co.jp/ikebukuro/",
+    "reviewNote": "이케부쿠로역 서쪽 출구 도보 3분 · 더블 12㎡, 3·4인 객실 있음",
+    "tripHotelId": "686621",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=686621&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad382604/",
+    "location": {
+      "lat": 35.733596,
+      "lng": 139.708819,
+      "sourceUrl": "https://www.jalan.net/yad382604/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 12,
+    "roomType3Pax": "더블 + 엑스트라 베드(소파베드)",
+    "pax4": true,
+    "minRoom4Pax": 12,
+    "roomType4Pax": "4인 2단 침대룸(공용 욕실)",
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=382604&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "사쿠라호텔 이케부쿠로",
+      "Sakura Hotel Ikebukuro"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "이케부쿠로역",
+          "min": 3
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 92
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 61,
+          "size": "11"
+        },
+        {
+          "type": "더블",
+          "count": 19,
+          "size": "12"
+        },
+        {
+          "type": "트윈",
+          "count": 7,
+          "size": "11"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "오리털 이불",
+          "빗",
+          "목욕 수건",
+          "면도기",
+          "샴푸",
+          "잠옷",
+          "린스"
+        ],
+        "no": [
+          "유카타",
+          "샤워캡",
+          "가운",
+          "면봉"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_97",
+    "name": "다이이치 인 이케부쿠로",
+    "city": "도쿄",
+    "area": "이케부쿠로",
+    "minRoom2Pax": 14,
+    "roomType": "세미더블",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.hankyu-hotel.com/hotel/dh/ikebukuro/accommodation/semi-double-sd2",
+    "reviewNote": "이케부쿠로역 동쪽 출구 도보 2분 · 1층 편의점, 24㎡ 트리플·29㎡ 4인실",
+    "tripHotelId": "688294",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688294&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad324627/",
+    "location": {
+      "lat": 35.732155,
+      "lng": 139.712968,
+      "sourceUrl": "https://www.jalan.net/yad324627/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 24,
+    "roomType3Pax": "스튜디오 트리플",
+    "pax4": true,
+    "minRoom4Pax": 29,
+    "roomType4Pax": "포스 룸(4인실)",
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=324627&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "다이이치 인 이케부쿠로",
+      "제일 인 이케부쿠로",
+      "다이치 인 이케부쿠로"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "이케부쿠로역",
+          "min": 2
+        }
+      ],
+      "conbini": true,
+      "parking": false,
+      "rooms": {
+        "total": 139
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 75,
+          "size": "14~16"
+        },
+        {
+          "type": "더블",
+          "count": 8,
+          "size": "24"
+        },
+        {
+          "type": "트윈",
+          "count": 56,
+          "size": "16~29"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "오리털 이불",
+          "빗",
+          "목욕 수건",
+          "유카타",
+          "면도기",
+          "샴푸",
+          "잠옷",
+          "린스",
+          "면봉"
+        ],
+        "no": [
+          "샤워캡",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "tokyo_98",
+    "name": "센츄리온 호텔 이케부쿠로",
+    "city": "도쿄",
+    "area": "이케부쿠로",
+    "minRoom2Pax": 14,
+    "roomType": "스탠더드 더블",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "verifiedAt": "2026-12-14",
+    "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
+    "officialSourceUrl": "https://www.centurion-hotel.com/ikebukuro/rooms/",
+    "reviewNote": "이케부쿠로역 도보 3분 · 1층 편의점, 스탠더드 더블 14㎡부터",
+    "tripHotelId": "2199152",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=2199152&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad393933/",
+    "location": {
+      "lat": 35.731922,
+      "lng": 139.714477,
+      "sourceUrl": "https://www.jalan.net/yad393933/",
+      "verifiedAt": "2026-12-14"
+    },
+    "pax3": true,
+    "minRoom3Pax": 28,
+    "roomType3Pax": "디럭스 패밀리",
+    "pax4": true,
+    "minRoom4Pax": 28,
+    "roomType4Pax": "디럭스 패밀리(최대 5인)",
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=393933&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-14",
+    "aliases": [
+      "센추리온 호텔 이케부쿠로",
+      "센츄리온 호텔 이케부쿠로 스테이션",
+      "센추리온호텔 이케부쿠로"
+    ],
+    "details": {
+      "access": [
+        {
+          "station": "이케부쿠로역",
+          "min": 3
+        }
+      ],
+      "conbini": true,
+      "parking": true,
+      "rooms": {
+        "total": 145
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 92,
+          "size": "14~15"
+        },
+        {
+          "type": "더블",
+          "count": 23,
+          "size": "18~22"
+        },
+        {
+          "type": "트윈",
+          "count": 31,
+          "size": "22~28"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "오리털 이불",
+          "빗",
+          "목욕 수건",
+          "면도기",
+          "샴푸",
+          "잠옷",
+          "린스",
+          "면봉"
+        ],
+        "no": [
+          "유카타",
+          "샤워캡",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-14"
+    }
   }
 ];
