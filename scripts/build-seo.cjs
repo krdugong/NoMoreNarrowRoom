@@ -21,6 +21,8 @@ const CITIES = [
     areas: {'삿포로역': 'sapporo-station', '오도리': 'odori', '다누키코지': 'tanukikoji', '스스키노': 'susukino'}},
   {slug: 'osaka', name: '오사카', en: 'OSAKA', file: 'osaka.html', data: 'data/osaka-hotels.js',
     areas: {'난바': 'namba', '신사이바시': 'shinsaibashi', '우메다': 'umeda', '혼마치': 'honmachi', '요도야바시': 'yodoyabashi', '닛폰바시': 'nipponbashi', '신세카이': 'shinsekai', '유니버설시티': 'universal-city'}},
+  {slug: 'nagoya', name: '나고야', en: 'NAGOYA', file: 'nagoya.html', data: 'data/nagoya-hotels.js',
+    areas: {'나고야역': 'nagoya-station', '사카에': 'sakae', '후시미': 'fushimi', '마루노우치': 'marunouchi', '가나야마': 'kanayama'}},
 ];
 const MIN_LIST = 3;   // landing pages with fewer hotels than this would be thin, so they are not built
 const LARGE = 20;     // ㎡ threshold for the "넓은 호텔" pages
@@ -36,6 +38,11 @@ const bathText = h => ({yes: '대욕장 있음', no: '대욕장 없음', unknown
 const byRoom = (a, b) => (num(b.minRoom2Pax) ? b.minRoom2Pax : -1) - (num(a.minRoom2Pax) ? a.minRoom2Pax : -1) || a.name.localeCompare(b.name, 'ko');
 const byPopular = (a, b) => (a.popularityRank ?? 999) - (b.popularityRank ?? 999) || byRoom(a, b);
 const mentions = h => h.community ? h.community.mentions : 0;
+// community.basis/unit/what let a city use a different mention source (나고야: 한국어 여행 블로그 글 수).
+const comBasis = h => (h.community && h.community.basis) || '한국 여행자 커뮤니티의 2023년 1월~2026년 10월 게시글';
+const comUnit = h => (h.community && h.community.unit) || '건';
+const comWhat = h => (h.community && h.community.what) || '이 호텔의 대욕장';
+const comSummary = h => h.community && h.community.summary ? ` 자주 나온 평가: ${h.community.summary}.` : '';
 const byCommunity = (a, b) => mentions(b) - mentions(a) || byRoom(a, b);   // 후기 언급 수가 많은 순, 같으면 방 넓은 순
 const isBoilerplate = note => !note || /일정 중심으로 비교할 호텔$/.test(note);
 function roomFeel(m) {
@@ -78,12 +85,13 @@ const TAX = {
   tokyo: '도쿄도 숙박세는 1인 1박 요금이 1만 엔 이상 1만 5천 엔 미만이면 100엔, 1만 5천 엔 이상이면 200엔이고 1만 엔 미만은 없습니다(2026년 10월 기준, 인상이 논의되고 있으니 예약 화면의 세금 안내도 확인하세요).',
   sapporo: '삿포로는 2026년부터 홋카이도 숙박세와 삿포로시 숙박세가 함께 붙어 1인 1박 수백 엔 수준이며, 금액은 숙박 요금 구간에 따라 다릅니다. 정확한 금액은 예약 화면의 세금 안내에서 확인하세요.',
   osaka: '오사카시 숙박세는 1인 1박 요금이 7천 엔 이상 1만 5천 엔 미만이면 100엔, 1만 5천 엔 이상 2만 엔 미만이면 200엔, 2만 엔 이상이면 300엔이고 7천 엔 미만은 없습니다(2026년 10월 기준, 예약 화면의 세금 안내도 확인하세요).',
+  nagoya: '나고야시는 2026년 12월 현재 숙박세를 걷지 않습니다(시가 도입을 검토하는 단계입니다). 예약 전에 예약 화면의 세금 안내를 한 번 더 확인하세요.',
 };
 const BATH_HOWTO = '객실에서 관내복이나 가운으로 갈아입고 객실 열쇠만 들고 내려가면 됩니다. 수영복은 입을 수 없고 알몸으로 입욕하며, 샴푸·바디워시·드라이어는 대욕장에 비치돼 있습니다. 수건도 대욕장에 두는 호텔이 많지만 객실 수건을 챙겨야 하는 곳도 있으니 안내문을 확인하세요. 문신이 있으면 입장을 제한하는 호텔이 많고 커버 스티커 허용 여부는 호텔마다 다릅니다. 이용 시간은 보통 15시부터 다음 날 10시 전후이고 심야 청소 시간에는 닫습니다.';
 const kidsBathText = list => { const lim = list.filter(h => h.bath === true && /세 이상|성인 전용/.test(h.bathLabel || '')); return `기저귀를 찬 아기는 입욕이 안 되는 곳이 대부분이고, 이성 아동 동반은 미취학이나 초등 저학년까지로 제한하는 호텔이 많습니다. 가족 객실을 고르면 객실 욕실도 같이 확인하세요.${lim.length ? ` 연령 제한이 확인된 곳: ${lim.map(h => `${h.name}(${h.bathLabel})`).join(', ')}.` : ''}`; };
 const roomTypeCat = t => !t ? '객실 유형 확인 중' : /화양실|패밀리|포스|4베드|쿼드|스위트/.test(t) ? '화양실·패밀리룸' : /트리플/.test(t) ? '트리플룸' : /트윈|더블|퀸|킹|세미/.test(t) ? '트윈·더블에 추가 침대' : '기타 객실';
 const catCounts = (list, n) => { const m = {}; list.forEach(h => { const k = roomTypeCat(paxRoom(h, n)); m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}곳`).join(', '); };
-const baseTypeCounts = list => ['더블', '트윈', '세미더블', '싱글', '퀸', '킹'].map(t => [t, list.filter(h => (h.roomType || '').includes(t)).length]).filter(x => x[1]).map(([t, n]) => `${t} ${n}곳`).join(', ');
+const baseTypeCounts = list => ['더블', '트윈', '세미더블', '싱글', '퀸', '킹'].map(t => [t, list.filter(h => (h.roomType || '').replace(t === '더블' ? /세미더블/g : /$^/, '').includes(t)).length]).filter(x => x[1]).map(([t, n]) => `${t} ${n}곳`).join(', ');
 // 3인·4인 객실을 검색 의도에 맞게 묶는다: 처음부터 N인용 객실(트리플·화양실·패밀리) → 트윈·더블+추가 침대 → 60㎡ 이상 넓은 객실.
 const SUITE = 60;
 const dedicated = (h, n) => (n === 3 ? /트리플|화양|패밀리|쿼드|포스|4베드|3베드|다다미|와실|일본식|코너|그룹|스위트/ : /쿼드|포스|4베드|화양|패밀리|다다미|와실|일본식|그룹|2베드룸|스위트/).test(paxRoom(h, n) || '');
@@ -166,7 +174,7 @@ const TAB_ICONS = {
 };
 function tabbar(rel, html) {
   rel = rel.split(path.sep).join('/');
-  const m = rel.match(/(?:^|\/|-)(fukuoka|tokyo|sapporo|osaka)(?=[/._-])/);
+  const m = rel.match(/(?:^|\/|-)(fukuoka|tokyo|sapporo|osaka|nagoya)(?=[/._-])/);
   const city = m ? m[1] : 'fukuoka', known = !!m;
   const area = (html.match(/href="\/simulator\.html\?area=([\d.]+)"/) || [])[1];
   const on = /simulator\.html$/.test(rel) ? 'sim' : /\/(bath|onsen|rotenburo|sauna)\//.test(rel) ? 'bath' : /\/(triple|quad|family)\//.test(rel) ? 'family' : rel === 'index.html' ? 'home' : known ? 'city' : '';
@@ -177,7 +185,7 @@ function tabbar(rel, html) {
     ['bath', `/${city}/bath/`, '대욕장'],
     ['family', `/${city}/family/`, '가족·3인'],
   ];
-  return `<nav class="tabbar" aria-label="바로가기"${known ? ` data-city="${city}"` : ''}>${tabs.map(([k, href, label]) => `<a class="tab-${k}${k === on ? ' on' : ''}" href="${href}"${k === on ? ' aria-current="page"' : ''}>${TAB_ICONS[k]}<span>${label}</span></a>`).join('')}</nav><script>(function(){try{var n=document.currentScript.previousElementSibling,c=n.getAttribute('data-city');if(c){localStorage.setItem('nmnr-city',c);return}c=localStorage.getItem('nmnr-city');if(!c||!/^(fukuoka|tokyo|sapporo|osaka)$/.test(c))return;n.querySelector('.tab-city').href='/'+c+'.html';n.querySelector('.tab-bath').href='/'+c+'/bath/';n.querySelector('.tab-family').href='/'+c+'/family/'}catch(e){}})();</script>`;
+  return `<nav class="tabbar" aria-label="바로가기"${known ? ` data-city="${city}"` : ''}>${tabs.map(([k, href, label]) => `<a class="tab-${k}${k === on ? ' on' : ''}" href="${href}"${k === on ? ' aria-current="page"' : ''}>${TAB_ICONS[k]}<span>${label}</span></a>`).join('')}</nav><script>(function(){try{var n=document.currentScript.previousElementSibling,c=n.getAttribute('data-city');if(c){localStorage.setItem('nmnr-city',c);return}c=localStorage.getItem('nmnr-city');if(!c||!/^(fukuoka|tokyo|sapporo|osaka|nagoya)$/.test(c))return;n.querySelector('.tab-city').href='/'+c+'.html';n.querySelector('.tab-bath').href='/'+c+'/bath/';n.querySelector('.tab-family').href='/'+c+'/family/'}catch(e){}})();</script>`;
 }
 function addNaverAnalytics(dir) {
   for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
@@ -422,7 +430,7 @@ function hotelPage(h, c, cityHotels) {
   lines.push(s === 'yes' ? `대욕장 정보는 '${h.bathLabel}'로 확인했습니다. 이용 시간과 객실별 이용 조건은 예약 전 호텔에서 다시 확인하세요.` : s === 'no' ? '대욕장은 없는 것으로 확인했습니다. 객실 욕실만 이용할 수 있습니다.' : '대욕장 여부는 아직 확인 중입니다.');
   if (h.pax3 !== undefined || h.pax4 !== undefined) lines.push(`3·4인 투숙: ${paxText(h, 3)}, ${paxText(h, 4)}${h.paxVerifiedAt ? `(현지 예약 사이트 ${h.paxVerifiedAt} 기준)` : ''}.`);
   if (!isBoilerplate(h.reviewNote)) lines.push(`한줄 메모: ${h.reviewNote}.`.replace('..', '.'));
-  if (h.community) lines.push(`한국 여행자 커뮤니티의 2023년 1월~2026년 10월 게시글 중 ${h.community.mentions}건이 이 호텔의 대욕장을 언급했습니다(${c.name} 대욕장 호텔 중 ${h.community.rank}위). 자주 나온 평가: ${h.community.summary}.`.replace('..', '.'));
+  if (h.community) lines.push(`${comBasis(h)} 중 ${h.community.mentions}${comUnit(h)}이 ${comWhat(h)}을 언급했습니다(${c.name} 대욕장 호텔 중 ${h.community.rank}위).${comSummary(h)}`.replace('..', '.'));
   if (h.aliases && h.aliases.length) lines.push(`다른 표기: ${h.aliases.join(', ')}.`);
   const dx = detailHtml(h, c, cityHotels) || {};
   const similar = cityHotels.filter(x => x !== h && num(x.minRoom2Pax) && num(h.minRoom2Pax) && Math.abs(x.minRoom2Pax - h.minRoom2Pax) <= 2.5).sort(byRoom).slice(0, 6);
@@ -438,7 +446,7 @@ function hotelPage(h, c, cityHotels) {
     h.details && h.details.amenities && h.details.amenities.yes.length && {q: `${h.name}에 잠옷이나 칫솔 같은 비품이 있나요?`, a: `객실 비품으로 ${jo(h.details.amenities.yes.slice(0, 8).join(', ') + (h.details.amenities.yes.length > 8 ? ' 등' : ''), '이', '가')} 있습니다.${h.details.amenities.no.length ? ` ${jo(h.details.amenities.no.join(', '), '은', '는')} 없습니다.` : ''}`},
     h.details && h.details.rooms && h.details.rooms.total && {q: `${jo(h.name, '은', '는')} 객실이 몇 개인가요?`, a: `전체 ${h.details.rooms.total}실입니다${h.details.roomMix && h.details.roomMix.length ? `: ${h.details.roomMix.map(r => `${r.type} ${r.count}실${r.size ? `(${r.size}㎡)` : ''}`).join(', ')}` : ''}.`},
     s === 'yes' && {q: `${h.name} 대욕장 이용 시간과 조건은?`, a: `${/유료|전용|회원|세 이상/.test(h.bathLabel || '') ? `이 호텔은 '${h.bathLabel}' 조건이 있습니다. ` : '투숙객은 무료로 이용합니다. '}${h.details && h.details.bathHours ? `이용 시간은 ${h.details.bathHours.join(', ')}입니다.${h.details.bathRules && h.details.bathRules.length ? ` ${h.details.bathRules.join(', ')}.` : ''}` : '일본 도심 호텔 대욕장은 보통 15시부터 다음 날 10시 전후까지 열고 심야 청소 시간에는 닫으며, 문신이 있으면 입장이 제한될 수 있습니다.'} 시간은 바뀔 수 있으니 체크인 때 안내문을 확인하세요.`},
-    h.community && {q: `${h.name} 대욕장, 한국 여행자 후기에서 많이 언급되나요?`, a: `한국 여행자 커뮤니티 게시글(2023년 1월~2026년 10월) ${h.community.mentions}건이 이 호텔의 대욕장을 언급해, ${c.name} 대욕장 호텔 중 ${h.community.rank}위입니다. 자주 나온 평가는 '${h.community.summary}'입니다.`},
+    h.community && {q: `${h.name} 대욕장, 한국 여행자 후기에서 많이 언급되나요?`, a: `${comBasis(h)} 중 ${h.community.mentions}${comUnit(h)}이 ${comWhat(h)}을 언급해, ${c.name} 대욕장 호텔 중 ${h.community.rank}위입니다.${h.community.summary ? ` 자주 나온 평가는 '${h.community.summary}'입니다.` : ''}`},
   ].filter(Boolean);
   const img = card(`hotel-${hotelSlug(h)}`, {title: h.name, sub: `${c.name} ${h.area} · ${h.roomType}`, big: sizeText(h), bath: s === 'yes' ? '♨ 대욕장 있음' : bathText(h), isHotel: true});
   const url = hotelUrl(h);
@@ -509,7 +517,7 @@ function cityPage(c, hotels) {
   const faqs = [
     {q: `${c.name}에서 방이 넓은 호텔은 어디인가요?`, a: `2인 기본 객실 기준으로 ${widest.map(h => `${h.name}(${sizeText(h)})`).join(', ')} 순으로 넓습니다.`},
     {q: `${c.name} 대욕장 호텔은 몇 곳인가요?`, a: `비교 중인 ${n}곳 중 ${baths.length}곳에서 대욕장(온천·스파 포함)을 확인했습니다.`},
-    ...(hotels.some(h => h.community) ? [{q: `${c.name}에서 한국 여행자가 많이 찾는 대욕장 호텔은?`, a: `한국 여행자 커뮤니티 게시글(2023년 1월~2026년 10월) 언급 수 기준으로 ${hotels.filter(h => h.community && h.bath === true).sort(byCommunity).slice(0, 5).map(h => `${h.name}(${h.community.mentions}건)`).join(', ')} 순입니다. 대욕장 호텔 페이지는 이 순서로 정렬되어 있습니다.`}] : []),
+    ...(hotels.some(h => h.community) ? [{q: `${c.name}에서 한국 여행자가 많이 찾는 대욕장 호텔은?`, a: `${comBasis(hotels.find(h => h.community))} 언급 수 기준으로 ${hotels.filter(h => h.community && h.bath === true).sort(byCommunity).slice(0, 5).map(h => `${h.name}(${h.community.mentions}${comUnit(h)})`).join(', ')} 순입니다. 대욕장 호텔 페이지는 이 순서로 정렬되어 있습니다.`}] : []),
     {q: `${c.name}에서 3명이 한 방에 묵을 수 있는 호텔은?`, a: `${n}곳 중 ${hotels.filter(h => h.pax3).length}곳에 3인 플랜이 있습니다${hotels.some(h => h.pax3) ? `: ${[...hotels.filter(h => h.pax3)].sort(byPax(3)).slice(0, 5).map(h => `${h.name}(${paxSizeText(h, 3)})`).join(', ')} 등` : ''}. 자세한 목록은 '${c.name} ${PAX[3].kw}' 페이지에서 볼 수 있습니다.`},
     {q: `${c.name} 대욕장 호텔 중 3인·4인이 한 방에 묵을 수 있는 곳은?`, a: `대욕장 호텔 ${baths.length}곳 중 3인 플랜이 있는 곳은 ${baths.filter(h => h.pax3).length}곳, 4인은 ${baths.filter(h => h.pax4).length}곳입니다${baths.some(h => h.pax4) ? `. 4인까지 되는 곳: ${baths.filter(h => h.pax4).sort(byPax(4)).slice(0, 5).map(h => `${h.name}(${paxSizeText(h, 4)})`).join(', ')}${baths.filter(h => h.pax4).length > 5 ? ' 등' : ''}` : ''}. 도시 페이지에서 '투숙 인원'과 '대욕장' 필터를 같이 켜면 바로 추릴 수 있습니다.`},
     {q: `${c.name} 호텔 대욕장은 어떻게 이용하나요? 준비물이 있나요?`, a: BATH_HOWTO},
@@ -606,9 +614,9 @@ function homePage() {
   const file = path.join(root, 'index.html');
   let html = fs.readFileSync(file, 'utf8');
   const updated = maxDate(all), url = `${BASE}/`;
-  const title = 'NoMoreNarrowRoom - 일본 호텔 방 크기·대욕장 비교 (후쿠오카·도쿄·삿포로·오사카)';
-  const desc = `일본 호텔 ${all.length}곳의 2인 기본 객실 면적과 대욕장을 비교하세요. 후쿠오카·도쿄·삿포로·오사카 대욕장 호텔, 방 넓은 호텔, 지역별 호텔을 호텔 공식 자료 기준으로 정리했습니다.`;
-  const img = card('home', {title: '일본 호텔 방 크기·대욕장 비교', sub: `후쿠오카·도쿄·삿포로·오사카 ${all.length}곳`});
+  const title = 'NoMoreNarrowRoom - 일본 호텔 방 크기·대욕장 비교 (후쿠오카·도쿄·삿포로·오사카·나고야)';
+  const desc = `일본 호텔 ${all.length}곳의 2인 기본 객실 면적과 대욕장을 비교하세요. 후쿠오카·도쿄·삿포로·오사카·나고야 대욕장 호텔, 방 넓은 호텔, 지역별 호텔을 호텔 공식 자료 기준으로 정리했습니다.`;
+  const img = card('home', {title: '일본 호텔 방 크기·대욕장 비교', sub: `후쿠오카·도쿄·삿포로·오사카·나고야 ${all.length}곳`});
   const site = {'@context': 'https://schema.org', '@type': 'WebSite', name: cfg.siteName, alternateName: '노모어내로우룸', url: abs(url), inLanguage: 'ko-KR'};
   const head = headTags({title, desc, url, image: img, updated, jsonld: [site, webPageLd(title, desc, url, updated)]});
   html = replaceBetween(html, '<!-- seo-head:start -->', '<!-- seo-head:end -->', '\n' + head + '\n', (h, block) => h.replace(/<title>[\s\S]*?<\/title>\s*<meta name="description"[^>]*>/, block));
