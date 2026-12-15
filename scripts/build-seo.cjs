@@ -708,6 +708,13 @@ function homePage() {
   const mapBlock = japanMap.render(cityData.filter(({c}) => c.geo).map(({c, hotels}) => ({name: c.name, href: `./${c.file}`, count: hotels.length, geo: c.geo})));
   html = replaceBetween(html, '<!-- japan-map:start -->', '<!-- japan-map:end -->', mapBlock, (h, block) => h.replace('</div></div></section>\n<section class="home-method', '</div>' + block + '</div></section>\n<section class="home-method'));
   if (!html.includes('assets/seo.css')) html = html.replace(/(<link rel="stylesheet" href="assets\/site\.css[^"]*">)/, `$1<link rel="stylesheet" href="assets/seo.css?v=${ASSET_V}">`);
+  // 손으로 쓴 도시 고르기·도시 카드·합계·noscript 링크의 숫자를 데이터에 맞춘다(도시를 더해도 숫자가 어긋나지 않게).
+  for (const {c, hotels} of cityData) {
+    html = html.replace(new RegExp(`(<option value="${c.slug}">${c.name} · 호텔 )\\d+(곳</option>)`), `$1${hotels.length}$2`);
+    html = html.replace(new RegExp(`(<a class="city-link" href="\\./${c.slug}\\.html">.*?<div class="city-link-end"><span>호텔 )\\d+(곳</span>)`), `$1${hotels.length}$2`);
+  }
+  html = html.replace(/(<p class="home-facts">)\d+개 도시 · 호텔 \d+곳/, `$1${CITIES.length}개 도시 · 호텔 ${all.length}곳`);
+  html = html.replace(/<noscript><p>.*?<\/p><\/noscript>/, `<noscript><p>${CITIES.map(c => `<a href="./${c.file}">${c.name} 비교 →</a>`).join(' · ')}</p></noscript>`);
   fs.writeFileSync(file, html);
   pages.unshift({url, title, desc, updated});
 }
