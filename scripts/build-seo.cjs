@@ -22,7 +22,8 @@ const CITIES = [
   {slug: 'sapporo', name: '삿포로', en: 'SAPPORO', file: 'sapporo.html', geo: {lat: 43.06, lng: 141.35, label: 'l'}, data: 'data/sapporo-hotels.js',
     areas: {'삿포로역': 'sapporo-station', '오도리': 'odori', '다누키코지': 'tanukikoji', '스스키노': 'susukino'}},
   {slug: 'osaka', name: '오사카', en: 'OSAKA', file: 'osaka.html', geo: {lat: 34.69, lng: 135.50, label: 'l'}, data: 'data/osaka-hotels.js',
-    areas: {'난바': 'namba', '신사이바시': 'shinsaibashi', '우메다': 'umeda', '혼마치': 'honmachi', '요도야바시': 'yodoyabashi', '닛폰바시': 'nipponbashi', '신세카이': 'shinsekai', '유니버설시티': 'universal-city'}},
+    areas: {'난바': 'namba', '신사이바시': 'shinsaibashi', '우메다': 'umeda', '혼마치': 'honmachi', '요도야바시': 'yodoyabashi', '닛폰바시': 'nipponbashi', '신세카이': 'shinsekai', '유니버설시티': 'universal-city', '텐노지': 'tennoji', '교바시': 'kyobashi', '고베(산노미야)': 'kobe'},
+    areaNames: {'고베(산노미야)': '오사카 근교 고베 산노미야'}},
   {slug: 'nagoya', name: '나고야', en: 'NAGOYA', file: 'nagoya.html', geo: {lat: 35.17, lng: 136.91, label: ['start', 6, 19]}, data: 'data/nagoya-hotels.js',
     areas: {'나고야역': 'nagoya-station', '사카에': 'sakae', '후시미': 'fushimi', '마루노우치': 'marunouchi', '가나야마': 'kanayama'}},
 ];
@@ -324,8 +325,9 @@ function landing({c, hotels, kind, area, feature, pax}) {
       ? `도심 호텔의 노천탕은 최상층 대욕장에 딸린 작은 외탕인 경우가 많아, 풍경보다는 바깥 공기를 쐬는 용도로 보는 것이 좋습니다. 노천탕 여부는 일본 현지 예약 사이트 시설 정보의 '露天' 항목으로 확인했고, 반노천(半露天)만 있는 곳은 넣지 않았습니다.`
       : `사우나 여부는 일본 현지 예약 사이트 시설 정보의 'サウナ' 항목으로 확인했습니다. 남녀 중 한쪽에만 있거나 여성용이 스팀 사우나인 곳도 있으니, 사우나가 중요하면 각 호텔 상세의 대욕장 메모와 호텔 공식 안내를 함께 확인하세요.`;
   } else {
-    kw = `${area} 호텔`; url = areaUrl(c, area); sorted = [...hotels].sort(byPopular); imgName = `${c.slug}-${c.areas[area]}`;
-    intro = `${c.name} ${area} 지역 호텔 ${n}곳의 기본 객실 면적과 대욕장 여부를 비교했습니다. 대욕장이 있는 곳은 ${baths}곳, 2인 기본 객실이 ${LARGE}㎡ 이상인 곳은 ${large}곳이며, 기본 객실 면적 중앙값은 ${med ?? '-'}㎡입니다.`;
+    const areaName = (c.areaNames || {})[area];
+    kw = `${areaName || area} 호텔`; url = areaUrl(c, area); sorted = [...hotels].sort(byPopular); imgName = `${c.slug}-${c.areas[area]}`;
+    intro = `${areaName ? `${areaName.replace('오사카 근교 ', '')}는 오사카·우메다에서 전철로 30분 안팎인 오사카 근교입니다. 오사카 일정에 하루 넣거나 오사카 대신 묵을 때 볼 수 있도록 ` : `${c.name} ${area} 지역 `}호텔 ${n}곳의 기본 객실 면적과 대욕장 여부를 비교했습니다. 대욕장이 있는 곳은 ${baths}곳, 2인 기본 객실이 ${LARGE}㎡ 이상인 곳은 ${large}곳이며, 기본 객실 면적 중앙값은 ${med ?? '-'}㎡입니다.`;
     guide = `${area} 호텔은 목록 순서가 후보 선정 기준(인기순)입니다. 방이 넓은 곳을 먼저 보려면 ${c.name} 전체 비교 페이지에서 '방 넓은 순'으로 정렬해 보세요.`;
   }
   const ta = topAreas(c, hotels).join('/');
