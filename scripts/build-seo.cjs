@@ -29,6 +29,8 @@ const CITIES = [
     areas: {'교토역': 'kyoto-station', '시조·가와라마치': 'shijo-kawaramachi', '가라스마': 'karasuma', '고조': 'gojo', '산조·기온': 'sanjo-gion'}},
   {slug: 'okinawa', name: '오키나와', en: 'OKINAWA', file: 'okinawa.html', geo: {lat: 26.21, lng: 127.68, label: ['start', 11, -2]}, data: 'data/okinawa-hotels.js',
     areas: {'국제거리': 'kokusai-dori', '아사히바시·도마리': 'asahibashi', '오모로마치': 'omoromachi', '차탄': 'chatan', '온나': 'onna'}},
+  {slug: 'kumamoto', name: '구마모토', en: 'KUMAMOTO', file: 'kumamoto.html', geo: {lat: 32.55, lng: 130.78, label: 'r'}, data: 'data/kumamoto-hotels.js',
+    areas: {'구마모토역': 'kumamoto-station', '사쿠라마치': 'sakuramachi', '시모토리': 'shimotori', '스이도초': 'suidocho'}},
 ];
 const MIN_LIST = 3;   // landing pages with fewer hotels than this would be thin, so they are not built
 const LARGE = 20;     // ㎡ threshold for the "넓은 호텔" pages
@@ -98,6 +100,7 @@ const TAX = {
   okinawa: '오키나와현 숙박세는 2027년 2월 1일 숙박분부터 생깁니다. 1인 1박 숙박 요금의 2%이고 1인 1박 최대 2,000엔이며, 차탄·온나처럼 자체 숙박세가 있는 곳도 현과 나눠 걷어 합계는 2%입니다. 2027년 1월 31일까지 숙박은 숙박세가 없습니다(2026년 12월 기준, 예약 화면의 세금 안내도 확인하세요).',
   nagoya: '나고야시는 2026년 12월 현재 숙박세를 걷지 않습니다(시가 도입을 검토하는 단계입니다). 예약 전에 예약 화면의 세금 안내를 한 번 더 확인하세요.',
   kyoto: '교토시 숙박세는 2026년 3월 1일부터 올랐습니다. 1인 1박 숙박 요금(식사·소비세 제외)이 6천 엔 미만이면 200엔, 6천 엔 이상 2만 엔 미만이면 400엔, 2만 엔 이상 5만 엔 미만이면 1,000엔, 5만 엔 이상 10만 엔 미만이면 4,000엔, 10만 엔 이상이면 10,000엔입니다. 3인이 한 방에 묵으면 3명분이 붙고, 예약 요금에 포함되지 않았다면 체크인 때 호텔에서 따로 냅니다(교토시 공식 안내, 2026년 12월 확인).',
+  kumamoto: '구마모토시는 2026년 7월 1일 체크인분부터 숙박세를 걷으며, 숙박 요금과 관계없이 1인 1박 200엔입니다(2026년 12월 기준, 구마모토현 차원의 숙박세는 확인되지 않았습니다). 예약 화면의 세금 안내도 확인하세요.',
 };
 // 도시별 문구 보강. 교토는 번화가(시조·가와라마치)에 대욕장 호텔이 드물고 3인 숙소 수요가 커서 '대욕장 + 3·4인실' 투 트랙으로 안내한다.
 // 여기에 없는 도시는 공통 문구를 그대로 쓴다.
@@ -220,7 +223,7 @@ const TAB_ICONS = {
 };
 function tabbar(rel, html) {
   rel = rel.split(path.sep).join('/');
-  const m = rel.match(/(?:^|\/|-)(fukuoka|tokyo|sapporo|osaka|nagoya|kyoto|okinawa)(?=[/._-])/);
+  const m = rel.match(/(?:^|\/|-)(fukuoka|tokyo|sapporo|osaka|nagoya|kyoto|okinawa|kumamoto)(?=[/._-])/);
   const city = m ? m[1] : 'fukuoka', known = !!m;
   const area = (html.match(/href="\/simulator\.html\?area=([\d.]+)"/) || [])[1];
   const on = /simulator\.html$/.test(rel) ? 'sim' : /\/(bath|onsen|rotenburo|sauna)\//.test(rel) ? 'bath' : /\/(triple|quad|family)\//.test(rel) ? 'family' : rel === 'index.html' ? 'home' : known ? 'city' : '';
@@ -231,7 +234,7 @@ function tabbar(rel, html) {
     ['bath', `/${city}/bath/`, '대욕장'],
     ['family', `/${city}/family/`, '가족·3인'],
   ];
-  return `<nav class="tabbar" aria-label="바로가기"${known ? ` data-city="${city}"` : ''}>${tabs.map(([k, href, label]) => `<a class="tab-${k}${k === on ? ' on' : ''}" href="${href}"${k === on ? ' aria-current="page"' : ''}>${TAB_ICONS[k]}<span>${label}</span></a>`).join('')}</nav><script>(function(){try{var n=document.currentScript.previousElementSibling,c=n.getAttribute('data-city');if(c){localStorage.setItem('nmnr-city',c);return}c=localStorage.getItem('nmnr-city');if(!c||!/^(fukuoka|tokyo|sapporo|osaka|nagoya|kyoto|okinawa)$/.test(c))return;n.querySelector('.tab-city').href='/'+c+'.html';n.querySelector('.tab-bath').href='/'+c+'/bath/';n.querySelector('.tab-family').href='/'+c+'/family/'}catch(e){}})();</script>`;
+  return `<nav class="tabbar" aria-label="바로가기"${known ? ` data-city="${city}"` : ''}>${tabs.map(([k, href, label]) => `<a class="tab-${k}${k === on ? ' on' : ''}" href="${href}"${k === on ? ' aria-current="page"' : ''}>${TAB_ICONS[k]}<span>${label}</span></a>`).join('')}</nav><script>(function(){try{var n=document.currentScript.previousElementSibling,c=n.getAttribute('data-city');if(c){localStorage.setItem('nmnr-city',c);return}c=localStorage.getItem('nmnr-city');if(!c||!/^(fukuoka|tokyo|sapporo|osaka|nagoya|kyoto|okinawa|kumamoto)$/.test(c))return;n.querySelector('.tab-city').href='/'+c+'.html';n.querySelector('.tab-bath').href='/'+c+'/bath/';n.querySelector('.tab-family').href='/'+c+'/family/'}catch(e){}})();</script>`;
 }
 function addNaverAnalytics(dir) {
   for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
