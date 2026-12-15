@@ -1,6 +1,12 @@
 'use strict';
 const hotels = window.NMNR_HOTELS || [];
-const state = {room: 0, area: 'all', bath: 'all', feature: 'all', pax: 2, sort: 'community', query: ''};
+const state = {room: 0, area: 'all', bath: 'all', feature: 'all', pax: 2, parking: 'all', sort: 'community', query: ''};
+// 주차(렌터카 도시용): details.parking이 객체인 호텔만 목록에 주차 요금을 보여 주고, 주차 필터 버튼은 그 도시 페이지에만 있다.
+const parkOf = h => h.details && h.details.parking && typeof h.details.parking === 'object' ? h.details.parking : null;
+const yen = n => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}엔`;
+const parkShort = p => !p ? '' : p.available === false ? '주차장 없음' : p.free ? '무료 주차' : Number.isFinite(p.feePerNight) ? `주차 1박 ${yen(p.feePerNight)}` : '주차 가능';
+const parkLong = p => p.available === false ? ['호텔 주차장 없음', p.note].filter(Boolean).join(' · ') : [p.free ? '투숙객 무료' : Number.isFinite(p.feePerNight) ? `1박 ${yen(p.feePerNight)}` : '요금 확인 중', Number.isFinite(p.spaces) && `${p.spaces}대`, p.type, p.heightLimit && `높이 제한 ${p.heightLimit}`, p.reservation, p.note].filter(Boolean).join(' · ');
+const parkOk = h => state.parking === 'all' || (p => Boolean(p && p.available !== false && (state.parking !== 'free' || p.free)))(parkOf(h));
 // 3인·4인 필터는 일본 현지 예약 사이트 성인 N명 검색에 플랜이 있는 호텔만 보여주고, 면적도 그 인원 객실 기준으로 바꿉니다.
 const sizeOf = h => state.pax === 3 ? h.minRoom3Pax : state.pax === 4 ? h.minRoom4Pax : h.minRoom2Pax;
 const roomOf = h => state.pax === 3 ? h.roomType3Pax : state.pax === 4 ? h.roomType4Pax : h.roomType;
@@ -17,7 +23,7 @@ function roomFeel(m) {
 }
 function bathStatus(h) { return h.bath ? 'yes' : /확인 안 됨/.test(h.bathLabel) ? 'unknown' : 'no'; }
 function current() {
-  const list = hotels.filter(h => (state.area === 'all' || h.area === state.area) && paxOk(h) && (state.room === 0 || (Number.isFinite(sizeOf(h)) && sizeOf(h) >= state.room)) && (state.bath === 'all' || bathStatus(h) === state.bath) && hasFeature(h, state.feature) && [h.name, ...(h.aliases || [])].some(n => n.toLocaleLowerCase('ko').includes(state.query.trim().toLocaleLowerCase('ko'))));
+  const list = hotels.filter(h => (state.area === 'all' || h.area === state.area) && paxOk(h) && (state.room === 0 || (Number.isFinite(sizeOf(h)) && sizeOf(h) >= state.room)) && (state.bath === 'all' || bathStatus(h) === state.bath) && hasFeature(h, state.feature) && parkOk(h) && [h.name, ...(h.aliases || [])].some(n => n.toLocaleLowerCase('ko').includes(state.query.trim().toLocaleLowerCase('ko'))));
   const byName = (a, b) => a.name.localeCompare(b.name, 'ko');
   list.sort((a, b) => {
     if (state.sort === 'community') return ((b.community && b.community.mentions) || 0) - ((a.community && a.community.mentions) || 0) || byName(a,b);
@@ -40,13 +46,14 @@ function render() {
     const status = bathStatus(h);
     const sz = sizeOf(h);
     const label = status === 'yes' ? '♨ 대욕장 있음' : status === 'unknown' ? '대욕장 확인 필요' : '대욕장 없음';
-    return `<article class="hotel"><details class="hotel-info"><summary><span class="hotelname"><strong>${escapeHTML(h.name)}</strong><small class="review-note">${h.community ? `<span>후기 언급 ${h.community.mentions}건</span> ` : h.reviewSourceUrl ? '<span>후기 참고</span> ' : ''}${escapeHTML(h.reviewNote || h.roomType)}</small></span><span class="size"><strong>${Number.isFinite(sz) ? `${sz}<small>㎡</small>` : '<span class="unknown-size">확인 중</span>'}</strong><span class="feel">${state.pax > 2 ? `${state.pax}인 · ${escapeHTML(roomOf(h) || '')}` : roomFeel(h.minRoom2Pax)}</span></span><span class="bath ${status}"><b>${label}</b>${status === 'yes' ? `<small>${escapeHTML(h.bathLabel)}</small>` : ''}</span><span class="area">${escapeHTML(h.area)}</span><span class="expand"><span class="sr-only">상세 정보</span></span></summary><div class="detail"><dl><div><dt>확인 객실 타입</dt><dd>${escapeHTML(h.roomType)}</dd></div><div><dt>대욕장 / 온욕시설</dt><dd>${escapeHTML(h.bathLabel)}</dd></div><div><dt>확인 근거</dt><dd>${escapeHTML(h.verification)}</dd></div><div><dt>정보 확인일</dt><dd>${escapeHTML(h.verifiedAt)}</dd></div><div><dt>후기 언급</dt><dd>${h.community ? `${h.community.mentions}건 · ${escapeHTML(h.community.scope||"대욕장 호텔")} 중 ${h.community.rank}위 (${escapeHTML(h.community.when||"2023~2026년 게시글")})` : '상위 20위 밖'}</dd></div><div><dt>3인 객실</dt><dd>${paxCell(3)(h)}</dd></div><div><dt>4인 객실</dt><dd>${paxCell(4)(h)}</dd></div></dl><p>${Number.isFinite(h.minRoom2Pax) ? `기본 객실 면적 ${h.minRoom2Pax}㎡` : '기본 객실 면적 확인 중'} · 2인 투숙 가능한 기본 객실 중 가장 작은 방 기준. 예약 전 선택한 객실의 면적${h.bath ? '과 온욕시설 이용 조건' : ''}을 확인하세요.</p>${h.reviewSourceUrl ? `<p class="review-source">한줄 메모는 후기 일부를 참고해 정리했습니다. <a href="${escapeHTML(h.reviewSourceUrl)}" target="_blank" rel="noopener">트립닷컴 후기 보기 ↗</a> · 확인 ${escapeHTML(h.reviewCheckedAt)}</p>` : ''}</div></details>${Number.isFinite(h.minRoom2Pax) || h.tripUrl ? `<div class="booking-row">${Number.isFinite(h.minRoom2Pax) ? `<button type="button" class="simulation-link" data-sim-area="${h.minRoom2Pax}" data-sim-name="${escapeHTML(h.name)}" aria-expanded="false" aria-controls="inline-sim-${index}" aria-label="${escapeHTML(h.name)} ${h.minRoom2Pax}㎡ 캐리어 시뮬레이션">캐리어 시뮬레이션</button>` : ''}${h.tripUrl ? `<span>날짜별 요금과 예약 가능한 객실 확인</span><a class="booking-link" href="${escapeHTML(h.tripUrl)}" target="_blank" rel="sponsored noopener" aria-label="${escapeHTML(h.name)} 트립닷컴에서 가격 보기 · 새 탭">트립닷컴에서 가격 보기 <span aria-hidden="true">↗</span></a>` : ''}</div>` : ''}${Number.isFinite(h.minRoom2Pax) ? `<section class="inline-simulator" id="inline-sim-${index}" aria-label="${escapeHTML(h.name)} 캐리어 시뮬레이션" hidden></section>` : ''}</article>`;
+    const park = parkOf(h);
+    return `<article class="hotel"><details class="hotel-info"><summary><span class="hotelname"><strong>${escapeHTML(h.name)}</strong><small class="review-note">${park ? `<b class="park-chip${park.free && park.available !== false ? ' free' : ''}">P ${parkShort(park)}</b> ` : ''}${h.community ? `<span>후기 언급 ${h.community.mentions}건</span> ` : h.reviewSourceUrl ? '<span>후기 참고</span> ' : ''}${escapeHTML(h.reviewNote || h.roomType)}</small></span><span class="size"><strong>${Number.isFinite(sz) ? `${sz}<small>㎡</small>` : '<span class="unknown-size">확인 중</span>'}</strong><span class="feel">${state.pax > 2 ? `${state.pax}인 · ${escapeHTML(roomOf(h) || '')}` : roomFeel(h.minRoom2Pax)}</span></span><span class="bath ${status}"><b>${label}</b>${status === 'yes' ? `<small>${escapeHTML(h.bathLabel)}</small>` : ''}</span><span class="area">${escapeHTML(h.area)}</span><span class="expand"><span class="sr-only">상세 정보</span></span></summary><div class="detail"><dl><div><dt>확인 객실 타입</dt><dd>${escapeHTML(h.roomType)}</dd></div><div><dt>대욕장 / 온욕시설</dt><dd>${escapeHTML(h.bathLabel)}</dd></div><div><dt>확인 근거</dt><dd>${escapeHTML(h.verification)}</dd></div><div><dt>정보 확인일</dt><dd>${escapeHTML(h.verifiedAt)}</dd></div><div><dt>후기 언급</dt><dd>${h.community ? `${h.community.mentions}건 · ${escapeHTML(h.community.scope||"대욕장 호텔")} 중 ${h.community.rank}위 (${escapeHTML(h.community.when||"2023~2026년 게시글")})` : '상위 20위 밖'}</dd></div>${park ? `<div><dt>주차</dt><dd>${escapeHTML(parkLong(park))}</dd></div>` : ''}<div><dt>3인 객실</dt><dd>${paxCell(3)(h)}</dd></div><div><dt>4인 객실</dt><dd>${paxCell(4)(h)}</dd></div></dl><p>${Number.isFinite(h.minRoom2Pax) ? `기본 객실 면적 ${h.minRoom2Pax}㎡` : '기본 객실 면적 확인 중'} · 2인 투숙 가능한 기본 객실 중 가장 작은 방 기준. 예약 전 선택한 객실의 면적${h.bath ? '과 온욕시설 이용 조건' : ''}을 확인하세요.</p>${h.reviewSourceUrl ? `<p class="review-source">한줄 메모는 후기 일부를 참고해 정리했습니다. <a href="${escapeHTML(h.reviewSourceUrl)}" target="_blank" rel="noopener">트립닷컴 후기 보기 ↗</a> · 확인 ${escapeHTML(h.reviewCheckedAt)}</p>` : ''}</div></details>${Number.isFinite(h.minRoom2Pax) || h.tripUrl ? `<div class="booking-row">${Number.isFinite(h.minRoom2Pax) ? `<button type="button" class="simulation-link" data-sim-area="${h.minRoom2Pax}" data-sim-name="${escapeHTML(h.name)}" aria-expanded="false" aria-controls="inline-sim-${index}" aria-label="${escapeHTML(h.name)} ${h.minRoom2Pax}㎡ 캐리어 시뮬레이션">캐리어 시뮬레이션</button>` : ''}${h.tripUrl ? `<span>날짜별 요금과 예약 가능한 객실 확인</span><a class="booking-link" href="${escapeHTML(h.tripUrl)}" target="_blank" rel="sponsored noopener" aria-label="${escapeHTML(h.name)} 트립닷컴에서 가격 보기 · 새 탭">트립닷컴에서 가격 보기 <span aria-hidden="true">↗</span></a>` : ''}</div>` : ''}${Number.isFinite(h.minRoom2Pax) ? `<section class="inline-simulator" id="inline-sim-${index}" aria-label="${escapeHTML(h.name)} 캐리어 시뮬레이션" hidden></section>` : ''}</article>`;
   }).join('') : '<div class="empty">조건에 맞는 호텔이 없습니다.<br>방 크기나 지역 조건을 조금 넓혀보세요.<button id="emptyReset">조건 초기화</button></div>';
   document.querySelector('#emptyReset')?.addEventListener('click', resetAll);
   document.dispatchEvent(new Event('nmnr:filterschange')); 
 }
 function sync() {
-  for (const key of ['room', 'area', 'bath', 'feature', 'pax']) {
+  for (const key of ['room', 'area', 'bath', 'feature', 'pax', 'parking']) {
     document.querySelectorAll(`[data-${key}]`).forEach(button => {
       const active = String(state[key]) === button.dataset[key];
       button.classList.toggle('active', active);
@@ -57,10 +64,10 @@ function sync() {
   document.querySelector('#search').value = state.query;
 }
 function resetAll() {
-  Object.assign(state, {room: 0, area: 'all', bath: 'all', feature: 'all', pax: 2, sort: 'community', query: ''});
+  Object.assign(state, {room: 0, area: 'all', bath: 'all', feature: 'all', pax: 2, parking: 'all', sort: 'community', query: ''});
   sync(); render();
 }
-for (const key of ['room', 'area', 'bath', 'feature', 'pax']) {
+for (const key of ['room', 'area', 'bath', 'feature', 'pax', 'parking']) {
   document.querySelectorAll(`[data-${key}]`).forEach(button => button.addEventListener('click', () => {
     state[key] = ['room', 'pax'].includes(key) ? Number(button.dataset[key]) : button.dataset[key];
     sync(); render();
