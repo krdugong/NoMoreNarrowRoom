@@ -11,17 +11,19 @@ const BASE = cfg.basePath;                             // '' when the site is se
 const ORIGIN = cfg.siteUrl;                            // e.g. https://nomorenarrowroom.com
 const abs = p => ORIGIN + p;
 const ASSET_V = '20261209ux';
+const japanMap = require('./japan-map.cjs');   // 홈 지도: CITIES의 geo(위도·경도·라벨 방향)와 호텔 수로 그린다
 
+// geo: 홈 일본 지도에 찍을 점. 새 도시는 이 줄(geo)만 넣으면 지도에 나와요. label은 점 기준 'r'|'l'|'t'|'b' 또는 [anchor, dx, dy].
 const CITIES = [
-  {slug: 'fukuoka', name: '후쿠오카', en: 'FUKUOKA', file: 'fukuoka.html', data: 'data/hotels.js',
+  {slug: 'fukuoka', name: '후쿠오카', en: 'FUKUOKA', file: 'fukuoka.html', geo: {lat: 33.59, lng: 130.40, label: 'r'}, data: 'data/hotels.js',
     areas: {'하카타': 'hakata', '텐진': 'tenjin', '나카스': 'nakasu'}},
-  {slug: 'tokyo', name: '도쿄', en: 'TOKYO', file: 'tokyo.html', data: 'data/tokyo-hotels.js',
+  {slug: 'tokyo', name: '도쿄', en: 'TOKYO', file: 'tokyo.html', geo: {lat: 35.68, lng: 139.69, label: 'r'}, data: 'data/tokyo-hotels.js',
     areas: {'칸다': 'kanda', '고탄다': 'gotanda', '긴시초': 'kinshicho', '긴자': 'ginza', '니혼바시': 'nihonbashi', '닛포리': 'nippori', '도요스': 'toyosu', '도쿄역': 'tokyo-station', '롯폰기': 'roppongi', '료고쿠': 'ryogoku', '센다가야': 'sendagaya', '시나가와': 'shinagawa', '시바·다이몬': 'shiba-daimon', '시바공원': 'shibakoen', '시부야': 'shibuya', '시오도메': 'shiodome', '시오미': 'shiomi', '신바시': 'shimbashi', '신주쿠': 'shinjuku', '아사쿠사': 'asakusa', '아카사카': 'akasaka', '아키하바라': 'akihabara', '오시아게': 'oshiage', '오이마치': 'oimachi', '우에노': 'ueno', '이케부쿠로': 'ikebukuro', '츠키지': 'tsukiji', '핫초보리': 'hatchobori', '히비야': 'hibiya'}},
-  {slug: 'sapporo', name: '삿포로', en: 'SAPPORO', file: 'sapporo.html', data: 'data/sapporo-hotels.js',
+  {slug: 'sapporo', name: '삿포로', en: 'SAPPORO', file: 'sapporo.html', geo: {lat: 43.06, lng: 141.35, label: 'l'}, data: 'data/sapporo-hotels.js',
     areas: {'삿포로역': 'sapporo-station', '오도리': 'odori', '다누키코지': 'tanukikoji', '스스키노': 'susukino'}},
-  {slug: 'osaka', name: '오사카', en: 'OSAKA', file: 'osaka.html', data: 'data/osaka-hotels.js',
+  {slug: 'osaka', name: '오사카', en: 'OSAKA', file: 'osaka.html', geo: {lat: 34.69, lng: 135.50, label: 'l'}, data: 'data/osaka-hotels.js',
     areas: {'난바': 'namba', '신사이바시': 'shinsaibashi', '우메다': 'umeda', '혼마치': 'honmachi', '요도야바시': 'yodoyabashi', '닛폰바시': 'nipponbashi', '신세카이': 'shinsekai', '유니버설시티': 'universal-city'}},
-  {slug: 'nagoya', name: '나고야', en: 'NAGOYA', file: 'nagoya.html', data: 'data/nagoya-hotels.js',
+  {slug: 'nagoya', name: '나고야', en: 'NAGOYA', file: 'nagoya.html', geo: {lat: 35.17, lng: 136.91, label: ['start', 6, 19]}, data: 'data/nagoya-hotels.js',
     areas: {'나고야역': 'nagoya-station', '사카에': 'sakae', '후시미': 'fushimi', '마루노우치': 'marunouchi', '가나야마': 'kanayama'}},
 ];
 const MIN_LIST = 3;   // landing pages with fewer hotels than this would be thin, so they are not built
@@ -622,6 +624,8 @@ function homePage() {
   html = replaceBetween(html, '<!-- seo-head:start -->', '<!-- seo-head:end -->', '\n' + head + '\n', (h, block) => h.replace(/<title>[\s\S]*?<\/title>\s*<meta name="description"[^>]*>/, block));
   const content = `<section class="wrap seo-guide home-guide" aria-labelledby="guideTitle"><h2 id="guideTitle">도시별 호텔 비교 바로가기</h2><div class="home-guide-grid">${cityData.map(({c, hotels}) => `<div><h3><a href="${cityUrl(c)}">${esc(c.name)} 호텔 ${hotels.length}곳</a></h3><ul>${landingLinks[c.slug].map(l => `<li><a href="${l.url}">${esc(l.label)} <small>${l.count}곳</small></a></li>`).join('')}</ul></div>`).join('')}</div></section>`;
   html = replaceBetween(html, '<!-- seo-content:start -->', '<!-- seo-content:end -->', content, (h, block) => h.replace(/(<footer class="home-footer)/, block + '\n$1'));
+  const mapBlock = japanMap.render(cityData.filter(({c}) => c.geo).map(({c, hotels}) => ({name: c.name, href: `./${c.file}`, count: hotels.length, geo: c.geo})));
+  html = replaceBetween(html, '<!-- japan-map:start -->', '<!-- japan-map:end -->', mapBlock, (h, block) => h.replace('</div></div></section>\n<section class="home-method', '</div>' + block + '</div></section>\n<section class="home-method'));
   if (!html.includes('assets/seo.css')) html = html.replace(/(<link rel="stylesheet" href="assets\/site\.css[^"]*">)/, `$1<link rel="stylesheet" href="assets/seo.css?v=${ASSET_V}">`);
   fs.writeFileSync(file, html);
   pages.unshift({url, title, desc, updated});
