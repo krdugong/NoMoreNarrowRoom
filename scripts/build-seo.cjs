@@ -25,6 +25,8 @@ const CITIES = [
     areas: {'난바': 'namba', '신사이바시': 'shinsaibashi', '우메다': 'umeda', '혼마치': 'honmachi', '요도야바시': 'yodoyabashi', '닛폰바시': 'nipponbashi', '신세카이': 'shinsekai', '유니버설시티': 'universal-city'}},
   {slug: 'nagoya', name: '나고야', en: 'NAGOYA', file: 'nagoya.html', geo: {lat: 35.17, lng: 136.91, label: ['start', 6, 19]}, data: 'data/nagoya-hotels.js',
     areas: {'나고야역': 'nagoya-station', '사카에': 'sakae', '후시미': 'fushimi', '마루노우치': 'marunouchi', '가나야마': 'kanayama'}},
+  {slug: 'kyoto', name: '교토', en: 'KYOTO', file: 'kyoto.html', geo: {lat: 35.01, lng: 135.77, label: ['end', -4, -14]}, data: 'data/kyoto-hotels.js',
+    areas: {'교토역': 'kyoto-station', '시조·가와라마치': 'shijo-kawaramachi', '가라스마': 'karasuma', '고조': 'gojo', '산조·기온': 'sanjo-gion'}},
 ];
 const MIN_LIST = 3;   // landing pages with fewer hotels than this would be thin, so they are not built
 const LARGE = 20;     // ㎡ threshold for the "넓은 호텔" pages
@@ -44,6 +46,9 @@ const mentions = h => h.community ? h.community.mentions : 0;
 const comBasis = h => (h.community && h.community.basis) || '한국 여행자 커뮤니티의 2023년 1월~2026년 10월 게시글';
 const comUnit = h => (h.community && h.community.unit) || '건';
 const comWhat = h => (h.community && h.community.what) || '이 호텔의 대욕장';
+// community.scope/when (교토): 순위를 대욕장 호텔이 아니라 비교 호텔 전체에서 매길 때 쓴다.
+const comScope = h => (h.community && h.community.scope) || "대욕장 호텔";
+const comWhen = h => (h.community && h.community.when) || "2023~2026년 게시글";
 const comSummary = h => h.community && h.community.summary ? ` 자주 나온 평가: ${h.community.summary}.` : '';
 const byCommunity = (a, b) => mentions(b) - mentions(a) || byRoom(a, b);   // 후기 언급 수가 많은 순, 같으면 방 넓은 순
 const isBoilerplate = note => !note || /일정 중심으로 비교할 호텔$/.test(note);
@@ -88,6 +93,41 @@ const TAX = {
   sapporo: '삿포로는 2026년부터 홋카이도 숙박세와 삿포로시 숙박세가 함께 붙어 1인 1박 수백 엔 수준이며, 금액은 숙박 요금 구간에 따라 다릅니다. 정확한 금액은 예약 화면의 세금 안내에서 확인하세요.',
   osaka: '오사카시 숙박세는 1인 1박 요금이 7천 엔 이상 1만 5천 엔 미만이면 100엔, 1만 5천 엔 이상 2만 엔 미만이면 200엔, 2만 엔 이상이면 300엔이고 7천 엔 미만은 없습니다(2026년 10월 기준, 예약 화면의 세금 안내도 확인하세요).',
   nagoya: '나고야시는 2026년 12월 현재 숙박세를 걷지 않습니다(시가 도입을 검토하는 단계입니다). 예약 전에 예약 화면의 세금 안내를 한 번 더 확인하세요.',
+  kyoto: '교토시 숙박세는 2026년 3월 1일부터 올랐습니다. 1인 1박 숙박 요금(식사·소비세 제외)이 6천 엔 미만이면 200엔, 6천 엔 이상 2만 엔 미만이면 400엔, 2만 엔 이상 5만 엔 미만이면 1,000엔, 5만 엔 이상 10만 엔 미만이면 4,000엔, 10만 엔 이상이면 10,000엔입니다. 3인이 한 방에 묵으면 3명분이 붙고, 예약 요금에 포함되지 않았다면 체크인 때 호텔에서 따로 냅니다(교토시 공식 안내, 2026년 12월 확인).',
+};
+// 도시별 문구 보강. 교토는 번화가(시조·가와라마치)에 대욕장 호텔이 드물고 3인 숙소 수요가 커서 '대욕장 + 3·4인실' 투 트랙으로 안내한다.
+// 여기에 없는 도시는 공통 문구를 그대로 쓴다.
+const areaCountText = (c, list) => Object.keys(c.areas).map(a => [a, list.filter(h => h.area === a).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(([a, k]) => `${a} ${k}곳`).join(', ');
+const DOWNTOWN = {kyoto: ['시조·가와라마치', '산조·기온']};
+const CITY_COPY = {
+  kyoto: {
+    city: ({c, hotels, month}) => {
+      const baths = hotels.filter(h => h.bath === true), p3 = hotels.filter(h => h.pax3), p4 = hotels.filter(h => h.pax4);
+      const down = DOWNTOWN.kyoto, downBath = baths.filter(h => down.includes(h.area)), downP3 = hotels.filter(h => down.includes(h.area) && h.pax3 && h.bath !== true);
+      const onsen = baths.filter(h => hasFeature(h, 'onsen'));
+      return {
+        title: `${c.name} 호텔 추천 ${hotels.length}곳 - 방 크기·대욕장·3인실 비교 (${month})`,
+        desc: `${c.name} 호텔 ${hotels.length}곳의 2인 기본 객실 면적, 대욕장, 3인·4인 객실을 비교하세요. 대욕장 호텔 ${baths.length}곳(${areaCountText(c, baths)})과 3명이 한 방에 묵을 수 있는 호텔 ${p3.length}곳을 지역별로 바로 찾을 수 있습니다.`,
+        bathExtra: ` 지역별로는 ${areaCountText(c, baths)}입니다. 교토역 주변에 많고, 번화가인 시조·가와라마치와 산조·기온은 합쳐서 ${downBath.length}곳입니다. 천연온천은 ${onsen.length}곳(${onsen.map(h => h.name).join(', ')})이고 나머지는 일반 대욕장입니다.`,
+        faqs: [
+          {q: `${c.name} 번화가(시조·가와라마치, 기온)에도 대욕장 호텔이 있나요?`, a: downBath.length ? `비교 중인 호텔 중 ${downBath.map(h => `${h.name}(${h.area}, ${h.bathLabel})`).join(', ')}입니다. 대욕장보다 위치가 중요하면 같은 지역에서 3명이 한 방에 묵을 수 있는 ${downP3.map(h => `${h.name}(${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)})`).join(', ') || '호텔'}도 함께 비교해 보세요.` : '이 목록에는 번화가 쪽 대욕장 호텔이 없습니다. 대욕장은 교토역 주변 호텔을 보세요.'},
+          {q: `${c.name} 숙소는 교토역 쪽과 시조·가와라마치 쪽 중 어디가 좋나요?`, a: `간사이 공항 특급 하루카와 신칸센은 교토역에 서고, 시조·가와라마치는 한큐 전철로 오사카 우메다와 바로 이어집니다. 이 사이트에서는 교토역 ${hotels.filter(h => h.area === '교토역').length}곳(대욕장 ${baths.filter(h => h.area === '교토역').length}곳), 시조·가와라마치 ${hotels.filter(h => h.area === '시조·가와라마치').length}곳(대욕장 ${baths.filter(h => h.area === '시조·가와라마치').length}곳)을 비교합니다. 대욕장이 중요하면 교토역·고조 쪽, 저녁 산책과 식당가가 중요하면 시조·가와라마치나 산조·기온 쪽이 편합니다.`},
+          {q: `${c.name}에서 4인 가족이 한 방에 묵을 수 있는 호텔은?`, a: p4.length ? `${hotels.length}곳 중 ${p4.length}곳입니다: ${[...p4].sort(byPax(4)).slice(0, 6).map(h => `${h.name}(${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)})`).join(', ')}${p4.length > 6 ? ' 등' : ''}.` : '이 목록에는 4인 객실이 확인된 곳이 없습니다.'},
+        ],
+      };
+    },
+    landing: ({c, kind, hotels, pax}) => {
+      if (kind === 'bath') {
+        const onsen = hotels.filter(h => hasFeature(h, 'onsen')), p3 = hotels.filter(h => h.pax3);
+        return {
+          intro: `${c.name}에서 대욕장(온천·스파 포함)이 있는 호텔 ${hotels.length}곳을 한국어 여행 블로그에서 많이 언급된 순서로 정리했습니다(언급이 없는 호텔은 방 넓은 순). 지역별로는 ${areaCountText(c, hotels)}이고, 이 중 3명이 한 방에 묵을 수 있는 곳은 ${p3.length}곳, 2인 기본 객실 면적 중앙값은 ${median(hotels.map(h => h.minRoom2Pax)) ?? '-'}㎡입니다.`,
+          guide: `이 목록에서 천연온천은 ${onsen.length}곳(${onsen.map(h => h.name).join(', ')})이고 나머지는 일반 대욕장입니다. 번화가인 시조·가와라마치와 산조·기온에는 대욕장 호텔이 ${hotels.filter(h => DOWNTOWN.kyoto.includes(h.area)).length}곳뿐이라, 대욕장을 원하면 교토역·고조 쪽을, 번화가 접근이 먼저라면 대욕장 없는 3인 객실 호텔을 함께 보세요. 대욕장 호텔은 객실 욕실이 작은 경우가 많으니 기본 객실 면적과 대욕장 이용 조건을 같이 확인하세요.`,
+        };
+      }
+      if (kind === 'pax') return {paxBasis: `일본 현지 예약 사이트에서 성인 ${pax}명으로 검색했을 때 나오는 객실과, 호텔 공식 객실 안내에서 정원이 ${pax}명 이상인 객실 중 가장 작은 방의 면적입니다. 추가 침대나 소파베드를 쓰는 객실이 포함될 수 있습니다.`, guide: pax === 4 ? null : `3인 가능 여부는 일본 현지 예약 사이트에서 성인 3명으로 검색했을 때 예약 플랜이 있는지와 호텔 공식 객실 안내의 정원으로 확인했고, 면적은 그중 가장 작은 방 기준입니다. 교토는 객실이 작은 편이라 트윈에 엑스트라 베드를 넣는 방은 짐을 펼 자리가 거의 없습니다. 한국어 여행 블로그에서도 단풍철(11월)과 벚꽃철에는 3인 객실이 먼저 마감된다는 글이 많으니, 침대 구성과 3인 요금을 예약 화면에서 일찍 확인하세요.`};
+      return null;
+    },
+  },
 };
 const BATH_HOWTO = '객실에서 관내복이나 가운으로 갈아입고 객실 열쇠만 들고 내려가면 됩니다. 수영복은 입을 수 없고 알몸으로 입욕하며, 샴푸·바디워시·드라이어는 대욕장에 비치돼 있습니다. 수건도 대욕장에 두는 호텔이 많지만 객실 수건을 챙겨야 하는 곳도 있으니 안내문을 확인하세요. 문신이 있으면 입장을 제한하는 호텔이 많고 커버 스티커 허용 여부는 호텔마다 다릅니다. 이용 시간은 보통 15시부터 다음 날 10시 전후이고 심야 청소 시간에는 닫습니다.';
 const kidsBathText = list => { const lim = list.filter(h => h.bath === true && /세 이상|성인 전용/.test(h.bathLabel || '')); return `기저귀를 찬 아기는 입욕이 안 되는 곳이 대부분이고, 이성 아동 동반은 미취학이나 초등 저학년까지로 제한하는 호텔이 많습니다. 가족 객실을 고르면 객실 욕실도 같이 확인하세요.${lim.length ? ` 연령 제한이 확인된 곳: ${lim.map(h => `${h.name}(${h.bathLabel})`).join(', ')}.` : ''}`; };
@@ -176,7 +216,7 @@ const TAB_ICONS = {
 };
 function tabbar(rel, html) {
   rel = rel.split(path.sep).join('/');
-  const m = rel.match(/(?:^|\/|-)(fukuoka|tokyo|sapporo|osaka|nagoya)(?=[/._-])/);
+  const m = rel.match(/(?:^|\/|-)(fukuoka|tokyo|sapporo|osaka|nagoya|kyoto)(?=[/._-])/);
   const city = m ? m[1] : 'fukuoka', known = !!m;
   const area = (html.match(/href="\/simulator\.html\?area=([\d.]+)"/) || [])[1];
   const on = /simulator\.html$/.test(rel) ? 'sim' : /\/(bath|onsen|rotenburo|sauna)\//.test(rel) ? 'bath' : /\/(triple|quad|family)\//.test(rel) ? 'family' : rel === 'index.html' ? 'home' : known ? 'city' : '';
@@ -187,7 +227,7 @@ function tabbar(rel, html) {
     ['bath', `/${city}/bath/`, '대욕장'],
     ['family', `/${city}/family/`, '가족·3인'],
   ];
-  return `<nav class="tabbar" aria-label="바로가기"${known ? ` data-city="${city}"` : ''}>${tabs.map(([k, href, label]) => `<a class="tab-${k}${k === on ? ' on' : ''}" href="${href}"${k === on ? ' aria-current="page"' : ''}>${TAB_ICONS[k]}<span>${label}</span></a>`).join('')}</nav><script>(function(){try{var n=document.currentScript.previousElementSibling,c=n.getAttribute('data-city');if(c){localStorage.setItem('nmnr-city',c);return}c=localStorage.getItem('nmnr-city');if(!c||!/^(fukuoka|tokyo|sapporo|osaka|nagoya)$/.test(c))return;n.querySelector('.tab-city').href='/'+c+'.html';n.querySelector('.tab-bath').href='/'+c+'/bath/';n.querySelector('.tab-family').href='/'+c+'/family/'}catch(e){}})();</script>`;
+  return `<nav class="tabbar" aria-label="바로가기"${known ? ` data-city="${city}"` : ''}>${tabs.map(([k, href, label]) => `<a class="tab-${k}${k === on ? ' on' : ''}" href="${href}"${k === on ? ' aria-current="page"' : ''}>${TAB_ICONS[k]}<span>${label}</span></a>`).join('')}</nav><script>(function(){try{var n=document.currentScript.previousElementSibling,c=n.getAttribute('data-city');if(c){localStorage.setItem('nmnr-city',c);return}c=localStorage.getItem('nmnr-city');if(!c||!/^(fukuoka|tokyo|sapporo|osaka|nagoya|kyoto)$/.test(c))return;n.querySelector('.tab-city').href='/'+c+'.html';n.querySelector('.tab-bath').href='/'+c+'/bath/';n.querySelector('.tab-family').href='/'+c+'/family/'}catch(e){}})();</script>`;
 }
 function addNaverAnalytics(dir) {
   for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
@@ -338,6 +378,8 @@ function landing({c, hotels, kind, area, feature, pax}) {
     : kind === 'family'
     ? `${c.name} 가족 숙소·호텔 ${n}곳의 3인·4인 객실 면적, 침대 구성, 대욕장과 아이 동반 규칙을 비교하세요. 4인 가족이 한 방에 묵을 수 있는 곳 ${hotels.filter(h => h.pax4).length}곳 포함, ${month} 기준.`
     : `${kw} ${n}곳의 2인 기본 객실 면적(㎡)과 대욕장 여부를 한눈에 비교하세요. ${month} 호텔 공식 자료 기준, 넓은 방 순위와 지역별 위치까지 정리했습니다.`;
+  const cc = CITY_COPY[c.slug] && CITY_COPY[c.slug].landing && CITY_COPY[c.slug].landing({c, kind, hotels, pax});
+  if (cc) { intro = cc.intro || intro; guide = cc.guide || guide; }
   const top = sorted.find(h => num(h.minRoom2Pax));
   const ptop = kind === 'pax' && sorted.find(h => num(paxSize(h, pax)));
   const ded = kind === 'pax' ? sorted.filter(h => paxGroup(h, pax) === 'dedicated') : [];
@@ -350,7 +392,7 @@ function landing({c, hotels, kind, area, feature, pax}) {
     a0 && {q: `${c.name} ${a0} ${pax}인 숙소는 어디가 있나요?`, a: `${hotels.filter(h => h.area === a0).sort(byPaxGroup(pax)).slice(0, 5).map(h => `${h.name}(${paxRoom(h, pax) || `${pax}인 객실`} ${paxSizeText(h, pax)}, ${bathText(h)})`).join(', ')}입니다.`},
     {q: `${kw} 중 대욕장이 있는 곳은?`, a: baths ? `${sorted.filter(h => h.bath === true).map(h => h.name).join(', ')}입니다.` : '이 목록에는 대욕장이 확인된 호텔이 없습니다.'},
     pax === 4 && {q: `${c.name} 4인 숙소 중 넓은 방(40㎡ 이상)이나 화장실이 따로 있는 곳은?`, a: `화장실 개수는 따로 확인하지 않았습니다. 4인 객실이 40㎡ 이상인 곳은 ${hotels.filter(h => paxSize(h, 4) >= 40).map(h => `${h.name}(${paxSizeText(h, 4)})`).join(', ') || '없습니다'}${hotels.some(h => paxSize(h, 4) >= 40) ? '이며, 스위트·아파트형은 욕실과 화장실이 분리된 경우가 많으니 객실 설명을 확인하세요' : ''}.`},
-    {q: `${pax}인 객실 면적은 어떤 기준인가요?`, a: `일본 현지 예약 사이트에서 성인 ${pax}명으로 검색했을 때 나오는 객실 중 가장 작은 방의 면적입니다. 추가 침대나 소파베드를 쓰는 객실이 포함될 수 있습니다.`},
+    {q: `${pax}인 객실 면적은 어떤 기준인가요?`, a: (cc && cc.paxBasis) || `일본 현지 예약 사이트에서 성인 ${pax}명으로 검색했을 때 나오는 객실 중 가장 작은 방의 면적입니다. 추가 침대나 소파베드를 쓰는 객실이 포함될 수 있습니다.`},
     {q: `${c.name}에서 ${pax}인 객실이 없는 호텔은 어떻게 하나요?`, a: `${c.name} 비교 호텔 ${cityData.find(d => d.c === c).hotels.length}곳 중 ${pax}인 플랜이 확인된 곳은 ${n}곳입니다. 나머지는 2인 객실 2개로 나누어 예약하는 것이 일반적이며, 이때는 2인 기본 객실 면적을 비교하세요.`},
   ].filter(Boolean) : kind === 'family' ? [
     {q: `${c.name}에서 4인 가족이 한 방에 묵을 수 있는 숙소는?`, a: hotels.some(h => h.pax4) ? `${sorted.filter(h => h.pax4).slice(0, 8).map(h => `${h.name}(${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)})`).join(', ')}${hotels.filter(h => h.pax4).length > 8 ? ` 등 ${hotels.filter(h => h.pax4).length}곳` : ''}입니다.` : '이 목록에는 4인 객실이 확인된 곳이 없습니다.'},
@@ -432,7 +474,7 @@ function hotelPage(h, c, cityHotels) {
   lines.push(s === 'yes' ? `대욕장 정보는 '${h.bathLabel}'로 확인했습니다. 이용 시간과 객실별 이용 조건은 예약 전 호텔에서 다시 확인하세요.` : s === 'no' ? '대욕장은 없는 것으로 확인했습니다. 객실 욕실만 이용할 수 있습니다.' : '대욕장 여부는 아직 확인 중입니다.');
   if (h.pax3 !== undefined || h.pax4 !== undefined) lines.push(`3·4인 투숙: ${paxText(h, 3)}, ${paxText(h, 4)}${h.paxVerifiedAt ? `(현지 예약 사이트 ${h.paxVerifiedAt} 기준)` : ''}.`);
   if (!isBoilerplate(h.reviewNote)) lines.push(`한줄 메모: ${h.reviewNote}.`.replace('..', '.'));
-  if (h.community) lines.push(`${comBasis(h)} 중 ${h.community.mentions}${comUnit(h)}이 ${comWhat(h)}을 언급했습니다(${c.name} 대욕장 호텔 중 ${h.community.rank}위).${comSummary(h)}`.replace('..', '.'));
+  if (h.community) lines.push(`${comBasis(h)} 중 ${h.community.mentions}${comUnit(h)}이 ${comWhat(h)}을 언급했습니다(${c.name} ${comScope(h)} 중 ${h.community.rank}위).${comSummary(h)}`.replace('..', '.'));
   if (h.aliases && h.aliases.length) lines.push(`다른 표기: ${h.aliases.join(', ')}.`);
   const dx = detailHtml(h, c, cityHotels) || {};
   const similar = cityHotels.filter(x => x !== h && num(x.minRoom2Pax) && num(h.minRoom2Pax) && Math.abs(x.minRoom2Pax - h.minRoom2Pax) <= 2.5).sort(byRoom).slice(0, 6);
@@ -448,7 +490,7 @@ function hotelPage(h, c, cityHotels) {
     h.details && h.details.amenities && h.details.amenities.yes.length && {q: `${h.name}에 잠옷이나 칫솔 같은 비품이 있나요?`, a: `객실 비품으로 ${jo(h.details.amenities.yes.slice(0, 8).join(', ') + (h.details.amenities.yes.length > 8 ? ' 등' : ''), '이', '가')} 있습니다.${h.details.amenities.no.length ? ` ${jo(h.details.amenities.no.join(', '), '은', '는')} 없습니다.` : ''}`},
     h.details && h.details.rooms && h.details.rooms.total && {q: `${jo(h.name, '은', '는')} 객실이 몇 개인가요?`, a: `전체 ${h.details.rooms.total}실입니다${h.details.roomMix && h.details.roomMix.length ? `: ${h.details.roomMix.map(r => `${r.type} ${r.count}실${r.size ? `(${r.size}㎡)` : ''}`).join(', ')}` : ''}.`},
     s === 'yes' && {q: `${h.name} 대욕장 이용 시간과 조건은?`, a: `${/유료|전용|회원|세 이상/.test(h.bathLabel || '') ? `이 호텔은 '${h.bathLabel}' 조건이 있습니다. ` : '투숙객은 무료로 이용합니다. '}${h.details && h.details.bathHours ? `이용 시간은 ${h.details.bathHours.join(', ')}입니다.${h.details.bathRules && h.details.bathRules.length ? ` ${h.details.bathRules.join(', ')}.` : ''}` : '일본 도심 호텔 대욕장은 보통 15시부터 다음 날 10시 전후까지 열고 심야 청소 시간에는 닫으며, 문신이 있으면 입장이 제한될 수 있습니다.'} 시간은 바뀔 수 있으니 체크인 때 안내문을 확인하세요.`},
-    h.community && {q: `${h.name} 대욕장, 한국 여행자 후기에서 많이 언급되나요?`, a: `${comBasis(h)} 중 ${h.community.mentions}${comUnit(h)}이 ${comWhat(h)}을 언급해, ${c.name} 대욕장 호텔 중 ${h.community.rank}위입니다.${h.community.summary ? ` 자주 나온 평가는 '${h.community.summary}'입니다.` : ''}`},
+    h.community && {q: `${h.name}${h.community.scope ? "" : " 대욕장"}, 한국 여행자 후기에서 많이 언급되나요?`, a: `${comBasis(h)} 중 ${h.community.mentions}${comUnit(h)}이 ${comWhat(h)}을 언급해, ${c.name} ${comScope(h)} 중 ${h.community.rank}위입니다.${h.community.summary ? ` 자주 나온 평가는 '${h.community.summary}'입니다.` : ''}`},
   ].filter(Boolean);
   const img = card(`hotel-${hotelSlug(h)}`, {title: h.name, sub: `${c.name} ${h.area} · ${h.roomType}`, big: sizeText(h), bath: s === 'yes' ? '♨ 대욕장 있음' : bathText(h), isHotel: true});
   const url = hotelUrl(h);
@@ -478,7 +520,7 @@ function hotelPage(h, c, cityHotels) {
       ${dx.bath || ''}
       ${dx.am || ''}
       <h2>확인한 정보</h2>
-      <dl class="fact-table"><div><dt>확인 객실 타입</dt><dd>${esc(h.roomType)}</dd></div><div><dt>기본 객실 면적</dt><dd>${esc(sizeText(h))}</dd></div><div><dt>대욕장 / 온욕시설</dt><dd>${esc(h.bathLabel)}</dd></div>${s === 'yes' && h.bathFeatures ? `<div><dt>온천·노천탕·사우나</dt><dd>${esc(featureText(h))}</dd></div>` : ''}${h.pax3 !== undefined || h.pax4 !== undefined ? `<div><dt>3인 객실</dt><dd>${esc(h.pax3 ? `${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)}` : h.pax3 === false ? '3인 플랜 없음' : '확인 중')}</dd></div><div><dt>4인 객실</dt><dd>${esc(h.pax4 ? `${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}` : h.pax4 === false ? '4인 플랜 없음' : '확인 중')}</dd></div>` : ''}${h.community ? `<div><dt>후기 언급</dt><dd>${h.community.mentions}건 · ${esc(c.name)} 대욕장 호텔 중 ${h.community.rank}위 (2023~2026년 게시글, ${esc(h.community.checkedAt)} 집계)</dd></div>` : ''}<div><dt>확인 근거</dt><dd>${esc(h.verification)}</dd></div><div><dt>정보 확인일</dt><dd>${esc(h.verifiedAt)}</dd></div></dl>
+      <dl class="fact-table"><div><dt>확인 객실 타입</dt><dd>${esc(h.roomType)}</dd></div><div><dt>기본 객실 면적</dt><dd>${esc(sizeText(h))}</dd></div><div><dt>대욕장 / 온욕시설</dt><dd>${esc(h.bathLabel)}</dd></div>${s === 'yes' && h.bathFeatures ? `<div><dt>온천·노천탕·사우나</dt><dd>${esc(featureText(h))}</dd></div>` : ''}${h.pax3 !== undefined || h.pax4 !== undefined ? `<div><dt>3인 객실</dt><dd>${esc(h.pax3 ? `${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)}` : h.pax3 === false ? '3인 플랜 없음' : '확인 중')}</dd></div><div><dt>4인 객실</dt><dd>${esc(h.pax4 ? `${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}` : h.pax4 === false ? '4인 플랜 없음' : '확인 중')}</dd></div>` : ''}${h.community ? `<div><dt>후기 언급</dt><dd>${h.community.mentions}건 · ${esc(c.name)} ${esc(comScope(h))} 중 ${h.community.rank}위 (${esc(comWhen(h))}, ${esc(h.community.checkedAt)} 집계)</dd></div>` : ''}<div><dt>확인 근거</dt><dd>${esc(h.verification)}</dd></div><div><dt>정보 확인일</dt><dd>${esc(h.verifiedAt)}</dd></div></dl>
       ${h.reviewSourceUrl ? `<p class="sources"><a href="${esc(h.reviewSourceUrl)}" target="_blank" rel="noopener">트립닷컴 후기 ↗</a></p>` : ''}
     </article>
     ${dx.nearHtml || ''}
@@ -513,12 +555,14 @@ function cityPage(c, hotels) {
   const updated = maxDate(hotels), month = monthLabel(updated), n = hotels.length;
   const baths = hotels.filter(h => h.bath === true), large = hotels.filter(h => h.minRoom2Pax >= LARGE);
   const url = cityUrl(c);
-  const title = `${c.name} 호텔 추천 ${n}곳 - 방 크기·대욕장 비교 (${month})`;
-  const desc = `${c.name} 호텔 ${n}곳의 2인 기본 객실 면적과 대욕장을 비교하세요. 대욕장 호텔 ${baths.length}곳, ${LARGE}㎡ 이상 넓은 호텔 ${large.length}곳을 지역·방 크기 조건으로 바로 찾을 수 있습니다.`;
+  const cp = CITY_COPY[c.slug] && CITY_COPY[c.slug].city ? CITY_COPY[c.slug].city({c, hotels, month}) : {};
+  const title = cp.title || `${c.name} 호텔 추천 ${n}곳 - 방 크기·대욕장 비교 (${month})`;
+  const desc = cp.desc || `${c.name} 호텔 ${n}곳의 2인 기본 객실 면적과 대욕장을 비교하세요. 대욕장 호텔 ${baths.length}곳, ${LARGE}㎡ 이상 넓은 호텔 ${large.length}곳을 지역·방 크기 조건으로 바로 찾을 수 있습니다.`;
   const widest = [...hotels].sort(byRoom).slice(0, 5);
   const faqs = [
     {q: `${c.name}에서 방이 넓은 호텔은 어디인가요?`, a: `2인 기본 객실 기준으로 ${widest.map(h => `${h.name}(${sizeText(h)})`).join(', ')} 순으로 넓습니다.`},
-    {q: `${c.name} 대욕장 호텔은 몇 곳인가요?`, a: `비교 중인 ${n}곳 중 ${baths.length}곳에서 대욕장(온천·스파 포함)을 확인했습니다.`},
+    {q: `${c.name} 대욕장 호텔은 몇 곳인가요?`, a: `비교 중인 ${n}곳 중 ${baths.length}곳에서 대욕장(온천·스파 포함)을 확인했습니다.${cp.bathExtra || ''}`},
+    ...(cp.faqs || []),
     ...(hotels.some(h => h.community) ? [{q: `${c.name}에서 한국 여행자가 많이 찾는 대욕장 호텔은?`, a: `${comBasis(hotels.find(h => h.community))} 언급 수 기준으로 ${hotels.filter(h => h.community && h.bath === true).sort(byCommunity).slice(0, 5).map(h => `${h.name}(${h.community.mentions}${comUnit(h)})`).join(', ')} 순입니다. 대욕장 호텔 페이지는 이 순서로 정렬되어 있습니다.`}] : []),
     {q: `${c.name}에서 3명이 한 방에 묵을 수 있는 호텔은?`, a: `${n}곳 중 ${hotels.filter(h => h.pax3).length}곳에 3인 플랜이 있습니다${hotels.some(h => h.pax3) ? `: ${[...hotels.filter(h => h.pax3)].sort(byPax(3)).slice(0, 5).map(h => `${h.name}(${paxSizeText(h, 3)})`).join(', ')} 등` : ''}. 자세한 목록은 '${c.name} ${PAX[3].kw}' 페이지에서 볼 수 있습니다.`},
     {q: `${c.name} 대욕장 호텔 중 3인·4인이 한 방에 묵을 수 있는 곳은?`, a: `대욕장 호텔 ${baths.length}곳 중 3인 플랜이 있는 곳은 ${baths.filter(h => h.pax3).length}곳, 4인은 ${baths.filter(h => h.pax4).length}곳입니다${baths.some(h => h.pax4) ? `. 4인까지 되는 곳: ${baths.filter(h => h.pax4).sort(byPax(4)).slice(0, 5).map(h => `${h.name}(${paxSizeText(h, 4)})`).join(', ')}${baths.filter(h => h.pax4).length > 5 ? ' 등' : ''}` : ''}. 도시 페이지에서 '투숙 인원'과 '대욕장' 필터를 같이 켜면 바로 추릴 수 있습니다.`},
@@ -533,6 +577,9 @@ function cityPage(c, hotels) {
   html = replaceBetween(html, '<!-- seo-head:start -->', '<!-- seo-head:end -->', '\n  ' + head + '\n  ', (h, block) => h.replace(/<title>[\s\S]*?<\/title>\s*<meta name="description"[^>]*>/, block));
   html = html.replace(/<h1 id="title">[^<]*<span id="total">/, `<h1 id="title">${c.name} 호텔 추천 <span id="total">`);
   html = prerenderList(c, hotels, html);
+  // 교토 첫 화면의 투 트랙 바로가기(대욕장 / 3인 / 4인) 개수. 이 표시가 없는 도시 페이지는 바뀌지 않는다.
+  const trackCount = {bath: baths.length, pax3: hotels.filter(h => h.pax3).length, pax4: hotels.filter(h => h.pax4).length};
+  html = html.replace(/(<small data-track-count="(\w+)">)[^<]*(<\/small>)/g, (m, a, k, b) => `${a}${trackCount[k]}곳${b}`);
   const content = `
     <section class="seo-guide city-guide" aria-labelledby="guideTitle">
       <h2 id="guideTitle">${esc(c.name)} 호텔, 조건별로 바로 보기</h2>
@@ -616,9 +663,9 @@ function homePage() {
   const file = path.join(root, 'index.html');
   let html = fs.readFileSync(file, 'utf8');
   const updated = maxDate(all), url = `${BASE}/`;
-  const title = 'NoMoreNarrowRoom - 일본 호텔 방 크기·대욕장 비교 (후쿠오카·도쿄·삿포로·오사카·나고야)';
-  const desc = `일본 호텔 ${all.length}곳의 2인 기본 객실 면적과 대욕장을 비교하세요. 후쿠오카·도쿄·삿포로·오사카·나고야 대욕장 호텔, 방 넓은 호텔, 지역별 호텔을 호텔 공식 자료 기준으로 정리했습니다.`;
-  const img = card('home', {title: '일본 호텔 방 크기·대욕장 비교', sub: `후쿠오카·도쿄·삿포로·오사카·나고야 ${all.length}곳`});
+  const title = 'NoMoreNarrowRoom - 일본 호텔 방 크기·대욕장 비교 (후쿠오카·도쿄·삿포로·오사카·나고야·교토)';
+  const desc = `일본 호텔 ${all.length}곳의 2인 기본 객실 면적과 대욕장을 비교하세요. 후쿠오카·도쿄·삿포로·오사카·나고야·교토 대욕장 호텔, 방 넓은 호텔, 지역별 호텔을 호텔 공식 자료 기준으로 정리했습니다.`;
+  const img = card('home', {title: '일본 호텔 방 크기·대욕장 비교', sub: `후쿠오카·도쿄·삿포로·오사카·나고야·교토 ${all.length}곳`});
   const site = {'@context': 'https://schema.org', '@type': 'WebSite', name: cfg.siteName, alternateName: '노모어내로우룸', url: abs(url), inLanguage: 'ko-KR'};
   const head = headTags({title, desc, url, image: img, updated, jsonld: [site, webPageLd(title, desc, url, updated)]});
   html = replaceBetween(html, '<!-- seo-head:start -->', '<!-- seo-head:end -->', '\n' + head + '\n', (h, block) => h.replace(/<title>[\s\S]*?<\/title>\s*<meta name="description"[^>]*>/, block));
