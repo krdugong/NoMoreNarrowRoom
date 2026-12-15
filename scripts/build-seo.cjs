@@ -25,6 +25,8 @@ const CITIES = [
     areas: {'난바': 'namba', '신사이바시': 'shinsaibashi', '우메다': 'umeda', '혼마치': 'honmachi', '요도야바시': 'yodoyabashi', '닛폰바시': 'nipponbashi', '신세카이': 'shinsekai', '유니버설시티': 'universal-city'}},
   {slug: 'nagoya', name: '나고야', en: 'NAGOYA', file: 'nagoya.html', geo: {lat: 35.17, lng: 136.91, label: ['start', 6, 19]}, data: 'data/nagoya-hotels.js',
     areas: {'나고야역': 'nagoya-station', '사카에': 'sakae', '후시미': 'fushimi', '마루노우치': 'marunouchi', '가나야마': 'kanayama'}},
+  {slug: 'kumamoto', name: '구마모토', en: 'KUMAMOTO', file: 'kumamoto.html', geo: {lat: 32.55, lng: 130.78, label: 'r'}, data: 'data/kumamoto-hotels.js',
+    areas: {'구마모토역': 'kumamoto-station', '사쿠라마치': 'sakuramachi', '시모토리': 'shimotori', '스이도초': 'suidocho'}},
 ];
 const MIN_LIST = 3;   // landing pages with fewer hotels than this would be thin, so they are not built
 const LARGE = 20;     // ㎡ threshold for the "넓은 호텔" pages
@@ -88,6 +90,7 @@ const TAX = {
   sapporo: '삿포로는 2026년부터 홋카이도 숙박세와 삿포로시 숙박세가 함께 붙어 1인 1박 수백 엔 수준이며, 금액은 숙박 요금 구간에 따라 다릅니다. 정확한 금액은 예약 화면의 세금 안내에서 확인하세요.',
   osaka: '오사카시 숙박세는 1인 1박 요금이 7천 엔 이상 1만 5천 엔 미만이면 100엔, 1만 5천 엔 이상 2만 엔 미만이면 200엔, 2만 엔 이상이면 300엔이고 7천 엔 미만은 없습니다(2026년 10월 기준, 예약 화면의 세금 안내도 확인하세요).',
   nagoya: '나고야시는 2026년 12월 현재 숙박세를 걷지 않습니다(시가 도입을 검토하는 단계입니다). 예약 전에 예약 화면의 세금 안내를 한 번 더 확인하세요.',
+  kumamoto: '구마모토시는 2026년 7월 1일 체크인분부터 숙박세를 걷으며, 숙박 요금과 관계없이 1인 1박 200엔입니다(2026년 12월 기준, 구마모토현 차원의 숙박세는 확인되지 않았습니다). 예약 화면의 세금 안내도 확인하세요.',
 };
 const BATH_HOWTO = '객실에서 관내복이나 가운으로 갈아입고 객실 열쇠만 들고 내려가면 됩니다. 수영복은 입을 수 없고 알몸으로 입욕하며, 샴푸·바디워시·드라이어는 대욕장에 비치돼 있습니다. 수건도 대욕장에 두는 호텔이 많지만 객실 수건을 챙겨야 하는 곳도 있으니 안내문을 확인하세요. 문신이 있으면 입장을 제한하는 호텔이 많고 커버 스티커 허용 여부는 호텔마다 다릅니다. 이용 시간은 보통 15시부터 다음 날 10시 전후이고 심야 청소 시간에는 닫습니다.';
 const kidsBathText = list => { const lim = list.filter(h => h.bath === true && /세 이상|성인 전용/.test(h.bathLabel || '')); return `기저귀를 찬 아기는 입욕이 안 되는 곳이 대부분이고, 이성 아동 동반은 미취학이나 초등 저학년까지로 제한하는 호텔이 많습니다. 가족 객실을 고르면 객실 욕실도 같이 확인하세요.${lim.length ? ` 연령 제한이 확인된 곳: ${lim.map(h => `${h.name}(${h.bathLabel})`).join(', ')}.` : ''}`; };
@@ -176,7 +179,7 @@ const TAB_ICONS = {
 };
 function tabbar(rel, html) {
   rel = rel.split(path.sep).join('/');
-  const m = rel.match(/(?:^|\/|-)(fukuoka|tokyo|sapporo|osaka|nagoya)(?=[/._-])/);
+  const m = rel.match(/(?:^|\/|-)(fukuoka|tokyo|sapporo|osaka|nagoya|kumamoto)(?=[/._-])/);
   const city = m ? m[1] : 'fukuoka', known = !!m;
   const area = (html.match(/href="\/simulator\.html\?area=([\d.]+)"/) || [])[1];
   const on = /simulator\.html$/.test(rel) ? 'sim' : /\/(bath|onsen|rotenburo|sauna)\//.test(rel) ? 'bath' : /\/(triple|quad|family)\//.test(rel) ? 'family' : rel === 'index.html' ? 'home' : known ? 'city' : '';
@@ -187,7 +190,7 @@ function tabbar(rel, html) {
     ['bath', `/${city}/bath/`, '대욕장'],
     ['family', `/${city}/family/`, '가족·3인'],
   ];
-  return `<nav class="tabbar" aria-label="바로가기"${known ? ` data-city="${city}"` : ''}>${tabs.map(([k, href, label]) => `<a class="tab-${k}${k === on ? ' on' : ''}" href="${href}"${k === on ? ' aria-current="page"' : ''}>${TAB_ICONS[k]}<span>${label}</span></a>`).join('')}</nav><script>(function(){try{var n=document.currentScript.previousElementSibling,c=n.getAttribute('data-city');if(c){localStorage.setItem('nmnr-city',c);return}c=localStorage.getItem('nmnr-city');if(!c||!/^(fukuoka|tokyo|sapporo|osaka|nagoya)$/.test(c))return;n.querySelector('.tab-city').href='/'+c+'.html';n.querySelector('.tab-bath').href='/'+c+'/bath/';n.querySelector('.tab-family').href='/'+c+'/family/'}catch(e){}})();</script>`;
+  return `<nav class="tabbar" aria-label="바로가기"${known ? ` data-city="${city}"` : ''}>${tabs.map(([k, href, label]) => `<a class="tab-${k}${k === on ? ' on' : ''}" href="${href}"${k === on ? ' aria-current="page"' : ''}>${TAB_ICONS[k]}<span>${label}</span></a>`).join('')}</nav><script>(function(){try{var n=document.currentScript.previousElementSibling,c=n.getAttribute('data-city');if(c){localStorage.setItem('nmnr-city',c);return}c=localStorage.getItem('nmnr-city');if(!c||!/^(fukuoka|tokyo|sapporo|osaka|nagoya|kumamoto)$/.test(c))return;n.querySelector('.tab-city').href='/'+c+'.html';n.querySelector('.tab-bath').href='/'+c+'/bath/';n.querySelector('.tab-family').href='/'+c+'/family/'}catch(e){}})();</script>`;
 }
 function addNaverAnalytics(dir) {
   for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
@@ -616,9 +619,9 @@ function homePage() {
   const file = path.join(root, 'index.html');
   let html = fs.readFileSync(file, 'utf8');
   const updated = maxDate(all), url = `${BASE}/`;
-  const title = 'NoMoreNarrowRoom - 일본 호텔 방 크기·대욕장 비교 (후쿠오카·도쿄·삿포로·오사카·나고야)';
-  const desc = `일본 호텔 ${all.length}곳의 2인 기본 객실 면적과 대욕장을 비교하세요. 후쿠오카·도쿄·삿포로·오사카·나고야 대욕장 호텔, 방 넓은 호텔, 지역별 호텔을 호텔 공식 자료 기준으로 정리했습니다.`;
-  const img = card('home', {title: '일본 호텔 방 크기·대욕장 비교', sub: `후쿠오카·도쿄·삿포로·오사카·나고야 ${all.length}곳`});
+  const title = 'NoMoreNarrowRoom - 일본 호텔 방 크기·대욕장 비교 (후쿠오카·도쿄·삿포로·오사카·나고야·구마모토)';
+  const desc = `일본 호텔 ${all.length}곳의 2인 기본 객실 면적과 대욕장을 비교하세요. 후쿠오카·도쿄·삿포로·오사카·나고야·구마모토 대욕장 호텔, 방 넓은 호텔, 지역별 호텔을 호텔 공식 자료 기준으로 정리했습니다.`;
+  const img = card('home', {title: '일본 호텔 방 크기·대욕장 비교', sub: `후쿠오카·도쿄·삿포로·오사카·나고야·구마모토 ${all.length}곳`});
   const site = {'@context': 'https://schema.org', '@type': 'WebSite', name: cfg.siteName, alternateName: '노모어내로우룸', url: abs(url), inLanguage: 'ko-KR'};
   const head = headTags({title, desc, url, image: img, updated, jsonld: [site, webPageLd(title, desc, url, updated)]});
   html = replaceBetween(html, '<!-- seo-head:start -->', '<!-- seo-head:end -->', '\n' + head + '\n', (h, block) => h.replace(/<title>[\s\S]*?<\/title>\s*<meta name="description"[^>]*>/, block));
