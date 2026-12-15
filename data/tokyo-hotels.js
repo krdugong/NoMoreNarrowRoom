@@ -9010,5 +9010,1039 @@ window.NMNR_HOTELS = [
       },
       "checkedAt": "2026-12-14"
     }
+  },
+  {
+    "id": "tokyo_99",
+    "name": "APA 호텔 앤 리조트 요코하마 베이타워",
+    "city": "도쿄",
+    "area": "요코하마",
+    "minRoom2Pax": 11,
+    "roomType": "더블",
+    "bath": true,
+    "bathLabel": "대욕전·노천탕",
+    "officialSourceUrl": "https://www.jalan.net/yad302874/room/",
+    "verifiedAt": "2026-12-15",
+    "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
+    "reviewNote": "바샤미치역 도보 3분 · 대욕전 노천탕, 더블 11㎡부터 · 15㎡ 트리플",
+    "tripHotelId": "123269106",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=123269106&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad302874/",
+    "location": {
+      "lat": 35.451718,
+      "lng": 139.638609,
+      "sourceUrl": "https://www.jalan.net/yad302874/",
+      "verifiedAt": "2026-12-15"
+    },
+    "bathFeatures": {
+      "onsen": false,
+      "rotenburo": true,
+      "sauna": false,
+      "verifiedAt": "2026-12-15"
+    },
+    "pax3": true,
+    "minRoom3Pax": 15,
+    "roomType3Pax": "트리플",
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=302874&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-15",
+    "aliases": [],
+    "details": {
+      "access": [
+        {
+          "station": "바샤미치역",
+          "min": 3
+        },
+        {
+          "station": "사쿠라기초역",
+          "min": 9
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 2311
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 736,
+          "size": "11"
+        },
+        {
+          "type": "더블",
+          "count": 630,
+          "size": "11"
+        },
+        {
+          "type": "트윈",
+          "count": 906,
+          "size": "13~22"
+        }
+      ],
+      "bathHours": [
+        "06:00~10:00",
+        "15:00~다음 날 02:00"
+      ],
+      "bathRules": [
+        "숙박객 전용",
+        "문신 입장 불가",
+        "노천탕 있음(남녀 시간 교대 포함)",
+        "사우나 없음"
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "오리털 이불",
+          "빗",
+          "목욕 수건",
+          "유카타",
+          "면도기",
+          "샴푸",
+          "린스",
+          "샤워캡",
+          "면봉"
+        ],
+        "no": [
+          "잠옷",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "tokyo_100",
+    "name": "APA 호텔 요코하마 간나이",
+    "city": "도쿄",
+    "area": "요코하마",
+    "minRoom2Pax": 9,
+    "roomType": "세미더블",
+    "bath": true,
+    "bathLabel": "대욕장·노천탕·사우나",
+    "officialSourceUrl": "https://www.jalan.net/yad316084/room/",
+    "verifiedAt": "2026-12-15",
+    "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
+    "reviewNote": "간나이역 도보 1분 · 사우나·노천탕 대욕장, 세미더블 9㎡부터",
+    "tripHotelId": "123274404",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=123274404&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad316084/",
+    "location": {
+      "lat": 35.446617,
+      "lng": 139.636743,
+      "sourceUrl": "https://www.jalan.net/yad316084/",
+      "verifiedAt": "2026-12-15"
+    },
+    "bathFeatures": {
+      "onsen": false,
+      "rotenburo": true,
+      "sauna": true,
+      "verifiedAt": "2026-12-15"
+    },
+    "pax3": false,
+    "minRoom3Pax": null,
+    "roomType3Pax": null,
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=316084&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-15",
+    "aliases": [],
+    "details": {
+      "access": [
+        {
+          "station": "간나이역",
+          "min": 1
+        },
+        {
+          "station": "바샤미치역",
+          "min": 5
+        }
+      ],
+      "conbini": true,
+      "parking": true,
+      "rooms": {
+        "total": 451
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 353,
+          "size": "9"
+        },
+        {
+          "type": "세미더블",
+          "count": 96,
+          "size": "9"
+        },
+        {
+          "type": "트윈",
+          "count": 2,
+          "size": "18"
+        }
+      ],
+      "bathHours": [
+        "15:00~다음 날 02:00",
+        "06:00~10:00"
+      ],
+      "bathRules": [
+        "숙박객 전용",
+        "수건은 객실에서 지참",
+        "사우나 약 90도(냉탕(水風呂)은 저온 아님)"
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "오리털 이불",
+          "빗",
+          "목욕 수건",
+          "유카타",
+          "면도기",
+          "샴푸",
+          "린스",
+          "샤워캡",
+          "면봉"
+        ],
+        "no": [
+          "잠옷",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "tokyo_101",
+    "name": "게이큐 EX 호텔 미나토미라이 요코하마",
+    "city": "도쿄",
+    "area": "요코하마",
+    "minRoom2Pax": 17.8,
+    "roomType": "모더레이트 더블",
+    "bath": true,
+    "bathLabel": "대욕장·노천탕",
+    "officialSourceUrl": "https://www.keikyu-exhotel.jp/hotel/minatomirai/room.html",
+    "verifiedAt": "2026-12-15",
+    "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
+    "reviewNote": "신타카시마역 도보 1분 · 26층 대욕장 노천탕, 모더레이트 더블 17.8㎡부터",
+    "tripHotelId": "118852832",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=118852832&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.keikyu-exhotel.jp/hotel/minatomirai/public-bath.html",
+    "location": {
+      "lat": 35.461243,
+      "lng": 139.627296,
+      "sourceUrl": "https://www.jalan.net/yad327649/",
+      "verifiedAt": "2026-12-15"
+    },
+    "bathFeatures": {
+      "onsen": false,
+      "rotenburo": true,
+      "sauna": false,
+      "verifiedAt": "2026-12-15"
+    },
+    "pax3": true,
+    "minRoom3Pax": 24.9,
+    "roomType3Pax": "포스 룸(2단 침대)",
+    "pax4": true,
+    "minRoom4Pax": 24.9,
+    "roomType4Pax": "포스 룸(2단 침대)",
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=327649&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-15",
+    "aliases": [],
+    "details": {
+      "access": [
+        {
+          "station": "신타카시마역",
+          "min": 1
+        },
+        {
+          "station": "요코하마역",
+          "min": 8
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 150
+      },
+      "roomMix": [
+        {
+          "type": "더블",
+          "count": 78,
+          "size": "17.8~20.7"
+        },
+        {
+          "type": "트윈",
+          "count": 64,
+          "size": "20.9~28.4"
+        },
+        {
+          "type": "패밀리",
+          "count": 8,
+          "size": "24.9"
+        }
+      ],
+      "bathHours": [
+        "15:00~다음 날 01:00",
+        "05:00~09:00"
+      ],
+      "bathRules": [
+        "문신 입장 불가",
+        "대욕장은 투숙객 전용·무료",
+        "목욕 수건은 객실에서 지참"
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "빗",
+          "목욕 수건",
+          "면도기",
+          "샴푸",
+          "잠옷",
+          "린스",
+          "면봉",
+          "샤워캡"
+        ],
+        "no": [
+          "오리털 이불",
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "tokyo_102",
+    "name": "호텔 플럼 요코하마",
+    "city": "도쿄",
+    "area": "요코하마",
+    "minRoom2Pax": 16,
+    "roomType": "스탠더드 더블",
+    "bath": true,
+    "bathLabel": "대욕장",
+    "officialSourceUrl": "https://hotel-plumm.jp/room/standard.html",
+    "verifiedAt": "2026-12-15",
+    "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
+    "reviewNote": "요코하마역 서쪽 출구 도보 7분 · 대욕장, 스탠더드 더블 16㎡부터, 24㎡ 3인·46㎡ 4인",
+    "tripHotelId": "706207",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=706207&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://hotel-plumm.jp/publicbath/",
+    "location": {
+      "lat": 35.466517,
+      "lng": 139.615976,
+      "sourceUrl": "https://www.jalan.net/yad339603/",
+      "verifiedAt": "2026-12-15"
+    },
+    "bathFeatures": {
+      "onsen": false,
+      "rotenburo": false,
+      "sauna": false,
+      "verifiedAt": "2026-12-15"
+    },
+    "pax3": true,
+    "minRoom3Pax": 24,
+    "roomType3Pax": "SOHO 트윈(소파베드 사용)",
+    "pax4": true,
+    "minRoom4Pax": 46,
+    "roomType4Pax": "팰리스 스위트(최대 4인)",
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=339603&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-15",
+    "aliases": [],
+    "details": {
+      "access": [
+        {
+          "station": "요코하마역",
+          "min": 7
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 154
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 58,
+          "size": "11~13"
+        },
+        {
+          "type": "더블",
+          "count": 63,
+          "size": "16~22"
+        },
+        {
+          "type": "트윈",
+          "count": 31,
+          "size": "24"
+        },
+        {
+          "type": "스위트",
+          "count": 2,
+          "size": "46"
+        }
+      ],
+      "bathHours": [
+        "월·화 16:00~다음 날 01:00 / 05:00~09:00",
+        "그 외 15:00~다음 날 01:00 / 05:00~10:00"
+      ],
+      "bathRules": [
+        "투숙객은 숙박 요금에 포함",
+        "객실 수건 사용"
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "오리털 이불",
+          "빗",
+          "목욕 수건",
+          "면도기",
+          "샴푸",
+          "잠옷",
+          "린스",
+          "면봉"
+        ],
+        "no": [
+          "유카타",
+          "샤워캡",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "tokyo_103",
+    "name": "요코하마 베이 호텔 도큐",
+    "city": "도쿄",
+    "area": "요코하마",
+    "minRoom2Pax": 36,
+    "roomType": "킹 베이뷰(베이 클럽 플로어)",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "officialSourceUrl": "https://www.tokyuhotels.co.jp/yokohamabay-h/stay/room/index.html",
+    "verifiedAt": "2026-12-15",
+    "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
+    "reviewNote": "미나토미라이역 도보 1분 · 36㎡ 킹부터, 38.7㎡ 3인실·92.6㎡ 스위트 4인",
+    "tripHotelId": "704012",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=704012&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad336041/",
+    "location": {
+      "lat": 35.456994,
+      "lng": 139.635344,
+      "sourceUrl": "https://www.jalan.net/yad336041/",
+      "verifiedAt": "2026-12-15"
+    },
+    "pax3": true,
+    "minRoom3Pax": 38.7,
+    "roomType3Pax": "디럭스 트윈 시티뷰",
+    "pax4": true,
+    "minRoom4Pax": 92.6,
+    "roomType4Pax": "그랜드 코너 스위트 베이뷰",
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=336041&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-15",
+    "aliases": [],
+    "details": {
+      "access": [
+        {
+          "station": "미나토미라이역",
+          "min": 1
+        },
+        {
+          "station": "사쿠라기초역",
+          "min": 10
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 480
+      },
+      "roomMix": [
+        {
+          "type": "킹",
+          "count": null,
+          "size": "36~50"
+        },
+        {
+          "type": "트윈",
+          "count": null,
+          "size": "39~50"
+        },
+        {
+          "type": "트리플",
+          "count": null,
+          "size": "50"
+        },
+        {
+          "type": "스위트",
+          "count": null,
+          "size": "93~183"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "빗",
+          "목욕 수건",
+          "면도기",
+          "샴푸",
+          "잠옷",
+          "샤워캡",
+          "린스",
+          "면봉"
+        ],
+        "no": [
+          "오리털 이불",
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "tokyo_104",
+    "name": "호텔 마이스테이즈 요코하마",
+    "city": "도쿄",
+    "area": "요코하마",
+    "minRoom2Pax": 12,
+    "roomType": "스탠다드 세미더블",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "officialSourceUrl": "https://iconia.co.jp/rooms-hotel-mystays-yokohama-kanagawa",
+    "verifiedAt": "2026-12-15",
+    "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
+    "reviewNote": "고가네초역 도보 2분 · 세미더블 12㎡, 23㎡ 트리플·34㎡ 4인실",
+    "tripHotelId": "993487",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=993487&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad375000/",
+    "location": {
+      "lat": 35.43879,
+      "lng": 139.622917,
+      "sourceUrl": "https://www.jalan.net/yad375000/",
+      "verifiedAt": "2026-12-15"
+    },
+    "pax3": true,
+    "minRoom3Pax": 23,
+    "roomType3Pax": "스탠다드 트리플",
+    "pax4": true,
+    "minRoom4Pax": 34,
+    "roomType4Pax": "스탠다드 포스(4인실)",
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=375000&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-15",
+    "aliases": [],
+    "details": {
+      "access": [
+        {
+          "station": "고가네초역",
+          "min": 2
+        },
+        {
+          "station": "반도바시역",
+          "min": 3
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 194
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 51,
+          "size": "11~12"
+        },
+        {
+          "type": "더블",
+          "count": 44,
+          "size": "13~22"
+        },
+        {
+          "type": "트윈",
+          "count": 70,
+          "size": "19~22"
+        },
+        {
+          "type": "트리플",
+          "count": 23,
+          "size": "23~25"
+        },
+        {
+          "type": "패밀리",
+          "count": 6,
+          "size": "34"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "오리털 이불",
+          "빗",
+          "목욕 수건",
+          "면도기",
+          "샴푸",
+          "잠옷",
+          "샤워캡",
+          "린스",
+          "면봉"
+        ],
+        "no": [
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "tokyo_105",
+    "name": "힐튼 가든 인 요코하마 미나토미라이",
+    "city": "도쿄",
+    "area": "요코하마",
+    "minRoom2Pax": 21,
+    "roomType": "퀸 게스트룸(오션뷰)",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "officialSourceUrl": "https://hiltongardeninn-yokohama.hiltonjapan.co.jp/rooms/queen-guest-room-ocean-view",
+    "verifiedAt": "2026-12-15",
+    "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
+    "reviewNote": "신타카시마역 도보 7분 · 2026년 4월 개업, 34㎡ 트윈 패밀리룸(3인)",
+    "tripHotelId": "133091249",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=133091249&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad386213/",
+    "location": {
+      "lat": 35.463573,
+      "lng": 139.632725,
+      "sourceUrl": "https://www.jalan.net/yad386213/",
+      "verifiedAt": "2026-12-15"
+    },
+    "pax3": true,
+    "minRoom3Pax": 34,
+    "roomType3Pax": "트윈 디럭스 패밀리룸",
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=386213&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-15",
+    "aliases": [],
+    "details": {
+      "access": [
+        {
+          "station": "신타카시마역",
+          "min": 7
+        },
+        {
+          "station": "미나토미라이역",
+          "min": 7
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 228
+      },
+      "roomMix": [
+        {
+          "type": "더블",
+          "count": null,
+          "size": "22~26"
+        },
+        {
+          "type": "퀸",
+          "count": null,
+          "size": "21~27"
+        },
+        {
+          "type": "트윈",
+          "count": null,
+          "size": "27~44"
+        },
+        {
+          "type": "패밀리",
+          "count": null,
+          "size": "34"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "오리털 이불",
+          "목욕 수건",
+          "샴푸",
+          "잠옷",
+          "린스"
+        ],
+        "no": [
+          "빗",
+          "유카타",
+          "면도기",
+          "샤워캡",
+          "가운",
+          "면봉"
+        ]
+      },
+      "checkedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "tokyo_106",
+    "name": "미쓰이 가든 호텔 요코하마 미나토미라이 프리미어",
+    "city": "도쿄",
+    "area": "요코하마",
+    "minRoom2Pax": 25.4,
+    "roomType": "슈페리어 퀸(소파 타입)",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "officialSourceUrl": "https://www.gardenhotels.co.jp/yokohama-minatomirai-premier/room/",
+    "verifiedAt": "2026-12-15",
+    "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
+    "reviewNote": "미나토미라이역 도보 5분 · 전 객실 21층 이상, 스카이 풀, 32.6㎡ 3인실",
+    "tripHotelId": "101018444",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=101018444&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad366664/",
+    "location": {
+      "lat": 35.457072,
+      "lng": 139.628959,
+      "sourceUrl": "https://www.jalan.net/yad366664/",
+      "verifiedAt": "2026-12-15"
+    },
+    "pax3": true,
+    "minRoom3Pax": 32.6,
+    "roomType3Pax": "디럭스 트윈(+소파베드)",
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=366664&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-15",
+    "aliases": [],
+    "details": {
+      "access": [
+        {
+          "station": "미나토미라이역",
+          "min": 5
+        },
+        {
+          "station": "사쿠라기초역",
+          "min": 10
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 364
+      },
+      "roomMix": [
+        {
+          "type": "더블",
+          "count": 244,
+          "size": "25~46"
+        },
+        {
+          "type": "트윈",
+          "count": 90,
+          "size": "33~46"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "오리털 이불",
+          "빗",
+          "목욕 수건",
+          "면도기",
+          "샴푸",
+          "잠옷",
+          "샤워캡",
+          "린스",
+          "면봉"
+        ],
+        "no": [
+          "유카타",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "tokyo_107",
+    "name": "뉴오타니 인 요코하마 프리미엄",
+    "city": "도쿄",
+    "area": "요코하마",
+    "minRoom2Pax": 22,
+    "roomType": "시티(후지산) 쪽 더블",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "officialSourceUrl": "https://www.jalan.net/yad362198/room/",
+    "verifiedAt": "2026-12-15",
+    "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
+    "reviewNote": "사쿠라기초역 도보 1분 · 22㎡ 더블부터, 바다 쪽 30㎡ 트리플·48㎡ 4베드룸",
+    "tripHotelId": "704013",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=704013&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad362198/",
+    "location": {
+      "lat": 35.45253,
+      "lng": 139.630677,
+      "sourceUrl": "https://www.jalan.net/yad362198/",
+      "verifiedAt": "2026-12-15"
+    },
+    "pax3": true,
+    "minRoom3Pax": 30,
+    "roomType3Pax": "바다(관람차) 쪽 트리플",
+    "pax4": true,
+    "minRoom4Pax": 48,
+    "roomType4Pax": "바다(관람차) 쪽 코너 4베드룸",
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=362198&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-15",
+    "aliases": [],
+    "details": {
+      "access": [
+        {
+          "station": "사쿠라기초역",
+          "min": 1
+        },
+        {
+          "station": "미나토미라이역",
+          "min": 7
+        }
+      ],
+      "rooms": {
+        "total": 240
+      },
+      "roomMix": [
+        {
+          "type": "더블",
+          "count": 77,
+          "size": "22"
+        },
+        {
+          "type": "트윈",
+          "count": 163,
+          "size": "22~48"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "오리털 이불",
+          "빗",
+          "목욕 수건",
+          "유카타",
+          "면도기",
+          "샴푸",
+          "린스",
+          "샤워캡",
+          "면봉"
+        ],
+        "no": [
+          "잠옷",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "tokyo_108",
+    "name": "슈퍼호텔 요코하마·간나이",
+    "city": "도쿄",
+    "area": "요코하마",
+    "minRoom2Pax": 12,
+    "roomType": "슈퍼룸 (더블)",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "officialSourceUrl": "https://www.superhotel.co.jp/s_hotels/kannai/",
+    "verifiedAt": "2026-12-15",
+    "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
+    "reviewNote": "니혼오도리역 도보 4분 · 더블 12㎡, 무료 조식·웰컴바",
+    "tripHotelId": "5494004",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=5494004&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad319565/",
+    "location": {
+      "lat": 35.444314,
+      "lng": 139.642487,
+      "sourceUrl": "https://www.jalan.net/yad319565/",
+      "verifiedAt": "2026-12-15"
+    },
+    "pax3": true,
+    "minRoom3Pax": 13,
+    "roomType3Pax": "패밀리룸 (세미더블 2대 + 로프트 베드)",
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=319565&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-15",
+    "aliases": [],
+    "details": {
+      "access": [
+        {
+          "station": "니혼오도리역",
+          "min": 4
+        },
+        {
+          "station": "간나이역",
+          "min": 7
+        }
+      ],
+      "parking": true,
+      "rooms": {
+        "total": 234
+      },
+      "roomMix": [
+        {
+          "type": "싱글",
+          "count": 133,
+          "size": "12"
+        },
+        {
+          "type": "더블",
+          "count": 88,
+          "size": "12"
+        },
+        {
+          "type": "트윈",
+          "count": 13,
+          "size": "13"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "빗",
+          "목욕 수건",
+          "면도기",
+          "샴푸",
+          "잠옷",
+          "린스"
+        ],
+        "no": [
+          "오리털 이불",
+          "유카타",
+          "샤워캡",
+          "가운",
+          "면봉"
+        ]
+      },
+      "checkedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "tokyo_109",
+    "name": "호텔 리졸 요코하마 사쿠라기초",
+    "city": "도쿄",
+    "area": "요코하마",
+    "minRoom2Pax": 14,
+    "roomType": "모더레이트(더블)",
+    "bath": false,
+    "bathLabel": "대욕장 없음",
+    "officialSourceUrl": "https://www.resol-hotel.jp/yokohama-s/rooms/",
+    "verifiedAt": "2026-12-15",
+    "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
+    "reviewNote": "바샤미치역 도보 1분 · 모더레이트(140cm 침대) 14㎡부터, 최대 2인 객실만",
+    "tripHotelId": "25658993",
+    "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=25658993&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
+    "bathSourceUrl": "https://www.jalan.net/yad390511/",
+    "location": {
+      "lat": 35.449619,
+      "lng": 139.6342,
+      "sourceUrl": "https://www.jalan.net/yad390511/",
+      "verifiedAt": "2026-12-15"
+    },
+    "pax3": false,
+    "minRoom3Pax": null,
+    "roomType3Pax": null,
+    "pax4": false,
+    "minRoom4Pax": null,
+    "roomType4Pax": null,
+    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=390511&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxVerifiedAt": "2026-12-15",
+    "aliases": [],
+    "details": {
+      "access": [
+        {
+          "station": "바샤미치역",
+          "min": 1
+        },
+        {
+          "station": "사쿠라기초역",
+          "min": 3
+        }
+      ],
+      "parking": false,
+      "rooms": {
+        "total": 134
+      },
+      "roomMix": [
+        {
+          "type": "더블",
+          "count": 100,
+          "size": "14~15"
+        },
+        {
+          "type": "트윈",
+          "count": 34,
+          "size": "18~22"
+        }
+      ],
+      "amenities": {
+        "yes": [
+          "세면 수건",
+          "바디워시",
+          "드라이어",
+          "비데",
+          "칫솔·치약",
+          "오리털 이불",
+          "빗",
+          "목욕 수건",
+          "면도기",
+          "샴푸",
+          "잠옷",
+          "린스",
+          "면봉"
+        ],
+        "no": [
+          "유카타",
+          "샤워캡",
+          "가운"
+        ]
+      },
+      "checkedAt": "2026-12-15"
+    }
   }
 ];
