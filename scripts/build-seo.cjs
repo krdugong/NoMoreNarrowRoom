@@ -32,6 +32,16 @@ const CITIES = [
   {slug: 'kumamoto', name: '구마모토', en: 'KUMAMOTO', file: 'kumamoto.html', geo: {lat: 32.55, lng: 130.78, label: 'r'}, data: 'data/kumamoto-hotels.js',
     areas: {'구마모토역': 'kumamoto-station', '사쿠라마치': 'sakuramachi', '시모토리': 'shimotori', '스이도초': 'suidocho'}},
 ];
+// 렌터카로 다니는 도시만 같은 운영자의 렌트카 정보 사이트(로드트립위키) 해당 지역 글로 한 번 연결한다.
+// 링크 문구는 도시마다 다르게 두고, 호텔 상세 페이지에는 넣지 않는다(도시 페이지·무료 주차 페이지만).
+const RW = 'https://roadtripwiki.com/rental/japan';
+const DRIVE = {
+  okinawa: {url: `${RW}/okinawa/`, city: '오키나와는 렌터카로 다니는 여행이 많습니다. 차를 빌릴 계획이면 로드트립위키의 ', anchor: '오키나와 렌트카 비용과 주의사항', parking: '렌터카 보험(NOC)과 주차 위반 과태료는 로드트립위키의 ', parkingAnchor: '오키나와 렌트카 정리'},
+  sapporo: {url: `${RW}/hokkaido/`, city: '삿포로에서 오타루·비에이·후라노까지 차로 돌 계획이면 로드트립위키의 ', anchor: '홋카이도 렌트카 비용과 겨울 운전 주의사항'},
+  fukuoka: {url: `${RW}/kyushu/`, city: '후쿠오카에서 차를 빌려 유후인·벳푸 등 규슈를 돌 계획이면 로드트립위키의 ', anchor: '후쿠오카·규슈 렌트카 정리'},
+  kumamoto: {url: `${RW}/kyushu/`, city: '구마모토에서 아소 쪽까지 차로 다닐 계획이면 로드트립위키의 ', anchor: '규슈 렌트카 비용과 주의사항'},
+};
+const driveHtml = (c, kind) => { const d = DRIVE[c.slug]; if (!d) return ''; const lead = kind === 'parking' ? d.parking : d.city; if (!lead) return ''; return `<p class="drive-link">${esc(lead)}<a href="${d.url}">${esc(kind === 'parking' ? d.parkingAnchor : d.anchor)}</a>${kind === 'parking' ? '에 따로 정리해 두었습니다.' : `${hasBatchim(d.anchor) ? '을' : '를'} 참고하세요.`}</p>`; };
 const AREA_NOTES = {
   // 삿포로 시내가 아닌 근교 지역은 제목·소개에 위치를 밝혀 둔다(사이트 지역 페이지 제목: kw).
   'osaka/고베(산노미야)': {kw: '오사카 근교 고베 산노미야 호텔', intro: '고베 산노미야는 오사카·우메다에서 전철로 30분 안팎인 오사카 근교입니다. 오사카 일정에 하루 넣거나 오사카 대신 묵을 때 볼 수 있도록'},
@@ -446,7 +456,7 @@ function landing({c, hotels, kind, area, feature, pax}) {
     </section>
     <section aria-labelledby="listTitle"><h2 id="listTitle">${esc(kw)} ${kind === 'area' ? '목록' : kind === 'pax' ? '객실 유형별 목록' : kind === 'family' ? '인원별 목록' : ['bath', 'feature'].includes(kind) ? '후기 언급 많은 순' : '방 넓은 순'}</h2>${kind === 'pax' ? groupedCards(sorted, pax) : kind === 'family' ? `${sorted.some(h => h.pax4) ? `<h3 class="group-title">4인 가족이 한 방에 <small>${sorted.filter(h => h.pax4).length}곳</small></h3>${hotelCards(sorted.filter(h => h.pax4), 4)}` : ''}${sorted.some(h => !h.pax4) ? `<h3 class="group-title">3인 가족까지 <small>${sorted.filter(h => !h.pax4).length}곳</small></h3>${hotelCards(sorted.filter(h => !h.pax4), 3)}` : ''}` : hotelCards(sorted, 2)}</section>
     ${kind === 'pax' ? areaSections(c, sorted, pax) : kind === 'family' ? areaSections(c, sorted.filter(h => h.pax4), 4) : ''}
-    <section class="seo-guide"><h2>${esc(kw)} 고를 때 확인할 점</h2><p>${esc(guide)}</p><p><a href="${cityUrl(c)}">${esc(c.name)} 호텔 ${cityData.find(d => d.c === c).hotels.length}곳 전체 비교 · 필터로 직접 찾기 →</a></p></section>
+    <section class="seo-guide"><h2>${esc(kw)} 고를 때 확인할 점</h2><p>${esc(guide)}</p><p><a href="${cityUrl(c)}">${esc(c.name)} 호텔 ${cityData.find(d => d.c === c).hotels.length}곳 전체 비교 · 필터로 직접 찾기 →</a></p>${kind === 'parking' ? driveHtml(c, kind) : ''}</section>
     ${faqHtml(faqs)}
     <section class="related"><h2>${esc(c.name)} 호텔 더 보기</h2><ul>${related.map(l => `<li><a href="${l.url}">${esc(l.label)} <small>${l.count}곳</small></a></li>`).join('')}</ul></section>`;
   const head = headTags({title, desc, url, image: img, updated, jsonld: [webPageLd(title, desc, url, updated), crumbLd(trail), itemListLd(kw, sorted), faqLd(faqs)]});
@@ -618,7 +628,7 @@ function cityPage(c, hotels) {
     <section class="seo-guide city-guide" aria-labelledby="guideTitle">
       <h2 id="guideTitle">${esc(c.name)} 호텔, 조건별로 바로 보기</h2>
       <p>${esc(c.name)} 호텔 ${n}곳 중 대욕장이 있는 곳은 ${baths.length}곳(천연온천 ${hotels.filter(h => hasFeature(h, 'onsen')).length}곳, 노천탕 ${hotels.filter(h => hasFeature(h, 'rotenburo')).length}곳, 사우나 ${hotels.filter(h => hasFeature(h, 'sauna')).length}곳), 2인 기본 객실이 ${LARGE}㎡ 이상인 곳은 ${large.length}곳, 3인이 한 방에 묵을 수 있는 곳은 ${hotels.filter(h => h.pax3).length}곳, 4인은 ${hotels.filter(h => h.pax4).length}곳입니다. 기본 객실 면적 중앙값은 ${median(hotels.map(h => h.minRoom2Pax))}㎡이며, 정보는 ${esc(updated)} 기준으로 확인했습니다.</p>
-      <ul class="guide-links">${landingLinks[c.slug].map(l => `<li><a href="${l.url}">${esc(l.label)} <small>${l.count}곳</small></a></li>`).join('')}</ul>
+      <ul class="guide-links">${landingLinks[c.slug].map(l => `<li><a href="${l.url}">${esc(l.label)} <small>${l.count}곳</small></a></li>`).join('')}</ul>${driveHtml(c)}
       <h2>${esc(c.name)} 호텔별 상세</h2>
       <ul class="hotel-index">${[...hotels].sort((a, b) => a.name.localeCompare(b.name, 'ko')).map(h => `<li><a href="${hotelUrl(h)}">${esc(h.name)} 방 크기</a></li>`).join('')}</ul>
     </section>
