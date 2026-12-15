@@ -17,8 +17,8 @@ const japanMap = require('./japan-map.cjs');   // 홈 지도: CITIES의 geo(위�
 const CITIES = [
   {slug: 'fukuoka', name: '후쿠오카', en: 'FUKUOKA', file: 'fukuoka.html', geo: {lat: 33.59, lng: 130.40, label: 'r'}, data: 'data/hotels.js',
     areas: {'하카타': 'hakata', '텐진': 'tenjin', '나카스': 'nakasu'}},
-  {slug: 'tokyo', name: '도쿄', en: 'TOKYO', file: 'tokyo.html', geo: {lat: 35.68, lng: 139.69, label: 'r'}, data: 'data/tokyo-hotels.js',
-    areas: {'칸다': 'kanda', '고탄다': 'gotanda', '긴시초': 'kinshicho', '긴자': 'ginza', '니혼바시': 'nihonbashi', '닛포리': 'nippori', '도요스': 'toyosu', '도쿄역': 'tokyo-station', '롯폰기': 'roppongi', '료고쿠': 'ryogoku', '센다가야': 'sendagaya', '시나가와': 'shinagawa', '시바·다이몬': 'shiba-daimon', '시바공원': 'shibakoen', '시부야': 'shibuya', '시오도메': 'shiodome', '시오미': 'shiomi', '신바시': 'shimbashi', '신주쿠': 'shinjuku', '아사쿠사': 'asakusa', '아카사카': 'akasaka', '아키하바라': 'akihabara', '오시아게': 'oshiage', '오이마치': 'oimachi', '우에노': 'ueno', '이케부쿠로': 'ikebukuro', '츠키지': 'tsukiji', '핫초보리': 'hatchobori', '히비야': 'hibiya'}},
+  {slug: 'tokyo', name: '도쿄', en: 'TOKYO', file: 'tokyo.html', geo: {lat: 35.68, lng: 139.69, label: 't'}, data: 'data/tokyo-hotels.js',
+    areas: {'칸다': 'kanda', '고탄다': 'gotanda', '긴시초': 'kinshicho', '긴자': 'ginza', '니혼바시': 'nihonbashi', '닛포리': 'nippori', '도요스': 'toyosu', '도쿄역': 'tokyo-station', '롯폰기': 'roppongi', '료고쿠': 'ryogoku', '센다가야': 'sendagaya', '시나가와': 'shinagawa', '시바·다이몬': 'shiba-daimon', '시바공원': 'shibakoen', '시부야': 'shibuya', '시오도메': 'shiodome', '시오미': 'shiomi', '신바시': 'shimbashi', '신주쿠': 'shinjuku', '아사쿠사': 'asakusa', '아카사카': 'akasaka', '아키하바라': 'akihabara', '오시아게': 'oshiage', '오이마치': 'oimachi', '우에노': 'ueno', '이케부쿠로': 'ikebukuro', '츠키지': 'tsukiji', '핫초보리': 'hatchobori', '히비야': 'hibiya', '요코하마': 'yokohama'}},
   {slug: 'sapporo', name: '삿포로', en: 'SAPPORO', file: 'sapporo.html', geo: {lat: 43.06, lng: 141.35, label: 'l'}, data: 'data/sapporo-hotels.js',
     areas: {'삿포로역': 'sapporo-station', '오도리': 'odori', '다누키코지': 'tanukikoji', '스스키노': 'susukino', '나카지마코엔': 'nakajima-koen', '오타루': 'otaru'}},
   {slug: 'osaka', name: '오사카', en: 'OSAKA', file: 'osaka.html', geo: {lat: 34.69, lng: 135.50, label: 'l'}, data: 'data/osaka-hotels.js',
@@ -99,7 +99,7 @@ const parkingUrl = c => `${BASE}/${c.slug}/free-parking/`;   // 주차 정보(de
 // FAQ 재료: 검색창 자동완성·관련 질문(대욕장 이용방법·옷·문신·준비물·아기, 3인/4인, 숙박세, 객실 유형 차이)에 맞춘 공통 답변.
 const TAX = {
   fukuoka: '후쿠오카시 숙박세는 1인 1박 200엔(숙박 요금이 2만 엔 이상이면 500엔)입니다. 예약 요금에 포함되지 않은 경우 체크인 때 호텔에서 따로 냅니다(2026년 10월 기준).',
-  tokyo: '도쿄도 숙박세는 1인 1박 요금이 1만 엔 이상 1만 5천 엔 미만이면 100엔, 1만 5천 엔 이상이면 200엔이고 1만 엔 미만은 없습니다(2026년 10월 기준, 인상이 논의되고 있으니 예약 화면의 세금 안내도 확인하세요).',
+  tokyo: '도쿄도 숙박세는 1인 1박 요금이 1만 엔 이상 1만 5천 엔 미만이면 100엔, 1만 5천 엔 이상이면 200엔이고 1만 엔 미만은 없습니다(2026년 10월 기준, 인상이 논의되고 있으니 예약 화면의 세금 안내도 확인하세요). 요코하마 지역 호텔은 가나가와현이라 이 숙박세가 적용되지 않습니다.',
   sapporo: '삿포로는 2026년부터 홋카이도 숙박세와 삿포로시 숙박세가 함께 붙어 1인 1박 수백 엔 수준이며, 금액은 숙박 요금 구간에 따라 다릅니다. 정확한 금액은 예약 화면의 세금 안내에서 확인하세요.',
   osaka: '오사카시 숙박세는 1인 1박 요금이 7천 엔 이상 1만 5천 엔 미만이면 100엔, 1만 5천 엔 이상 2만 엔 미만이면 200엔, 2만 엔 이상이면 300엔이고 7천 엔 미만은 없습니다(2026년 10월 기준, 예약 화면의 세금 안내도 확인하세요).',
   okinawa: '오키나와현 숙박세는 2027년 2월 1일 숙박분부터 생깁니다. 1인 1박 숙박 요금의 2%이고 1인 1박 최대 2,000엔이며, 차탄·온나처럼 자체 숙박세가 있는 곳도 현과 나눠 걷어 합계는 2%입니다. 2027년 1월 31일까지 숙박은 숙박세가 없습니다(2026년 12월 기준, 예약 화면의 세금 안내도 확인하세요).',
@@ -141,6 +141,10 @@ const CITY_COPY = {
     },
   },
 };
+// 요코하마는 가나가와현이라 도쿄 데이터에 '근교 지역'으로 들어간다: 제목·설명에서 도쿄 근교임을 밝히고 도쿄도 숙박세가 적용되지 않음을 알린다.
+const NEAR_TOKYO = {'요코하마': {label: '도쿄 근교 요코하마', tax: '요코하마는 도쿄도가 아닌 가나가와현이라 도쿄도 숙박세가 적용되지 않습니다. 가나가와현과 요코하마시는 2026년 12월 현재 숙박세를 걷지 않는 것으로 확인되며, 도입이 논의될 수 있으니 예약 화면의 세금 안내를 한 번 더 확인하세요.'}};
+const nearOf = (c, area) => c.slug === 'tokyo' && NEAR_TOKYO[area] || null;
+const placeOf = (c, area) => { const n = nearOf(c, area); return n ? n.label : `${c.name} ${area}`; };
 const BATH_HOWTO = '객실에서 관내복이나 가운으로 갈아입고 객실 열쇠만 들고 내려가면 됩니다. 수영복은 입을 수 없고 알몸으로 입욕하며, 샴푸·바디워시·드라이어는 대욕장에 비치돼 있습니다. 수건도 대욕장에 두는 호텔이 많지만 객실 수건을 챙겨야 하는 곳도 있으니 안내문을 확인하세요. 문신이 있으면 입장을 제한하는 호텔이 많고 커버 스티커 허용 여부는 호텔마다 다릅니다. 이용 시간은 보통 15시부터 다음 날 10시 전후이고 심야 청소 시간에는 닫습니다.';
 const kidsBathText = list => { const lim = list.filter(h => h.bath === true && /세 이상|성인 전용/.test(h.bathLabel || '')); return `기저귀를 찬 아기는 입욕이 안 되는 곳이 대부분이고, 이성 아동 동반은 미취학이나 초등 저학년까지로 제한하는 호텔이 많습니다. 가족 객실을 고르면 객실 욕실도 같이 확인하세요.${lim.length ? ` 연령 제한이 확인된 곳: ${lim.map(h => `${h.name}(${h.bathLabel})`).join(', ')}.` : ''}`; };
 const roomTypeCat = t => !t ? '객실 유형 확인 중' : /화양실|패밀리|포스|4베드|쿼드|스위트/.test(t) ? '화양실·패밀리룸' : /트리플/.test(t) ? '트리플룸' : /트윈|더블|퀸|킹|세미/.test(t) ? '트윈·더블에 추가 침대' : '기타 객실';
@@ -381,10 +385,10 @@ function landing({c, hotels, kind, area, feature, pax}) {
     intro = `${c.name} 비교 호텔 중 투숙객 주차가 무료인 ${n}곳입니다. 렌터카로 다니면 1박 주차비가 쌓이니, 방 크기와 함께 주차 조건을 비교해 보세요. 이 중 대욕장이 있는 곳은 ${baths}곳, 4인이 한 방에 묵을 수 있는 곳은 ${hotels.filter(h => h.pax4).length}곳입니다.`;
     guide = `무료 주차여도 대수가 정해져 있어 선착순인 곳이 많고, 높이 제한이나 기계식 주차장은 큰 차가 못 들어갈 수 있습니다. 각 호텔 상세의 주차 항목(대수·방식·높이 제한)을 보고, 체크인 전에 호텔에 한 번 더 확인하세요.`;
   } else {
-    const an = AREA_NOTES[`${c.slug}/${area}`] || {};
-    kw = an.kw || `${area} 호텔`; url = areaUrl(c, area); sorted = [...hotels].sort(byPopular); imgName = `${c.slug}-${c.areas[area]}`;
-    intro = `${an.intro || `${c.name} ${area} 지역`} 호텔 ${n}곳의 기본 객실 면적과 대욕장 여부를 비교했습니다. 대욕장이 있는 곳은 ${baths}곳, 2인 기본 객실이 ${LARGE}㎡ 이상인 곳은 ${large}곳이며, 기본 객실 면적 중앙값은 ${med ?? '-'}㎡입니다.`;
-    guide = `${area} 호텔은 목록 순서가 후보 선정 기준(인기순)입니다. 방이 넓은 곳을 먼저 보려면 ${c.name} 전체 비교 페이지에서 '방 넓은 순'으로 정렬해 보세요.`;
+    const near = nearOf(c, area), an = AREA_NOTES[`${c.slug}/${area}`] || {};
+    kw = near ? `${near.label} 호텔` : an.kw || `${area} 호텔`; url = areaUrl(c, area); sorted = [...hotels].sort(byPopular); imgName = `${c.slug}-${c.areas[area]}`;
+    intro = near ? `요코하마는 도쿄역에서 JR 열차로 30분 안팎인 가나가와현의 항구 도시로, 도쿄 일정과 묶어 하루 묵거나 도쿄 시내 숙소 대신 고를 수 있는 곳입니다. 요코하마역·미나토미라이·사쿠라기초·간나이 주변 호텔 ${n}곳의 기본 객실 면적과 대욕장 여부를 비교했습니다. 대욕장이 있는 곳은 ${baths}곳, 2인 기본 객실이 ${LARGE}㎡ 이상인 곳은 ${large}곳이며, 기본 객실 면적 중앙값은 ${med ?? '-'}㎡입니다.` : `${an.intro || `${c.name} ${area} 지역`} 호텔 ${n}곳의 기본 객실 면적과 대욕장 여부를 비교했습니다. 대욕장이 있는 곳은 ${baths}곳, 2인 기본 객실이 ${LARGE}㎡ 이상인 곳은 ${large}곳이며, 기본 객실 면적 중앙값은 ${med ?? '-'}㎡입니다.`;
+    guide = near ? `${near.tax} 목록은 2인 기본 객실이 넓은 순이고, 대욕장이나 3·4인 객실로 좁히려면 ${c.name} 전체 비교 페이지의 필터를 쓰세요.` : `${area} 호텔은 목록 순서가 후보 선정 기준(인기순)입니다. 방이 넓은 곳을 먼저 보려면 ${c.name} 전체 비교 페이지에서 '방 넓은 순'으로 정렬해 보세요.`;
   }
   const ta = topAreas(c, hotels).join('/');
   const dcount = kind === 'pax' ? hotels.filter(h => paxGroup(h, pax) === 'dedicated').length : 0;
@@ -489,8 +493,8 @@ function hotelPage(h, c, cityHotels) {
   const roomWords = [...new Set([h.roomType, h.roomType3Pax, h.roomType4Pax].filter(Boolean).flatMap(t => t.match(/세미더블|더블|트윈|트리플|화양실|패밀리|스위트|싱글|퀸|킹|4베드|포스/g) || []))];
   const roomWordText = roomWords.length ? roomWords.join('·') : '객실';
   const kw = `${h.name} 방 크기`;
-  const title = `${h.name} ${roomWordText} 방 크기 ${sizeText(h)} · ${bathText(h)} | ${c.name} ${h.area} 호텔`;
-  const desc = `${h.details && h.details.access && h.details.access.length ? `${accessText(h.details).split(' · ')[0]}. ` : ''}${h.name}의 2인 기본 객실은 ${h.roomType} ${sizeText(h)}입니다(${roomFeel(h.minRoom2Pax)}).${h.pax3 ? ` 3인은 ${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)}${h.pax4 ? `, 4인은 ${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}` : ''}.` : ''} ${s === 'yes' ? `대욕장: ${h.bathLabel}.` : `${bathText(h)}.`} ${c.name} ${h.area} 호텔 ${areaHotels.length}곳과 방 크기를 비교해 보세요.${h.aliases && h.aliases.length ? ` (${h.aliases.join(', ')}로도 검색)` : ''}`;
+  const title = `${h.name} ${roomWordText} 방 크기 ${sizeText(h)} · ${bathText(h)} | ${placeOf(c, h.area)} 호텔`;
+  const desc = `${h.details && h.details.access && h.details.access.length ? `${accessText(h.details).split(' · ')[0]}. ` : ''}${h.name}의 2인 기본 객실은 ${h.roomType} ${sizeText(h)}입니다(${roomFeel(h.minRoom2Pax)}).${h.pax3 ? ` 3인은 ${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)}${h.pax4 ? `, 4인은 ${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}` : ''}.` : ''} ${s === 'yes' ? `대욕장: ${h.bathLabel}.` : `${bathText(h)}.`} ${placeOf(c, h.area)} 호텔 ${areaHotels.length}곳과 방 크기를 비교해 보세요.${h.aliases && h.aliases.length ? ` (${h.aliases.join(', ')}로도 검색)` : ''}`;
   const lines = [];
   if (num(h.minRoom2Pax)) {
     lines.push(`${h.name}의 2인 기본 객실은 ${h.roomType} ${h.minRoom2Pax}㎡로, ${roomFeel(h.minRoom2Pax)} 수준입니다.`);
@@ -511,7 +515,7 @@ function hotelPage(h, c, cityHotels) {
     {q: `${h.name} 방 크기는 몇 ㎡인가요?`, a: num(h.minRoom2Pax) ? `2인 기본 객실(${h.roomType}) 기준 ${h.minRoom2Pax}㎡입니다. 상위 객실은 더 넓을 수 있습니다.` : '기본 객실 면적은 확인 중입니다.'},
     {q: `${h.name}에 대욕장이 있나요?`, a: s === 'yes' ? `네, 있습니다(${h.bathLabel}).` : s === 'no' ? '대욕장은 없습니다.' : '대욕장 여부는 확인 중입니다.'},
     s === 'yes' && h.bathFeatures && {q: `${h.name} 대욕장에 온천이나 노천탕, 사우나가 있나요?`, a: `${featureText(h)}입니다.`},
-    {q: `${jo(h.name, '은', '는')} 어느 지역에 있나요?`, a: `${c.name} ${h.area} 지역에 있습니다. 같은 지역 호텔 ${areaHotels.length}곳과 비교할 수 있습니다.`},
+    {q: `${jo(h.name, '은', '는')} 어느 지역에 있나요?`, a: `${placeOf(c, h.area)} 지역에 있습니다. 같은 지역 호텔 ${areaHotels.length}곳과 비교할 수 있습니다.${nearOf(c, h.area) ? ` ${nearOf(c, h.area).tax}` : ''}`},
     (h.pax3 !== undefined || h.pax4 !== undefined) && {q: `${h.name}에 3명이나 4명이 한 방에 묵을 수 있나요?`, a: `${paxText(h, 3)}, ${paxText(h, 4)}입니다. ${h.pax3 || h.pax4 ? '침대 구성과 인원별 요금은 예약 화면에서 확인하세요.' : '2인 객실 2개로 나누어 예약하는 것이 일반적입니다.'}`},
     {q: `${h.name} 객실 유형은 어떤 차이가 있나요?`, a: `2인 기본 객실은 ${h.roomType} ${sizeText(h)}입니다.${h.pax3 ? ` 3인은 ${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)},` : ' 3인 플랜은 없고,'}${h.pax4 ? ` 4인은 ${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}입니다.` : ' 4인 플랜은 없습니다.'} 상위 객실은 더 넓고, 요금 차이와 침대 구성은 예약 화면에서 확인하세요.`},
     h.details && h.details.access && h.details.access.length && {q: byCar(h.details) ? `${jo(h.name, '은', '는')} 공항에서 얼마나 걸리나요?` : `${h.name}에서 가장 가까운 역은 어디인가요?`, a: `${accessText(h.details)}입니다.${h.details.conbini ? ' 도보 5분 안에 편의점도 있습니다.' : ''}`},
@@ -521,12 +525,12 @@ function hotelPage(h, c, cityHotels) {
     s === 'yes' && {q: `${h.name} 대욕장 이용 시간과 조건은?`, a: `${/유료|전용|회원|세 이상/.test(h.bathLabel || '') ? `이 호텔은 '${h.bathLabel}' 조건이 있습니다. ` : '투숙객은 무료로 이용합니다. '}${h.details && h.details.bathHours ? `이용 시간은 ${h.details.bathHours.join(', ')}입니다.${h.details.bathRules && h.details.bathRules.length ? ` ${h.details.bathRules.join(', ')}.` : ''}` : '일본 도심 호텔 대욕장은 보통 15시부터 다음 날 10시 전후까지 열고 심야 청소 시간에는 닫으며, 문신이 있으면 입장이 제한될 수 있습니다.'} 시간은 바뀔 수 있으니 체크인 때 안내문을 확인하세요.`},
     h.community && {q: `${h.name}${h.community.scope ? "" : " 대욕장"}, 한국 여행자 후기에서 많이 언급되나요?`, a: `${comBasis(h)} 중 ${h.community.mentions}${comUnit(h)}이 ${comWhat(h)}을 언급해, ${c.name} ${comScope(h)} 중 ${h.community.rank}위입니다.${h.community.summary ? ` 자주 나온 평가는 '${h.community.summary}'입니다.` : ''}`},
   ].filter(Boolean);
-  const img = card(`hotel-${hotelSlug(h)}`, {title: h.name, sub: `${c.name} ${h.area} · ${h.roomType}`, big: sizeText(h), bath: s === 'yes' ? '♨ 대욕장 있음' : bathText(h), isHotel: true});
+  const img = card(`hotel-${hotelSlug(h)}`, {title: h.name, sub: `${placeOf(c, h.area)} · ${h.roomType}`, big: sizeText(h), bath: s === 'yes' ? '♨ 대욕장 있음' : bathText(h), isHotel: true});
   const url = hotelUrl(h);
   const hasArea = areaHotels.length >= MIN_LIST && c.areas[h.area];
   const trail = [{name: '홈', url: `${BASE}/`}, {name: `${c.name} 호텔`, url: cityUrl(c)}, ...(hasArea ? [{name: `${h.area} 호텔`, url: areaUrl(c, h.area)}] : []), {name: h.name, url}];
   const hotelLd = {'@context': 'https://schema.org', '@type': 'Hotel', name: h.name, ...(h.aliases && h.aliases.length ? {alternateName: h.aliases} : {}), url: abs(url), image: abs(img),
-    address: {'@type': 'PostalAddress', addressLocality: `${c.name} ${h.area}`, addressCountry: 'JP'},
+    address: {'@type': 'PostalAddress', addressLocality: nearOf(c, h.area) ? h.area : `${placeOf(c, h.area)}`, addressCountry: 'JP'},
     ...(h.location ? {geo: {'@type': 'GeoCoordinates', latitude: h.location.lat, longitude: h.location.lng}} : {}),
     ...(s !== 'unknown' ? {amenityFeature: [{'@type': 'LocationFeatureSpecification', name: '대욕장', value: s === 'yes'}, ...(s === 'yes' && h.bathFeatures ? ['onsen', 'rotenburo', 'sauna'].map(k => ({'@type': 'LocationFeatureSpecification', name: FEATURES[k].ko, value: Boolean(h.bathFeatures[k])})) : [])]} : {}),
     ...(num(h.minRoom2Pax) ? {containsPlace: [2, 3, 4].filter(n => num(paxSize(h, n)) && (n === 2 || h[`pax${n}`])).map(n => ({'@type': 'HotelRoom', name: paxRoom(h, n) || `${n}인 객실`, occupancy: {'@type': 'QuantitativeValue', value: n}, floorSize: {'@type': 'QuantitativeValue', value: paxSize(h, n), unitCode: 'MTK'}}))} : {})};
