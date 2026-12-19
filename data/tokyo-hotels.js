@@ -3001,7 +3001,7 @@ window.NMNR_HOTELS = [
     "bathLabel": "대욕장 없음",
     "verifiedAt": "2026-10-13",
     "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
-    "officialSourceUrl": "https://sotetsuhotel.sbs/sunroute/plazashinjuku/rooms/",
+    "officialSourceUrl": "https://www.sotetsu-hotels.com/sunroute/plazashinjuku/rooms/",
     "reviewNote": "신주쿠 일정 중심으로 비교할 호텔",
     "tripHotelId": "688313",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688313&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",

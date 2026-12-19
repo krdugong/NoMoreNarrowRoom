@@ -10,7 +10,7 @@ const repo = cfg.basePath ? path.resolve(root, '..') : root;  // folder served a
 const BASE = cfg.basePath;                             // '' when the site is served at the domain root
 const ORIGIN = cfg.siteUrl;                            // e.g. https://nomorenarrowroom.com
 const abs = p => ORIGIN + p;
-const ASSET_V = '20261209ux';
+const ASSET_V = '20261219src';
 const japanMap = require('./japan-map.cjs');   // 홈 지도: CITIES의 geo(위도·경도·라벨 방향)와 호텔 수로 그린다
 
 // geo: 홈 일본 지도에 찍을 점. 새 도시는 이 줄(geo)만 넣으면 지도에 나와요. label은 점 기준 'r'|'l'|'t'|'b' 또는 [anchor, dx, dy].
@@ -56,6 +56,19 @@ const num = m => Number.isFinite(m);
 const median = xs => { const s = xs.filter(num).sort((a, b) => a - b); if (!s.length) return null; const i = s.length >> 1; return s.length % 2 ? s[i] : Math.round((s[i - 1] + s[i]) * 5) / 10; };
 const maxDate = list => list.map(h => h.verifiedAt).filter(Boolean).sort().pop() || '2026-10-13';
 const monthLabel = d => `${d.slice(0, 4)}년 ${Number(d.slice(5, 7))}월`;
+// 출처 링크: 호텔 공식 사이트 주소만 건다. 예약 사이트(じゃらん·라쿠텐 등)는 링크하지 않고, 점검에서 열리지 않은 주소(2026-12-19: 404·접속 불가)도 뺀다.
+const OTA_HOST = /(^|\.)(jalan\.net|rakuten\.co\.jp|travelist\.jp|tour\.ne\.jp|knt\.co\.jp)$/i;
+const DEAD_SOURCE = new Set([
+  'https://sotetsu-hotels.com/grandfresa/osaka-namba/room/', 'https://www.marriott.com/ja-JP/hotels/osaox-moxy-osaka-honmachi/rooms/',
+  'https://www.nesthotel.co.jp/sapporoodori/?mode=pc', 'https://www.tokyuhotels.co.jp/en/shibuya-e/room/index.html',
+  'https://www.tokyuhotels.co.jp/en/shibuyastream/room/index.html', 'https://www.cabin.premierhotel-group.com/sapporo/guestroom/',
+]);
+const officialLink = u => { if (!u || DEAD_SOURCE.has(u)) return ''; try { const x = new URL(u); return /^https?:$/.test(x.protocol) && !OTA_HOST.test(x.hostname) ? x.href : ''; } catch { return ''; } };
+const sourceLine = h => {
+  const off = officialLink(h.officialSourceUrl), bath = officialLink(h.bathSourceUrl), when = h.verifiedAt ? ` · ${monthLabel(h.verifiedAt)} 확인` : '';
+  const a = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>`;
+  return `면적 출처: ${off ? a(off, '호텔 공식 페이지') : '현지 예약 사이트 객실 정보'}${bath && bath !== off ? ` · 대욕장: ${a(bath, '호텔 공식 안내')}` : ''}${when}`;
+};
 const bathStatus = h => h.bath === true ? 'yes' : h.bath === false ? 'no' : 'unknown';
 const bathText = h => ({yes: '대욕장 있음', no: '대욕장 없음', unknown: '대욕장 확인 필요'})[bathStatus(h)];
 const byRoom = (a, b) => (num(b.minRoom2Pax) ? b.minRoom2Pax : -1) - (num(a.minRoom2Pax) ? a.minRoom2Pax : -1) || a.name.localeCompare(b.name, 'ko');
@@ -305,7 +318,7 @@ function shell({head, current, body}) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   ${head}
-  <link rel="stylesheet" href="${BASE}/assets/site.css?v=20261209ux">
+  <link rel="stylesheet" href="${BASE}/assets/site.css?v=20261219src">
   <link rel="stylesheet" href="${BASE}/assets/seo.css?v=${ASSET_V}">
 </head>
 <body class="seo-page">
@@ -555,15 +568,16 @@ function hotelPage(h, c, cityHotels) {
       <h2>${esc(h.name)} 객실 타입별 크기</h2>
       <table class="room-table"><thead><tr><th>투숙 인원</th><th>객실 타입</th><th>면적</th><th>메모</th></tr></thead><tbody>
         <tr><td>2인</td><td>${esc(h.roomType)}</td><td>${esc(sizeText(h))}</td><td>${esc(roomFeel(h.minRoom2Pax))}</td></tr>
-        <tr><td>3인</td><td>${esc(h.pax3 ? paxRoom(h, 3) || '3인 객실' : h.pax3 === false ? '3인 플랜 없음' : '확인 중')}</td><td>${esc(h.pax3 ? paxSizeText(h, 3) : '-')}</td><td>${esc(h.pax3 ? (/트윈|더블|퀸|킹/.test(paxRoom(h, 3) || '') ? '기존 침대에 추가 침대·소파베드' : '처음부터 3인 기준 객실') : '2인 객실 2개로 나누어 예약')}</td></tr>
-        <tr><td>4인</td><td>${esc(h.pax4 ? paxRoom(h, 4) || '4인 객실' : h.pax4 === false ? '4인 플랜 없음' : '확인 중')}</td><td>${esc(h.pax4 ? paxSizeText(h, 4) : '-')}</td><td>${esc(h.pax4 ? (/화양실|패밀리|스위트/.test(paxRoom(h, 4) || '') ? '가족 단위에 맞는 넓은 객실' : '4인 기준 객실') : '2인 객실 2개로 나누어 예약')}</td></tr>
+        <tr><td>3인</td><td>${esc(h.pax3 ? paxRoom(h, 3) || '3인 객실' : h.pax3 === false ? '3인 플랜 없음' : '미확인')}</td><td>${esc(h.pax3 ? paxSizeText(h, 3) : '-')}</td><td>${esc(h.pax3 ? (/트윈|더블|퀸|킹/.test(paxRoom(h, 3) || '') ? '기존 침대에 추가 침대·소파베드' : '처음부터 3인 기준 객실') : '2인 객실 2개로 나누어 예약')}</td></tr>
+        <tr><td>4인</td><td>${esc(h.pax4 ? paxRoom(h, 4) || '4인 객실' : h.pax4 === false ? '4인 플랜 없음' : '미확인')}</td><td>${esc(h.pax4 ? paxSizeText(h, 4) : '-')}</td><td>${esc(h.pax4 ? (/화양실|패밀리|스위트/.test(paxRoom(h, 4) || '') ? '가족 단위에 맞는 넓은 객실' : '4인 기준 객실') : '2인 객실 2개로 나누어 예약')}</td></tr>
       </tbody></table>
       <p class="room-note">${esc(roomWords.length ? `${roomWords.join(', ')} 객실이 확인됐습니다. ` : '')}면적은 각 인원으로 예약할 수 있는 객실 중 가장 작은 방 기준이며, 같은 타입이라도 층·전망에 따라 면적이 다를 수 있습니다. <a href="${BASE}/guide/room-terms/">더블·퀸·트윈·엑스트라 베드 뜻 보기 →</a></p>
+      <p class="source-line">${sourceLine(h)}</p>
       ${dx.facts || ''}
       ${dx.bath || ''}
       ${dx.am || ''}
       <h2>확인한 정보</h2>
-      <dl class="fact-table"><div><dt>확인 객실 타입</dt><dd>${esc(h.roomType)}</dd></div><div><dt>기본 객실 면적</dt><dd>${esc(sizeText(h))}</dd></div><div><dt>대욕장 / 온욕시설</dt><dd>${esc(h.bathLabel)}</dd></div>${s === 'yes' && h.bathFeatures ? `<div><dt>온천·노천탕·사우나</dt><dd>${esc(featureText(h))}</dd></div>` : ''}${h.pax3 !== undefined || h.pax4 !== undefined ? `<div><dt>3인 객실</dt><dd>${esc(h.pax3 ? `${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)}` : h.pax3 === false ? '3인 플랜 없음' : '확인 중')}</dd></div><div><dt>4인 객실</dt><dd>${esc(h.pax4 ? `${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}` : h.pax4 === false ? '4인 플랜 없음' : '확인 중')}</dd></div>` : ''}${h.community ? `<div><dt>후기 언급</dt><dd>${h.community.mentions}건 · ${esc(c.name)} ${esc(comScope(h))} 중 ${h.community.rank}위 (${esc(comWhen(h))}, ${esc(h.community.checkedAt)} 집계)</dd></div>` : ''}<div><dt>확인 근거</dt><dd>${esc(h.verification)}</dd></div><div><dt>정보 확인일</dt><dd>${esc(h.verifiedAt)}</dd></div></dl>
+      <dl class="fact-table"><div><dt>확인 객실 타입</dt><dd>${esc(h.roomType)}</dd></div><div><dt>기본 객실 면적</dt><dd>${esc(sizeText(h))}</dd></div><div><dt>대욕장 / 온욕시설</dt><dd>${esc(h.bathLabel)}</dd></div>${s === 'yes' && h.bathFeatures ? `<div><dt>온천·노천탕·사우나</dt><dd>${esc(featureText(h))}</dd></div>` : ''}${h.pax3 !== undefined || h.pax4 !== undefined ? `<div><dt>3인 객실</dt><dd>${esc(h.pax3 ? `${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)}` : h.pax3 === false ? '3인 플랜 없음' : '미확인')}</dd></div><div><dt>4인 객실</dt><dd>${esc(h.pax4 ? `${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}` : h.pax4 === false ? '4인 플랜 없음' : '미확인')}</dd></div>` : ''}${h.community ? `<div><dt>후기 언급</dt><dd>${h.community.mentions}건 · ${esc(c.name)} ${esc(comScope(h))} 중 ${h.community.rank}위 (${esc(comWhen(h))}, ${esc(h.community.checkedAt)} 집계)</dd></div>` : ''}<div><dt>확인 근거</dt><dd>${esc(h.verification)}</dd></div><div><dt>정보 확인일</dt><dd>${esc(h.verifiedAt)}</dd></div></dl>
       ${h.reviewSourceUrl ? `<p class="sources"><a href="${esc(h.reviewSourceUrl)}" target="_blank" rel="noopener">트립닷컴 후기 ↗</a></p>` : ''}
     </article>
     ${dx.nearHtml || ''}
