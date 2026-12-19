@@ -3,7 +3,8 @@
   "private": true,
   "description": "일본 호텔 방 크기·대욕장 비교 (nomorenarrowroom.com)",
   "scripts": {
-    "build": "node scripts/build-seo.cjs"
+    "build": "node scripts/build-seo.cjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "devDependencies": {
     "sharp": "0.34.5"
