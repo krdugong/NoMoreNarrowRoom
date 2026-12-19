@@ -56,18 +56,13 @@ const num = m => Number.isFinite(m);
 const median = xs => { const s = xs.filter(num).sort((a, b) => a - b); if (!s.length) return null; const i = s.length >> 1; return s.length % 2 ? s[i] : Math.round((s[i - 1] + s[i]) * 5) / 10; };
 const maxDate = list => list.map(h => h.verifiedAt).filter(Boolean).sort().pop() || '2026-10-13';
 const monthLabel = d => `${d.slice(0, 4)}년 ${Number(d.slice(5, 7))}월`;
-// 출처 링크: 호텔 공식 사이트 주소만 건다. 예약 사이트(じゃらん·라쿠텐 등)는 링크하지 않고, 점검에서 열리지 않은 주소(2026-12-19: 404·접속 불가)도 뺀다.
+// 출처 표시: 링크는 걸지 않는다(예약은 트립닷컴 등 제휴 링크로 연결). 확인한 근거가 호텔 공식 페이지인지, 현지 예약 사이트 정보인지만 글자로 알려 준다.
+// officialSourceUrl이 예약 사이트 주소인 호텔(じゃらん·라쿠텐 등)은 공식 페이지로 확인한 것으로 세지 않는다.
 const OTA_HOST = /(^|\.)(jalan\.net|rakuten\.co\.jp|travelist\.jp|tour\.ne\.jp|knt\.co\.jp)$/i;
-const DEAD_SOURCE = new Set([
-  'https://sotetsu-hotels.com/grandfresa/osaka-namba/room/', 'https://www.marriott.com/ja-JP/hotels/osaox-moxy-osaka-honmachi/rooms/',
-  'https://www.nesthotel.co.jp/sapporoodori/?mode=pc', 'https://www.tokyuhotels.co.jp/en/shibuya-e/room/index.html',
-  'https://www.tokyuhotels.co.jp/en/shibuyastream/room/index.html', 'https://www.cabin.premierhotel-group.com/sapporo/guestroom/',
-]);
-const officialLink = u => { if (!u || DEAD_SOURCE.has(u)) return ''; try { const x = new URL(u); return /^https?:$/.test(x.protocol) && !OTA_HOST.test(x.hostname) ? x.href : ''; } catch { return ''; } };
+const isOfficial = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) && !OTA_HOST.test(x.hostname); } catch { return false; } };
 const sourceLine = h => {
-  const off = officialLink(h.officialSourceUrl), bath = officialLink(h.bathSourceUrl), when = h.verifiedAt ? ` · ${monthLabel(h.verifiedAt)} 확인` : '';
-  const a = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>`;
-  return `면적 출처: ${off ? a(off, '호텔 공식 페이지') : '현지 예약 사이트 객실 정보'}${bath && bath !== off ? ` · 대욕장: ${a(bath, '호텔 공식 안내')}` : ''}${when}`;
+  const off = isOfficial(h.officialSourceUrl), bath = isOfficial(h.bathSourceUrl), when = h.verifiedAt ? ` · ${monthLabel(h.verifiedAt)} 확인` : '';
+  return off ? `${bath ? '면적·대욕장' : '면적'} 출처: 호텔 공식 페이지${when}` : `면적 출처: 현지 예약 사이트 객실 정보${bath ? ' · 대욕장: 호텔 공식 안내' : ''}${when}`;
 };
 const bathStatus = h => h.bath === true ? 'yes' : h.bath === false ? 'no' : 'unknown';
 const bathText = h => ({yes: '대욕장 있음', no: '대욕장 없음', unknown: '대욕장 확인 필요'})[bathStatus(h)];

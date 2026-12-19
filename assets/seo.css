@@ -71,7 +71,7 @@
 .hotel-cta .booking-link{font-size:14px;padding:12px 18px;border-radius:999px}
 .guide-page .lead{font-size:16px;line-height:1.75;margin:0 0 8px;word-break:keep-all}
 .term-list>div{grid-template-columns:170px 1fr}
-.room-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}.source-line{font-size:12px;color:var(--muted,#686b70);line-height:1.7;margin:-8px 0 18px}.source-line a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.room-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}.source-line{font-size:12px;color:var(--muted,#686b70);line-height:1.7;margin:-8px 0 18px}
 @media(max-width:640px){
   .rank-item{grid-template-columns:24px minmax(0,1fr)}
   .rank-actions{grid-column:2}
