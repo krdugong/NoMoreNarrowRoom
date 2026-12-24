@@ -87,8 +87,6 @@ small{font-size:12px}.seo-intro .eyebrow,.hotel-page .eyebrow{font-size:12px}
 .bed-table td:nth-child(3){font-weight:400;white-space:normal}
 
 /* 2026-12 hotel flow */
-.area-chips{display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;margin:12px 0 4px;padding-bottom:2px;scrollbar-width:none}
-.area-chips::-webkit-scrollbar{display:none}.area-chips a[href]{flex:0 0 auto;min-height:40px;padding:9px 13px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13px;white-space:nowrap}.area-chips a[aria-current="page"]{border-color:var(--ink);font-weight:650}
 .hotel-text{max-width:760px;margin:0 0 14px;font-size:16px;line-height:1.8;word-break:keep-all}.hotel-text:empty{display:none}
 .hotel-cta{align-items:center}.hotel-cta .booking-link{order:-1}.table-cta{margin-top:4px;margin-bottom:22px}.table-cta .booking-link{width:100%;justify-content:center}
 .nearby-hotels{margin-top:34px}.nearby-hotels h2{margin-bottom:12px}.hotel-near-map{height:220px;margin:0 0 12px;border:1px solid var(--line);background:var(--soft)}.hotel-near-map[hidden]{display:none}.hotel-near-tiles{filter:saturate(.25) brightness(1.08) contrast(.92);opacity:.8}
@@ -115,6 +113,5 @@ small{font-size:12px}.seo-intro .eyebrow,.hotel-page .eyebrow{font-size:12px}
   .hotel-facts{grid-template-columns:1fr 1fr 1.4fr}
 }
 .hotel-facts .fact-place{font-size:18px;line-height:1.35}.hotel-facts .fact-place span{display:inline-block;font-size:inherit;color:inherit}
-.rank-meta{word-break:keep-all;overflow-wrap:anywhere}
-@media(min-width:761px){.area-chips{flex-wrap:wrap}.table-cta .booking-link{width:auto;padding:12px 28px}}
+@media(min-width:761px){.table-cta .booking-link{width:auto;padding:12px 28px}}
 @media(max-width:640px){.home-cities .city-link{justify-content:space-between;align-content:space-between;align-items:stretch}}
