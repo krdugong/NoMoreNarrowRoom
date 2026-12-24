@@ -10,8 +10,7 @@ const repo = cfg.basePath ? path.resolve(root, '..') : root;  // folder served a
 const BASE = cfg.basePath;                             // '' when the site is served at the domain root
 const ORIGIN = cfg.siteUrl;                            // e.g. https://nomorenarrowroom.com
 const abs = p => ORIGIN + p;
-const ASSET_V = '20261219src';
-const japanMap = require('./japan-map.cjs');   // 홈 지도: CITIES의 geo(위도·경도·라벨 방향)와 호텔 수로 그린다
+const ASSET_V = '20261224flow';
 
 // geo: 홈 일본 지도에 찍을 점. 새 도시는 이 줄(geo)만 넣으면 지도에 나와요. label은 점 기준 'r'|'l'|'t'|'b' 또는 [anchor, dx, dy].
 const CITIES = [
@@ -81,9 +80,10 @@ const byCommunity = (a, b) => mentions(b) - mentions(a) || byRoom(a, b);   // �
 const isBoilerplate = note => !note || /일정 중심으로 비교할 호텔$/.test(note);
 function roomFeel(m) {
   if (!num(m)) return '공식 면적 확인 중';
-  if (m <= 15) return '캐리어 펴면 길 막힘';
-  if (m < 20) return '둘이 쓰면 조금 타이트';
-  if (m < 25) return '캐리어 2개도 비교적 여유';
+  const visible = Math.round(m); // 도시 목록에 보이는 숫자와 같은 기준
+  if (visible <= 15) return '캐리어 펴면 길 막힘';
+  if (visible < 20) return '둘이 쓰면 조금 타이트';
+  if (visible < 25) return '캐리어 2개도 비교적 여유';
   return '일본 도심호텔 기준 넓은 편';
 }
 const sizeText = h => num(h.minRoom2Pax) ? `${h.minRoom2Pax}㎡` : '면적 확인 중';
@@ -181,7 +181,18 @@ const GORDER = {dedicated: 0, extra: 1, suite: 2};
 const byPaxGroup = n => (a, b) => GORDER[paxGroup(a, n)] - GORDER[paxGroup(b, n)] || byPax(n)(a, b);
 const topAreas = (c, list, k = 2) => Object.keys(c.areas).map(a => [a, list.filter(h => h.area === a).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, k).map(x => x[0]);
 const groupedCards = (list, n) => PAX_GROUPS(n).map(([g, label]) => { const l = list.filter(h => paxGroup(h, n) === g); return l.length ? `<h3 class="group-title">${esc(label)} <small>${l.length}곳</small></h3>${hotelCards(l, n)}` : ''; }).join('');
-const areaSections = (c, list, n) => { const rows = Object.keys(c.areas).map(a => [a, list.filter(h => h.area === a).sort(byPaxGroup(n))]).filter(x => x[1].length >= 2); return rows.length ? `<section class="area-picks"><h2>지역별 ${n}인 숙소</h2>${rows.map(([a, l]) => `<h3>${esc(a)} ${n}인 숙소 <small>${l.length}곳</small></h3><ul class="mini-list">${l.slice(0, 3).map(h => `<li><a href="${hotelUrl(h)}">${esc(h.name)}</a> <span>${esc(paxRoom(h, n) || `${n}인 객실`)} ${esc(paxSizeText(h, n))} · ${esc(bathText(h))}</span></li>`).join('')}</ul>`).join('')}</section>` : ''; };
+const areaSections = (c, list, n) => { const rows = Object.keys(c.areas).map(a => [a, list.filter(h => h.area === a).sort(byPaxGroup(n))]).filter(x => x[1].length >= 2); return rows.length ? `<section class="area-picks"><h2>지역별 ${n}인 숙소</h2>${rows.map(([a, l]) => `<h3 id="area-${esc(c.areas[a])}">${esc(a)} ${n}인 숙소 <small>${l.length}곳</small></h3><ul class="mini-list">${l.slice(0, 3).map(h => `<li><a href="${hotelUrl(h)}">${esc(h.name)}</a> <span>${esc(paxRoom(h, n) || `${n}인 객실`)} ${esc(paxSizeText(h, n))} · ${esc(bathText(h))}</span></li>`).join('')}</ul>`).join('')}</section>` : ''; };
+function areaChips(c, kind, area, list, paxCount) {
+  const n = kind === 'pax' ? paxCount : kind === 'family' ? 4 : 0;
+  const source = kind === 'family' ? list.filter(h => h.pax4) : n ? list : (cityData.find(d => d.c === c) || {hotels: list}).hotels;
+  const rows = Object.keys(c.areas).map(name => [name, source.filter(h => h.area === name).length]).filter(([, count]) => count >= (n ? 2 : MIN_LIST));
+  if (rows.length < 2) return '';
+  return `<nav class="area-chips" aria-label="지역 바로가기">${rows.map(([name]) => {
+    const slug = c.areas[name], current = kind === 'area' && name === area;
+    const href = n ? `#area-${slug}` : areaUrl(c, name);
+    return `<a href="${href}"${current ? ' aria-current="page"' : ''}>${esc(name)}</a>`;
+  }).join('')}</nav>`;
+}
 const paxUrl = (c, n) => `${BASE}/${c.slug}/${PAX[n].slug}/`;
 const paxSize = (h, n) => n === 3 ? h.minRoom3Pax : n === 4 ? h.minRoom4Pax : h.minRoom2Pax;
 const paxRoom = (h, n) => n === 3 ? h.roomType3Pax : n === 4 ? h.roomType4Pax : h.roomType;
@@ -306,17 +317,17 @@ const nav = current => `<header class="top"><div class="wrap topin">
     <a class="brand" href="${BASE}/">NoMoreNarrowRoom<span>일본 호텔 · 방 크기와 대욕장</span></a>
     <nav aria-label="도시 선택"><a href="${BASE}/">홈</a>${CITIES.map(c => `<a href="${cityUrl(c)}"${c.slug === current ? ' aria-current="page"' : ''}>${c.name}</a>`).join('')}</nav>
   </div></header>`;
-function shell({head, current, body}) {
+function shell({head, current, body, hotel = false}) {
   return `<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   ${head}
-  <link rel="stylesheet" href="${BASE}/assets/site.css?v=20261219src">
+  <link rel="stylesheet" href="${BASE}/assets/site.css?v=${ASSET_V}">
   <link rel="stylesheet" href="${BASE}/assets/seo.css?v=${ASSET_V}">
 </head>
-<body class="seo-page">
+<body class="seo-page${hotel ? ' hotel-detail-page' : ''}">
   <a class="skip" href="#content">본문으로 바로가기</a>
   ${nav(current)}
   <main class="wrap seo-main" id="content">
@@ -324,6 +335,7 @@ ${body}
     <p class="affiliate-note"><b>제휴 안내</b> · 일부 예약 링크는 제휴 링크입니다. 해당 링크를 통해 예약이 이루어지면 운영자에게 수수료가 지급됩니다.</p>
     <footer><p>객실 면적과 대욕장 정보는 호텔 공식 자료를 우선해 확인합니다. 기본 객실 면적은 2인 투숙 가능한 기본 객실 중 확인된 가장 작은 방 기준이며, 요금은 날짜와 예약 조건에 따라 달라집니다. <a href="${BASE}/guide/room-terms/">침대 사이즈·객실 용어</a></p><span>NoMoreNarrowRoom</span></footer>
   </main>
+${hotel ? `  <script src="${BASE}/assets/hotel-page.js?v=${ASSET_V}" defer></script>` : ''}
 </body>
 </html>
 `;
@@ -336,7 +348,7 @@ const webPageLd = (name, desc, url, updated) => ({'@context': 'https://schema.or
 // 한국어 조사: 이름 끝 글자의 받침을 보고 은/는·이/가·을/를을 고른다(숫자·영문은 읽는 소리로 대강 판단).
 const hasBatchim = w => { const s = String(w).trim(); const ch = s[s.length - 1] || ''; const c = ch.charCodeAt(0); if (c >= 0xAC00 && c <= 0xD7A3) return (c - 0xAC00) % 28 !== 0; if (/[0-9]/.test(ch)) return /[013678]/.test(ch); if (/[a-z]/i.test(ch)) return /[lmnr]/i.test(ch); return false; };
 const jo = (w, a, b) => `${w}${hasBatchim(w) ? a : b}`;
-const tripLink = h => h.tripUrl ? `<a class="booking-link" href="${esc(h.tripUrl)}" data-track="${esc(h.name)}" target="_blank" rel="sponsored noopener">트립닷컴에서 가격 보기 <span aria-hidden="true">↗</span></a>` : '';
+const tripLink = (h, slot = 'landing-list', text = '가격 보기') => h.tripUrl ? `<a class="booking-link" href="${esc(`${h.tripUrl}&trip_sub2=${slot}`)}" data-track="${esc(h.name)}" aria-label="${esc(h.name)} 트립닷컴에서 가격 보기 · 새 탭" target="_blank" rel="sponsored nofollow noopener">${text}</a>` : '';
 
 // Ranked hotel cards used on every landing page. Each name links to its own hotel page.
 function hotelCards(list, pax = 2) {
@@ -348,7 +360,7 @@ function hotelCards(list, pax = 2) {
     const where = st ? accessText({access: [st]}) : h.area;
     const park = parkShort(parkObj(h));
     const bath = s === 'yes' ? `♨ ${h.bathFeatures && h.bathFeatures.onsen ? '온천 대욕장' : '대욕장'}` : bathText(h);
-    return `<li class="rank-item"><span class="rank-no">${i + 1}</span><div class="rank-body"><h3><a href="${hotelUrl(h)}">${esc(h.name)}</a></h3><p class="rank-meta"><b>${esc(pax === 2 ? sizeText(h) : paxSizeText(h, pax))}</b> ${esc(room)} · <span class="bath-${s}">${esc(bath)}</span> · ${esc(where)}${park ? ` · ${esc(park)}` : ''}</p>${isBoilerplate(h.reviewNote) ? '' : `<p class="rank-note">${esc(h.reviewNote)}</p>`}</div><div class="rank-actions">${tripLink(h)}</div></li>`;
+    return `<li class="rank-item"><span class="rank-no">${i + 1}</span><div class="rank-body"><h3><a href="${hotelUrl(h)}">${esc(h.name)}</a></h3><p class="rank-meta"><b>${esc(pax === 2 ? sizeText(h) : paxSizeText(h, pax))}</b> ${esc(room)} · <span class="bath-${s}">${esc(bath)}</span> · ${esc(where)}${park ? ` · ${esc(park)}` : ''}</p>${isBoilerplate(h.reviewNote) ? '' : `<p class="rank-note">${esc(h.reviewNote)}</p>`}</div><div class="rank-actions">${tripLink(h, 'landing-list')}</div></li>`;
   }).join('')}</ol>`;
 }
 const itemListLd = (name, list) => ({'@context': 'https://schema.org', '@type': 'ItemList', name, numberOfItems: list.length, itemListElement: list.map((h, i) => ({'@type': 'ListItem', position: i + 1, name: h.name, url: abs(hotelUrl(h))}))});
@@ -457,9 +469,9 @@ function landing({c, hotels, kind, area, feature, pax}) {
   const related = landingLinks[c.slug].filter(l => l.url !== url);
   const body = `    ${crumbs(trail)}
     <section class="seo-intro">
-      <p class="eyebrow">${c.en} HOTEL GUIDE</p>
       <h1>${esc(kw)} 추천 ${n}곳</h1>
       <p class="lead">${esc(intro)}</p>
+      ${areaChips(c, kind, area, hotels, pax)}
       <p class="updated">정보 확인 ${esc(updated)} · 호텔 공식 자료 우선</p>
     </section>
     <section aria-labelledby="listTitle"><h2 id="listTitle">${esc(kw)} ${kind === 'area' ? '목록' : kind === 'pax' ? '객실 유형별 목록' : kind === 'family' ? '인원별 목록' : ['bath', 'feature'].includes(kind) ? '후기 언급 많은 순' : '방 넓은 순'}</h2>${kind === 'pax' ? groupedCards(sorted, pax) : kind === 'family' ? `${sorted.some(h => h.pax4) ? `<h3 class="group-title">4인 가족이 한 방에 <small>${sorted.filter(h => h.pax4).length}곳</small></h3>${hotelCards(sorted.filter(h => h.pax4), 4)}` : ''}${sorted.some(h => !h.pax4) ? `<h3 class="group-title">3인 가족까지 <small>${sorted.filter(h => !h.pax4).length}곳</small></h3>${hotelCards(sorted.filter(h => !h.pax4), 3)}` : ''}` : hotelCards(sorted, 2)}</section>
@@ -485,18 +497,21 @@ const parkLong = p => p.available === false ? ['호텔 주차장 없음', p.note
 const distM = (a, b) => { if (!a.location || !b.location) return Infinity; const R = 6371000, rad = x => x * Math.PI / 180; const dLat = rad(b.location.lat - a.location.lat), dLng = rad(b.location.lng - a.location.lng); const q = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.location.lat)) * Math.cos(rad(b.location.lat)) * Math.sin(dLng / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(q)); };
 const distText = m => m < 1000 ? `약 ${Math.max(50, Math.round(m / 50) * 50)}m` : `약 ${(m / 1000).toFixed(1)}km`;
 function detailHtml(h, c, cityHotels) {
-  const d = h.details; if (!d) return '';
+  const d = h.details || {};
   const rows = [];
   if (d.access && d.access.length) rows.push([byCar(d) ? '공항에서' : '가까운 역', accessText(d)]);
   if (d.rooms && d.rooms.total) rows.push(['전체 객실 수', `${d.rooms.total}실${d.rooms.japanese ? ` (화실 ${d.rooms.japanese}실 포함)` : ''}${d.rooms.japaneseWestern ? ` (화양실 ${d.rooms.japaneseWestern}실 포함)` : ''}`]);
+  if (bathStatus(h) === 'yes' && h.bathFeatures) rows.push(['대욕장 시설', featureText(h)]);
   if (d.conbini) rows.push(['편의점', '도보 5분 이내']);
   if (parkObj(h)) rows.push(['주차장', parkLong(parkObj(h))]);
   else if (d.parking !== undefined) rows.push(['주차장', d.parking ? '있음(조건은 호텔에 확인)' : '없음']);
-  const mix = d.roomMix && d.roomMix.length ? `<h3>${esc(h.name)} 객실 구성</h3><table class="room-table"><thead><tr><th>객실 타입</th><th>객실 수</th><th>면적</th></tr></thead><tbody>${d.roomMix.map(r => `<tr><td>${esc(r.type)}</td><td>${num(r.count) ? `${r.count}실` : '-'}</td><td>${r.size ? esc(r.size) + '㎡' : '-'}</td></tr>`).join('')}</tbody></table><p class="room-note">호텔 전체 객실을 타입별로 나눈 수입니다. ${(() => { const top = d.roomMix.filter(r => num(r.count)).sort((a, b) => b.count - a.count)[0]; return top ? `가장 많은 타입은 ${top.type}(${top.count}실)이라, 이 타입이 기본 객실로 배정되는 경우가 많습니다.` : ''; })()}</p>` : '';
+  const mix = d.roomMix && d.roomMix.length ? `<h3>${esc(h.name)} 객실 구성</h3><table class="room-table"><thead><tr><th>객실 타입</th><th>객실 수</th><th>면적</th></tr></thead><tbody>${d.roomMix.map(r => `<tr><td>${esc(r.type)}</td><td data-label="객실 수">${num(r.count) ? `${r.count}실` : '-'}</td><td data-label="면적">${r.size ? esc(r.size) + '㎡' : '-'}</td></tr>`).join('')}</tbody></table><p class="room-note">호텔 전체 객실을 타입별로 나눈 수입니다. ${(() => { const top = d.roomMix.filter(r => num(r.count)).sort((a, b) => b.count - a.count)[0]; return top ? `가장 많은 타입은 ${top.type}(${top.count}실)이라, 이 타입이 기본 객실로 배정되는 경우가 많습니다.` : ''; })()}</p>` : '';
   const bath = h.bath === true && (d.bathHours || d.bathRules) ? `<h2>${esc(h.name)} 대욕장 이용 시간과 규칙</h2>${d.bathHours ? `<p><b>이용 시간</b> ${d.bathHours.map(esc).join(', ')}</p>` : ''}${d.bathRules && d.bathRules.length ? `<ul class="rule-list">${d.bathRules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}<p class="room-note">${esc(h.bathLabel)} · 시간과 규칙은 계절·공사로 바뀔 수 있으니 체크인 때 안내문을 확인하세요.</p>` : '';
   const am = d.amenities && (d.amenities.yes.length || d.amenities.no.length) ? `<h2>${esc(h.name)} 객실 비품</h2>${d.amenities.yes.length ? `<p><b>있음</b> ${d.amenities.yes.map(esc).join(', ')}</p>` : ''}${d.amenities.no.length ? `<p><b>없음</b> ${d.amenities.no.map(esc).join(', ')}${d.amenities.no.includes('잠옷') ? ' · 잠옷은 챙기세요' : ''}</p>` : ''}` : '';
   const near = cityHotels.filter(x => x !== h).map(x => [x, distM(h, x)]).filter(x => x[1] < 2500).sort((a, b) => a[1] - b[1]).slice(0, 5);
-  const nearHtml = near.length ? `<section class="related"><h2>${esc(h.name)} 근처 비교 호텔</h2><ul class="mini-list">${near.map(([x, m]) => `<li><a href="${hotelUrl(x)}">${esc(x.name)}</a> <span>${distText(m)} · ${esc(sizeText(x))} · ${esc(bathText(x))}</span></li>`).join('')}</ul></section>` : '';
+  const mapHotels = [h, ...near.map(x => x[0])].filter(x => x.location && num(x.location.lat) && num(x.location.lng));
+  const mapData = mapHotels.map(x => ({name: x.name, lat: x.location.lat, lng: x.location.lng, n: near.findIndex(([y]) => y === x) + 1, slug: hotelSlug(x)}));
+  const nearHtml = near.length ? `<section class="nearby-hotels"><h2>가까운 호텔</h2>${mapData.length ? `<div class="hotel-near-map" data-map="${esc(JSON.stringify(mapData))}" aria-label="가까운 호텔 지도"></div>` : ''}<ul class="near-list">${near.map(([x, m], i) => `<li><i class="near-no" aria-hidden="true">${i + 1}</i><a class="near-name" href="${hotelUrl(x)}">${esc(x.name)}</a><span>${distText(m)} · ${esc(sizeText(x))}${bathStatus(x) === 'yes' ? ' · ♨' : ''}</span>${tripLink(x, 'hotel-near')}</li>`).join('')}</ul></section>` : '';
   return { facts: rows.length ? `<h2>${esc(h.name)} 위치와 객실 정보</h2><dl class="fact-table">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${mix}` : mix, bath, am, nearHtml };
 }
 function hotelPage(h, c, cityHotels) {
@@ -513,19 +528,22 @@ function hotelPage(h, c, cityHotels) {
   const kw = `${h.name} 방 크기`;
   const title = `${h.name} ${roomWordText} 방 크기 ${sizeText(h)} · ${bathText(h)} | ${placeOf(c, h.area)} 호텔`;
   const desc = `${h.details && h.details.access && h.details.access.length ? `${accessText(h.details).split(' · ')[0]}. ` : ''}${h.name}의 2인 기본 객실은 ${h.roomType} ${sizeText(h)}입니다(${roomFeel(h.minRoom2Pax)}).${h.pax3 ? ` 3인은 ${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)}${h.pax4 ? `, 4인은 ${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}` : ''}.` : ''} ${s === 'yes' ? `대욕장: ${h.bathLabel}.` : `${bathText(h)}.`} ${placeOf(c, h.area)} 호텔 ${areaHotels.length}곳과 방 크기를 비교해 보세요.${h.aliases && h.aliases.length ? ` (${h.aliases.join(', ')}로도 검색)` : ''}`;
-  const lines = [];
+  // 머리 요약: 목록·표에 없는 비교만 짧게 적는다.
+  const summary = [];
   if (num(h.minRoom2Pax)) {
-    lines.push(`${h.name}의 2인 기본 객실은 ${h.roomType} ${h.minRoom2Pax}㎡로, ${roomFeel(h.minRoom2Pax)} 수준입니다.`);
-    if (med != null && rank) lines.push(`NoMoreNarrowRoom에서 비교하는 ${c.name} 호텔 ${sized.length}곳 중 기본 객실 면적이 ${rank}번째로 넓고, ${c.name} 중앙값(${med}㎡)${Math.round((h.minRoom2Pax - med) * 10) === 0 ? '과 같습니다' : `보다 ${Math.abs(Math.round((h.minRoom2Pax - med) * 10) / 10)}㎡ ${h.minRoom2Pax > med ? '넓습니다' : '좁습니다'}`}.`);
-    if (areaHotels.length > 1 && areaRank) lines.push(`${h.area} 지역 ${areaHotels.length}곳 중에서는 ${areaRank}번째로 넓습니다.`);
-  } else lines.push(`${h.name}의 기본 객실 면적은 아직 공식 자료로 확인 중입니다.`);
-  if (s === 'yes' && h.bathFeatures) { const yes = ['onsen', 'rotenburo', 'sauna'].filter(k => h.bathFeatures[k]).map(k => FEATURES[k].ko), no = ['onsen', 'rotenburo', 'sauna'].filter(k => !h.bathFeatures[k]).map(k => FEATURES[k].ko); lines.push(!yes.length ? '대욕장은 실내탕만 있고, 천연온천·노천탕·사우나 시설은 없습니다.' : !no.length ? `대욕장에는 ${yes.join('·')} 시설이 모두 있습니다.` : `대욕장에는 ${yes.join('·')} 시설이 있고, ${no.join('·')} 시설은 없습니다.`); }
-  lines.push(s === 'yes' ? `대욕장 정보는 '${h.bathLabel}'로 확인했습니다. 이용 시간과 객실별 이용 조건은 예약 전 호텔에서 다시 확인하세요.` : s === 'no' ? '대욕장은 없는 것으로 확인했습니다. 객실 욕실만 이용할 수 있습니다.' : '대욕장 여부는 아직 확인 중입니다.');
-  if (h.pax3 !== undefined || h.pax4 !== undefined) lines.push(`3·4인 투숙: ${paxText(h, 3)}, ${paxText(h, 4)}${h.paxVerifiedAt ? `(현지 예약 사이트 ${h.paxVerifiedAt} 기준)` : ''}.`);
-  if (!isBoilerplate(h.reviewNote)) lines.push(`한줄 메모: ${h.reviewNote}.`.replace('..', '.'));
-  if (parkObj(h)) lines.push(`주차: ${parkLong(parkObj(h))}.`.replace('..', '.'));
-  if (h.community) lines.push(`${comBasis(h)} 중 ${h.community.mentions}${comUnit(h)}이 ${comWhat(h)}을 언급했습니다(${c.name} ${comScope(h)} 중 ${h.community.rank}위).${comSummary(h)}`.replace('..', '.'));
-  if (h.aliases && h.aliases.length) lines.push(`다른 표기: ${h.aliases.join(', ')}.`);
+    const gap = med == null ? 0 : Math.round((h.minRoom2Pax - med) * 10) / 10;
+    const cityPart = med == null ? '' : gap === 0 ? `${c.name} 호텔 중앙값과 같` : Math.abs(gap) < 0.5 ? `${c.name} 호텔 중앙값(${med}㎡)과 비슷하` : `${c.name} 호텔 중앙값(${med}㎡)보다 ${Math.abs(gap)}㎡ ${gap > 0 ? '넓' : '좁'}`;
+    const areaPart = areaHotels.length > 1 && areaRank ? `${h.area} ${areaHotels.length}곳 중 ${areaRank}번째로 넓어요` : '';
+    summary.push(`2인 기본 객실은 ${h.roomType} ${sizeText(h)}예요.`);
+    if (cityPart || areaPart) summary.push(`${cityPart ? cityPart + (areaPart ? '고, ' : gap > 0 ? '어요' : '아요') : ''}${areaPart}.`.replace('비슷하어요', '비슷해요').replace('비슷하아요', '비슷해요'));
+  } else summary.push('기본 객실 면적은 아직 공식 자료로 확인 중이에요.');
+  const paxLine = n => `${n}인은 ${paxRoom(h, n) || `${n}인 객실`}${num(paxSize(h, n)) ? ` ${paxSize(h, n)}㎡` : ''}`;
+  const paxCheck = h.paxVerifiedAt ? ` (현지 예약 사이트 ${h.paxVerifiedAt} 확인)` : '';
+  if (h.pax3 && h.pax4) summary.push(`${paxLine(3)}, ${paxLine(4)}에 묵을 수 있어요${paxCheck}.`);
+  else if (h.pax3 || h.pax4) summary.push(`${paxLine(h.pax3 ? 3 : 4)}에 묵을 수 있어요${paxCheck}.${h[h.pax3 ? 'pax4' : 'pax3'] === false ? ` ${h.pax3 ? 4 : 3}인 플랜은 없어요.` : ''}`);
+  else if (h.pax3 === false && h.pax4 === false) summary.push(`3인이나 4인이 한 방에 묵는 플랜은 없어요${paxCheck}.`);
+  const memo = isBoilerplate(h.reviewNote) ? '' : h.reviewNote;
+  const summaryText = summary.join(' ');
   const dx = detailHtml(h, c, cityHotels) || {};
   const similar = cityHotels.filter(x => x !== h && num(x.minRoom2Pax) && num(h.minRoom2Pax) && Math.abs(x.minRoom2Pax - h.minRoom2Pax) <= 2.5).sort(byRoom).slice(0, 6);
   const neighbours = areaHotels.filter(x => x !== h).sort(byRoom).slice(0, 6);
@@ -533,19 +551,16 @@ function hotelPage(h, c, cityHotels) {
     {q: `${h.name} 방 크기는 몇 ㎡인가요?`, a: num(h.minRoom2Pax) ? `2인 기본 객실(${h.roomType}) 기준 ${h.minRoom2Pax}㎡입니다. 상위 객실은 더 넓을 수 있습니다.` : '기본 객실 면적은 확인 중입니다.'},
     {q: `${h.name}에 대욕장이 있나요?`, a: s === 'yes' ? `네, 있습니다(${h.bathLabel}).` : s === 'no' ? '대욕장은 없습니다.' : '대욕장 여부는 확인 중입니다.'},
     s === 'yes' && h.bathFeatures && {q: `${h.name} 대욕장에 온천이나 노천탕, 사우나가 있나요?`, a: `${featureText(h)}입니다.`},
-    {q: `${jo(h.name, '은', '는')} 어느 지역에 있나요?`, a: `${placeOf(c, h.area)} 지역에 있습니다. 같은 지역 호텔 ${areaHotels.length}곳과 비교할 수 있습니다.${nearOf(c, h.area) ? ` ${nearOf(c, h.area).tax}` : ''}`},
     (h.pax3 !== undefined || h.pax4 !== undefined) && {q: `${h.name}에 3명이나 4명이 한 방에 묵을 수 있나요?`, a: `${paxText(h, 3)}, ${paxText(h, 4)}입니다. ${h.pax3 || h.pax4 ? '침대 구성과 인원별 요금은 예약 화면에서 확인하세요.' : '2인 객실 2개로 나누어 예약하는 것이 일반적입니다.'}`},
-    {q: `${h.name} 객실 유형은 어떤 차이가 있나요?`, a: `2인 기본 객실은 ${h.roomType} ${sizeText(h)}입니다.${h.pax3 ? ` 3인은 ${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)},` : ' 3인 플랜은 없고,'}${h.pax4 ? ` 4인은 ${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}입니다.` : ' 4인 플랜은 없습니다.'} 상위 객실은 더 넓고, 요금 차이와 침대 구성은 예약 화면에서 확인하세요.`},
     h.details && h.details.access && h.details.access.length && {q: byCar(h.details) ? `${jo(h.name, '은', '는')} 공항에서 얼마나 걸리나요?` : `${h.name}에서 가장 가까운 역은 어디인가요?`, a: `${accessText(h.details)}입니다.${h.details.conbini ? ' 도보 5분 안에 편의점도 있습니다.' : ''}`},
-    parkObj(h) && {q: `${h.name} 주차장이 있나요? 주차비는 얼마인가요?`, a: parkObj(h).available === false ? `호텔 전용 주차장은 없습니다.${parkObj(h).note ? ` ${parkObj(h).note}.` : ' 렌터카라면 주변 유료 주차장을 이용해야 합니다.'}` : `있습니다. ${parkLong(parkObj(h))}입니다. 요금과 대수는 바뀔 수 있으니 예약 전에 호텔 안내를 확인하세요.`.replace('..', '.')},
+    h.details && h.details.parking !== undefined && {q: `${h.name} 주차장이 있나요? 주차비는 얼마인가요?`, a: parkObj(h) ? (parkObj(h).available === false ? `호텔 전용 주차장은 없습니다.${parkObj(h).note ? ` ${parkObj(h).note}.` : ' 렌터카라면 주변 유료 주차장을 이용해야 합니다.'}` : `있습니다. ${parkLong(parkObj(h))}입니다. 요금과 대수는 바뀔 수 있으니 예약 전에 호텔 안내를 확인하세요.`.replace('..', '.')) : (h.details.parking ? '주차장이 있습니다. 요금과 이용 조건은 호텔에 확인하세요.' : '호텔 전용 주차장은 없습니다.')},
     h.details && h.details.amenities && h.details.amenities.yes.length && {q: `${h.name}에 잠옷이나 칫솔 같은 비품이 있나요?`, a: `객실 비품으로 ${jo(h.details.amenities.yes.slice(0, 8).join(', ') + (h.details.amenities.yes.length > 8 ? ' 등' : ''), '이', '가')} 있습니다.${h.details.amenities.no.length ? ` ${jo(h.details.amenities.no.join(', '), '은', '는')} 없습니다.` : ''}`},
-    h.details && h.details.rooms && h.details.rooms.total && {q: `${jo(h.name, '은', '는')} 객실이 몇 개인가요?`, a: `전체 ${h.details.rooms.total}실입니다${h.details.roomMix && h.details.roomMix.length ? `: ${h.details.roomMix.map(r => `${r.type}${num(r.count) ? ` ${r.count}실` : ''}${r.size ? `(${r.size}㎡)` : ''}`).join(', ')}` : ''}.`},
     s === 'yes' && {q: `${h.name} 대욕장 이용 시간과 조건은?`, a: `${/유료|전용|회원|세 이상/.test(h.bathLabel || '') ? `이 호텔은 '${h.bathLabel}' 조건이 있습니다. ` : '투숙객은 무료로 이용합니다. '}${h.details && h.details.bathHours ? `이용 시간은 ${h.details.bathHours.join(', ')}입니다.${h.details.bathRules && h.details.bathRules.length ? ` ${h.details.bathRules.join(', ')}.` : ''}` : '일본 도심 호텔 대욕장은 보통 15시부터 다음 날 10시 전후까지 열고 심야 청소 시간에는 닫으며, 문신이 있으면 입장이 제한될 수 있습니다.'} 시간은 바뀔 수 있으니 체크인 때 안내문을 확인하세요.`},
-    h.community && {q: `${h.name}${h.community.scope ? "" : " 대욕장"}, 한국 여행자 후기에서 많이 언급되나요?`, a: `${comBasis(h)} 중 ${h.community.mentions}${comUnit(h)}이 ${comWhat(h)}을 언급해, ${c.name} ${comScope(h)} 중 ${h.community.rank}위입니다.${h.community.summary ? ` 자주 나온 평가는 '${h.community.summary}'입니다.` : ''}`},
   ].filter(Boolean);
   const img = card(`hotel-${hotelSlug(h)}`, {title: h.name, sub: `${placeOf(c, h.area)} · ${h.roomType}`, big: sizeText(h), bath: s === 'yes' ? '♨ 대욕장 있음' : bathText(h), isHotel: true});
   const url = hotelUrl(h);
   const hasArea = areaHotels.length >= MIN_LIST && c.areas[h.area];
+  const accessFact = h.details && h.details.access && h.details.access.length && !byCar(h.details) ? `${h.details.access[0].station} ${h.details.access[0].min === 0 ? '직결' : `도보 ${h.details.access[0].min}분`}` : '';
   const trail = [{name: '홈', url: `${BASE}/`}, {name: `${c.name} 호텔`, url: cityUrl(c)}, ...(hasArea ? [{name: `${h.area} 호텔`, url: areaUrl(c, h.area)}] : []), {name: h.name, url}];
   const hotelLd = {'@context': 'https://schema.org', '@type': 'Hotel', name: h.name, ...(h.aliases && h.aliases.length ? {alternateName: h.aliases} : {}), url: abs(url), image: abs(img),
     address: {'@type': 'PostalAddress', addressLocality: nearOf(c, h.area) ? h.area : `${placeOf(c, h.area)}`, addressCountry: 'JP'},
@@ -553,35 +568,37 @@ function hotelPage(h, c, cityHotels) {
     ...(s !== 'unknown' ? {amenityFeature: [{'@type': 'LocationFeatureSpecification', name: '대욕장', value: s === 'yes'}, ...(s === 'yes' && h.bathFeatures ? ['onsen', 'rotenburo', 'sauna'].map(k => ({'@type': 'LocationFeatureSpecification', name: FEATURES[k].ko, value: Boolean(h.bathFeatures[k])})) : [])]} : {}),
     ...(num(h.minRoom2Pax) ? {containsPlace: [2, 3, 4].filter(n => num(paxSize(h, n)) && (n === 2 || h[`pax${n}`])).map(n => ({'@type': 'HotelRoom', name: paxRoom(h, n) || `${n}인 객실`, occupancy: {'@type': 'QuantitativeValue', value: n}, floorSize: {'@type': 'QuantitativeValue', value: paxSize(h, n), unitCode: 'MTK'}}))} : {})};
   const mini = list => `<ul class="mini-list">${list.map(x => `<li><a href="${hotelUrl(x)}">${esc(x.name)}</a> <span>${esc(sizeText(x))} · ${esc(bathText(x))}</span></li>`).join('')}</ul>`;
+  const relatedHtml = (neighbours.length || similar.length) ? `<section class="related hotel-related"><h2>같은 지역·비슷한 크기 호텔</h2>${neighbours.length ? `<h3>같은 지역</h3>${mini(neighbours)}${hasArea ? `<p><a href="${areaUrl(c, h.area)}">${esc(h.area)} 호텔 ${areaHotels.length}곳 전체 보기 →</a></p>` : ''}` : ''}${similar.length ? `<h3>비슷한 크기</h3>${mini(similar)}` : ''}</section>` : '';
+  const hotelBar = `<div class="hotel-bar" hidden><span><b>${esc(h.name)}</b><small>${esc(sizeText(h))}</small></span>${tripLink(h, 'hotel-sticky')}</div>`;
   const body = `    ${crumbs(trail)}
     <article class="hotel-page">
-      <p class="eyebrow">${c.en} · ${esc(h.area)}</p>
       <h1>${esc(h.name)} 방 크기 · ${esc(roomWordText)} · 대욕장</h1>
-      <div class="hotel-facts"><div><span>2인 기본 객실</span><strong>${esc(sizeText(h))}</strong><small>${esc(roomFeel(h.minRoom2Pax))}</small></div><div><span>대욕장</span><strong class="bath-${s}">${s === 'yes' ? '♨ 있음' : s === 'no' ? '없음' : '확인 필요'}</strong><small>${esc(s === 'yes' ? h.bathLabel : '')}</small></div><div><span>지역</span><strong>${esc(h.area)}</strong><small>${esc(c.name)}</small></div></div>
-      <div class="hotel-cta">${num(h.minRoom2Pax) ? `<a class="simulation-link" href="${BASE}/simulator.html?area=${h.minRoom2Pax}">이 방(${h.minRoom2Pax}㎡)에 내 짐 3D로 넣어보기</a>` : ''}${tripLink(h)}</div>
-      <div class="hotel-text">${lines.map(l => `<p>${esc(l)}</p>`).join('')}</div>
+      <div class="hotel-facts"><div><span>기본 객실</span><strong>${esc(sizeText(h))}</strong><small>${esc(roomFeel(h.minRoom2Pax))}</small></div><div><span>대욕장</span><strong class="bath-${s}">${s === 'yes' ? '♨ 있음' : s === 'no' ? '없음' : '확인 필요'}</strong><small>${esc(s === 'yes' ? h.bathLabel : '')}</small></div><div><span>${accessFact ? '가까운 역' : '지역'}</span><strong class="fact-place">${accessFact ? accessFact.split(/ (?=도보|직결)/).map(t => `<span>${esc(t)}</span>`).join(' ') : esc(h.area)}</strong><small>${esc(accessFact ? h.area : c.name)}</small></div></div>
+      <div class="hotel-cta">${tripLink(h, 'hotel-top')}${num(h.minRoom2Pax) ? `<a class="simulation-link" href="${BASE}/simulator.html?area=${h.minRoom2Pax}">방 크기 3D로 보기</a>` : ''}</div>
+      <p class="hotel-text">${memo ? `<b>${esc(memo)}</b><br>` : ''}${esc(summaryText)}</p>
       <h2>${esc(h.name)} 객실 타입별 크기</h2>
       <table class="room-table"><thead><tr><th>투숙 인원</th><th>객실 타입</th><th>면적</th><th>메모</th></tr></thead><tbody>
-        <tr><td>2인</td><td>${esc(h.roomType)}</td><td>${esc(sizeText(h))}</td><td>${esc(roomFeel(h.minRoom2Pax))}</td></tr>
-        <tr><td>3인</td><td>${esc(h.pax3 ? paxRoom(h, 3) || '3인 객실' : h.pax3 === false ? '3인 플랜 없음' : '미확인')}</td><td>${esc(h.pax3 ? paxSizeText(h, 3) : '-')}</td><td>${esc(h.pax3 ? (/트윈|더블|퀸|킹/.test(paxRoom(h, 3) || '') ? '기존 침대에 추가 침대·소파베드' : '처음부터 3인 기준 객실') : '2인 객실 2개로 나누어 예약')}</td></tr>
-        <tr><td>4인</td><td>${esc(h.pax4 ? paxRoom(h, 4) || '4인 객실' : h.pax4 === false ? '4인 플랜 없음' : '미확인')}</td><td>${esc(h.pax4 ? paxSizeText(h, 4) : '-')}</td><td>${esc(h.pax4 ? (/화양실|패밀리|스위트/.test(paxRoom(h, 4) || '') ? '가족 단위에 맞는 넓은 객실' : '4인 기준 객실') : '2인 객실 2개로 나누어 예약')}</td></tr>
+        <tr><td>2인</td><td data-label="객실">${esc(h.roomType)}</td><td data-label="면적">${esc(sizeText(h))}</td><td data-label="메모">${esc(roomFeel(h.minRoom2Pax))}</td></tr>
+        <tr><td>3인</td><td data-label="객실">${esc(h.pax3 ? paxRoom(h, 3) || '3인 객실' : h.pax3 === false ? '3인 플랜 없음' : '미확인')}</td><td data-label="면적">${esc(h.pax3 ? paxSizeText(h, 3) : '-')}</td><td data-label="메모">${esc(h.pax3 ? (/트윈|더블|퀸|킹/.test(paxRoom(h, 3) || '') ? '기존 침대에 추가 침대·소파베드' : '처음부터 3인 기준 객실') : '2인 객실 2개로 나누어 예약')}</td></tr>
+        <tr><td>4인</td><td data-label="객실">${esc(h.pax4 ? paxRoom(h, 4) || '4인 객실' : h.pax4 === false ? '4인 플랜 없음' : '미확인')}</td><td data-label="면적">${esc(h.pax4 ? paxSizeText(h, 4) : '-')}</td><td data-label="메모">${esc(h.pax4 ? (/화양실|패밀리|스위트/.test(paxRoom(h, 4) || '') ? '가족 단위에 맞는 넓은 객실' : '4인 기준 객실') : '2인 객실 2개로 나누어 예약')}</td></tr>
       </tbody></table>
+      <div class="hotel-cta table-cta">${tripLink(h, 'hotel-table', '이 호텔 가격 보기')}</div>
       <p class="room-note">${esc(roomWords.length ? `${roomWords.join(', ')} 객실이 확인됐습니다. ` : '')}면적은 각 인원으로 예약할 수 있는 객실 중 가장 작은 방 기준이며, 같은 타입이라도 층·전망에 따라 면적이 다를 수 있습니다. <a href="${BASE}/guide/room-terms/">더블·퀸·트윈·엑스트라 베드 뜻 보기 →</a></p>
       <p class="source-line">${sourceLine(h)}</p>
       ${dx.facts || ''}
       ${dx.bath || ''}
       ${dx.am || ''}
       <h2>확인한 정보</h2>
-      <dl class="fact-table"><div><dt>확인 객실 타입</dt><dd>${esc(h.roomType)}</dd></div><div><dt>기본 객실 면적</dt><dd>${esc(sizeText(h))}</dd></div><div><dt>대욕장 / 온욕시설</dt><dd>${esc(h.bathLabel)}</dd></div>${s === 'yes' && h.bathFeatures ? `<div><dt>온천·노천탕·사우나</dt><dd>${esc(featureText(h))}</dd></div>` : ''}${h.pax3 !== undefined || h.pax4 !== undefined ? `<div><dt>3인 객실</dt><dd>${esc(h.pax3 ? `${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)}` : h.pax3 === false ? '3인 플랜 없음' : '미확인')}</dd></div><div><dt>4인 객실</dt><dd>${esc(h.pax4 ? `${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}` : h.pax4 === false ? '4인 플랜 없음' : '미확인')}</dd></div>` : ''}${h.community ? `<div><dt>후기 언급</dt><dd>${h.community.mentions}건 · ${esc(c.name)} ${esc(comScope(h))} 중 ${h.community.rank}위 (${esc(comWhen(h))}, ${esc(h.community.checkedAt)} 집계)</dd></div>` : ''}<div><dt>확인 근거</dt><dd>${esc(h.verification)}</dd></div><div><dt>정보 확인일</dt><dd>${esc(h.verifiedAt)}</dd></div></dl>
+      <dl class="fact-table">${h.community ? `<div><dt>후기 언급</dt><dd>${h.community.mentions}건 · ${esc(c.name)} ${esc(comScope(h))} 중 ${h.community.rank}위 (${esc(comWhen(h))}, ${esc(h.community.checkedAt)} 집계)${esc(comSummary(h))}</dd></div>` : ''}${h.aliases && h.aliases.length ? `<div><dt>다른 표기</dt><dd>${esc(h.aliases.join(', '))}</dd></div>` : ''}<div><dt>확인 근거</dt><dd>${esc(h.verification)}</dd></div><div><dt>정보 확인일</dt><dd>${esc(h.verifiedAt)}</dd></div></dl>
       ${h.reviewSourceUrl ? `<p class="sources"><a href="${esc(h.reviewSourceUrl)}" target="_blank" rel="noopener">트립닷컴 후기 ↗</a></p>` : ''}
     </article>
     ${dx.nearHtml || ''}
-    ${neighbours.length ? `<section class="related"><h2>${esc(h.area)} 다른 호텔과 방 크기 비교</h2>${mini(neighbours)}${hasArea ? `<p><a href="${areaUrl(c, h.area)}">${esc(h.area)} 호텔 ${areaHotels.length}곳 전체 보기 →</a></p>` : ''}</section>` : ''}
-    ${similar.length ? `<section class="related"><h2>비슷한 크기의 ${esc(c.name)} 호텔</h2>${mini(similar)}</section>` : ''}
+    ${relatedHtml}
     ${faqHtml(faqs)}
-    <section class="related"><h2>${esc(c.name)} 호텔 더 보기</h2><ul>${landingLinks[c.slug].map(l => `<li><a href="${l.url}">${esc(l.label)} <small>${l.count}곳</small></a></li>`).join('')}</ul></section>`;
+    <section class="related"><h2>${esc(c.name)} 호텔 더 보기</h2><ul>${landingLinks[c.slug].map(l => `<li><a href="${l.url}">${esc(l.label)} <small>${l.count}곳</small></a></li>`).join('')}</ul></section>
+    ${hotelBar}`;
   const head = headTags({title, desc, url, image: img, updated, jsonld: [webPageLd(title, desc, url, updated), crumbLd(trail), hotelLd, faqLd(faqs)]});
-  write(url.slice(1) + 'index.html', shell({head, current: c.slug, body}));
+  write(url.slice(1) + 'index.html', shell({head, current: c.slug, body, hotel: true}));
   pages.push({url, title, desc, updated});
 }
 
@@ -694,7 +711,6 @@ function roomTermsPage() {
   const trail = [{name: '홈', url: `${BASE}/`}, {name: kw, url}];
   const body = `    ${crumbs(trail)}
     <article class="hotel-page guide-page">
-      <p class="eyebrow">ROOM GUIDE</p>
       <h1>${esc(kw)}</h1>
       <p class="lead">일본 호텔 더블은 폭 140cm, 퀸은 160cm, 트윈은 100~120cm 침대 두 개가 가장 흔해요. 이름만 보고 고르면 생각보다 좁은 경우가 많아서, 침대 폭과 객실 면적(㎡)을 같이 보는 게 좋아요.</p>
       <h2>일본 호텔 침대 사이즈</h2>
@@ -724,16 +740,13 @@ function homePage() {
   html = replaceBetween(html, '<!-- seo-head:start -->', '<!-- seo-head:end -->', '\n' + head + '\n', (h, block) => h.replace(/<title>[\s\S]*?<\/title>\s*<meta name="description"[^>]*>/, block));
   const content = `<section class="wrap seo-guide home-guide" aria-labelledby="guideTitle"><h2 id="guideTitle">도시별 호텔 비교 바로가기</h2><div class="home-guide-grid">${cityData.map(({c, hotels}) => `<div><h3><a href="${cityUrl(c)}">${esc(c.name)} 호텔 ${hotels.length}곳</a></h3><ul>${landingLinks[c.slug].map(l => `<li><a href="${l.url}">${esc(l.label)} <small>${l.count}곳</small></a></li>`).join('')}</ul></div>`).join('')}</div></section>`;
   html = replaceBetween(html, '<!-- seo-content:start -->', '<!-- seo-content:end -->', content, (h, block) => h.replace(/(<footer class="home-footer)/, block + '\n$1'));
-  const mapBlock = japanMap.render(cityData.filter(({c}) => c.geo).map(({c, hotels}) => ({name: c.name, href: `./${c.file}`, count: hotels.length, geo: c.geo})));
-  html = replaceBetween(html, '<!-- japan-map:start -->', '<!-- japan-map:end -->', mapBlock, (h, block) => h.replace('</div></div></section>\n<section class="home-method', '</div>' + block + '</div></section>\n<section class="home-method'));
   if (!html.includes('assets/seo.css')) html = html.replace(/(<link rel="stylesheet" href="assets\/site\.css[^"]*">)/, `$1<link rel="stylesheet" href="assets/seo.css?v=${ASSET_V}">`);
-  // 손으로 쓴 도시 고르기·도시 카드·합계·noscript 링크의 숫자를 데이터에 맞춘다(도시를 더해도 숫자가 어긋나지 않게).
+  // 손으로 쓴 도시 카드와 합계의 숫자를 데이터에 맞춘다(도시를 더해도 숫자가 어긋나지 않게).
   for (const {c, hotels} of cityData) {
-    html = html.replace(new RegExp(`(<option value="${c.slug}">${c.name} · 호텔 )\\d+(곳</option>)`), `$1${hotels.length}$2`);
+    if (!html.includes(`<a class="city-link" href="./${c.slug}.html">`)) throw new Error(`index.html: 도시 카드 없음 ${c.slug}`);
     html = html.replace(new RegExp(`(<a class="city-link" href="\\./${c.slug}\\.html">.*?<div class="city-link-end"><span>호텔 )\\d+(곳</span>)`), `$1${hotels.length}$2`);
   }
   html = html.replace(/(<p class="home-facts">)\d+개 도시 · 호텔 \d+곳/, `$1${CITIES.length}개 도시 · 호텔 ${all.length}곳`);
-  html = html.replace(/<noscript><p>.*?<\/p><\/noscript>/, `<noscript><p>${CITIES.map(c => `<a href="./${c.file}">${c.name} 비교 →</a>`).join(' · ')}</p></noscript>`);
   fs.writeFileSync(file, html);
   pages.unshift({url, title, desc, updated});
 }
