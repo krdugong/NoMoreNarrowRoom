@@ -14,6 +14,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 공식 시설 안내 확인(2026-10-28)",
     "popularityRank": 1,
     "tripHotelId": "111414778",
+    "naverUrl": "https://naver.me/Gwf16DQf",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=111414778&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "기본 객실은 스파 미포함 · 이용 가능한 객실 확인",
     "location": {

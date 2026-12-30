@@ -13,6 +13,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.gardenhotels.co.jp/gotanda/room/",
     "reviewNote": "야마노테선 이동과 대욕장을 함께 챙기기 좋은 곳",
     "tripHotelId": "14094895",
+    "naverUrl": "https://naver.me/FlBi4PBr",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=14094895&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad336936/",
     "reviewSourceUrl": "https://www.trip.com/hotels/tokyo-hotel-detail-14094895/mitsui-garden-hotel-gotanda/review.html",
@@ -121,6 +122,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://lottecityhotel.jp/tw/rooms/standard_double/",
     "reviewNote": "긴시초 일정 중심으로 비교할 호텔",
     "tripHotelId": "36831581",
+    "naverUrl": "https://naver.me/GVVUdSIW",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=36831581&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 9,
     "location": {
@@ -4052,6 +4054,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.princehotels.com/sunshine/rooms/",
     "reviewNote": "이케부쿠로 일정 중심으로 비교할 호텔",
     "tripHotelId": "994584",
+    "naverUrl": "https://naver.me/xG0JEbPr",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=994584&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 1,
     "location": {

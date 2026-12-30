@@ -10,7 +10,7 @@ const repo = cfg.basePath ? path.resolve(root, '..') : root;  // folder served a
 const BASE = cfg.basePath;                             // '' when the site is served at the domain root
 const ORIGIN = cfg.siteUrl;                            // e.g. https://nomorenarrowroom.com
 const abs = p => ORIGIN + p;
-const ASSET_V = '20261224flow2';
+const ASSET_V = '20261231naver';
 
 // geo: 홈 일본 지도에 찍을 점. 새 도시는 이 줄(geo)만 넣으면 지도에 나와요. label은 점 기준 'r'|'l'|'t'|'b' 또는 [anchor, dx, dy].
 const CITIES = [
@@ -306,7 +306,7 @@ const nav = current => `<header class="top"><div class="wrap topin">
     <a class="brand" href="${BASE}/">NoMoreNarrowRoom<span>일본 호텔 · 방 크기와 대욕장</span></a>
     <nav aria-label="도시 선택"><a href="${BASE}/">홈</a>${CITIES.map(c => `<a href="${cityUrl(c)}"${c.slug === current ? ' aria-current="page"' : ''}>${c.name}</a>`).join('')}</nav>
   </div></header>`;
-function shell({head, current, body, hotel = false}) {
+function shell({head, current, body, hotel = false, naver = false}) {
   return `<!doctype html>
 <html lang="ko">
 <head>
@@ -321,7 +321,7 @@ function shell({head, current, body, hotel = false}) {
   ${nav(current)}
   <main class="wrap seo-main" id="content">
 ${body}
-    <p class="affiliate-note"><b>제휴 안내</b> · 일부 예약 링크는 제휴 링크입니다. 해당 링크를 통해 예약이 이루어지면 운영자에게 수수료가 지급됩니다.</p>
+    ${affiliateNote(naver)}
     <footer><p>객실 면적과 대욕장 정보는 호텔 공식 자료를 우선해 확인합니다. 기본 객실 면적은 2인 투숙 가능한 기본 객실 중 확인된 가장 작은 방 기준이며, 요금은 날짜와 예약 조건에 따라 달라집니다. <a href="${BASE}/guide/room-terms/">침대 사이즈·객실 용어</a></p><span>NoMoreNarrowRoom</span></footer>
   </main>${hotel ? `\n  <script src="${BASE}/assets/hotel-page.js?v=${ASSET_V}" defer></script>` : ''}
 </body>
@@ -339,6 +339,12 @@ const jo = (w, a, b) => `${w}${hasBatchim(w) ? a : b}`;
 // 조건 랜딩 버튼: 네이버 노출 회복을 보는 동안(12/31·1/7 확인) 글과 태그를 개편 전 그대로 둔다. 주소에 trip_sub2만 붙인다.
 const landingLink = h => h.tripUrl ? `<a class="booking-link" href="${esc(`${h.tripUrl}&trip_sub2=landing-list`)}" data-track="${esc(h.name)}" target="_blank" rel="sponsored noopener">트립닷컴에서 가격 보기 <span aria-hidden="true">↗</span></a>` : '';
 const tripLink = (h, slot, text = '가격 보기') => h.tripUrl ? `<a class="booking-link" href="${esc(`${h.tripUrl}&trip_sub2=${slot}`)}" data-track="${esc(h.name)}" aria-label="${esc(h.name)} 트립닷컴에서 가격 보기 · 새 탭" target="_blank" rel="sponsored nofollow noopener">${text}</a>` : '';
+
+// 네이버 정책이 한 페이지에 같은 상품 링크를 거듭 싣는 것을 막아, 호텔마다 한 페이지에 한 번만 넣는다(호텔 상단·도시 목록).
+// 네이버 여행 커넥트 제휴 링크(scripts/naver-links.json → apply-naver-links.cjs가 naverUrl로 넣는다). 링크가 없으면 버튼도 없다. 클릭은 이름 뒤 " (네이버)"로 구분해 센다.
+const naverLink = h => h.naverUrl ? `<a class="booking-link naver-link" href="${esc(h.naverUrl)}" data-track="${esc(h.name)} (네이버)" aria-label="${esc(h.name)} 네이버에서 보기 · 새 탭" target="_blank" rel="sponsored nofollow noopener">네이버에서 보기</a>` : '';
+const NAVER_NOTICE = ' 이 포스팅은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.';
+const affiliateNote = naver => `<p class="affiliate-note"><b>제휴 안내</b> · 일부 예약 링크는 제휴 링크입니다. 해당 링크를 통해 예약이 이루어지면 운영자에게 수수료가 지급됩니다.${naver ? NAVER_NOTICE : ''}</p>`;
 
 // Ranked hotel cards used on every landing page. Each name links to its own hotel page.
 function hotelCards(list, pax = 2) {
@@ -568,7 +574,7 @@ function hotelPage(h, c, cityHotels) {
     <article class="hotel-page">
       <h1>${esc(h.name)} 방 크기 · ${esc(roomWordText)} · 대욕장</h1>
       <div class="hotel-facts"><div><span>기본 객실</span><strong>${esc(sizeText(h))}</strong><small>${esc(roomFeel(h.minRoom2Pax))}</small></div><div><span>대욕장</span><strong class="bath-${s}">${s === 'yes' ? '♨ 있음' : s === 'no' ? '없음' : '확인 필요'}</strong><small>${esc(s === 'yes' ? h.bathLabel : '')}</small></div><div><span>${accessFact ? '가까운 역' : '지역'}</span><strong class="fact-place">${accessFact ? accessFact.split(/ (?=도보|직결)/).map(t => `<span>${esc(t)}</span>`).join(' ') : esc(h.area)}</strong><small>${esc(accessFact ? h.area : c.name)}</small></div></div>
-      <div class="hotel-cta">${tripLink(h, 'hotel-top')}${num(h.minRoom2Pax) ? `<a class="simulation-link" href="${BASE}/simulator.html?area=${h.minRoom2Pax}">방 크기 3D로 보기</a>` : ''}</div>
+      <div class="hotel-cta">${tripLink(h, 'hotel-top')}${naverLink(h)}${num(h.minRoom2Pax) ? `<a class="simulation-link" href="${BASE}/simulator.html?area=${h.minRoom2Pax}">방 크기 3D로 보기</a>` : ''}</div>
       <p class="hotel-text">${memo ? `<b>${esc(memo)}</b><br>` : ''}${esc(summaryText)}</p>
       <h2>${esc(h.name)} 객실 타입별 크기</h2>
       <table class="room-table"><thead><tr><th>투숙 인원</th><th>객실 타입</th><th>면적</th><th>메모</th></tr></thead><tbody>
@@ -592,7 +598,7 @@ function hotelPage(h, c, cityHotels) {
     <section class="related"><h2>${esc(c.name)} 호텔 더 보기</h2><ul>${landingLinks[c.slug].map(l => `<li><a href="${l.url}">${esc(l.label)} <small>${l.count}곳</small></a></li>`).join('')}</ul></section>
     ${hotelBar}`;
   const head = headTags({title, desc, url, image: img, updated, jsonld: [webPageLd(title, desc, url, updated), crumbLd(trail), hotelLd, faqLd(faqs)]});
-  write(url.slice(1) + 'index.html', shell({head, current: c.slug, body, hotel: true}));
+  write(url.slice(1) + 'index.html', shell({head, current: c.slug, body, hotel: true, naver: Boolean(h.naverUrl)}));
   pages.push({url, title, desc, updated});
 }
 
@@ -641,6 +647,7 @@ function cityPage(c, hotels) {
   html = replaceBetween(html, '<!-- seo-head:start -->', '<!-- seo-head:end -->', '\n  ' + head + '\n  ', (h, block) => h.replace(/<title>[\s\S]*?<\/title>\s*<meta name="description"[^>]*>/, block));
   html = html.replace(/<h1 id="title">[^<]*<span id="total">/, `<h1 id="title">${c.name} 호텔 추천 <span id="total">`);
   html = prerenderList(c, hotels, html);
+  html = html.replace(/<p class="affiliate-note">[\s\S]*?<\/p>/, affiliateNote(hotels.some(h => h.naverUrl)));
   // 교토 첫 화면의 투 트랙 바로가기(대욕장 / 3인 / 4인) 개수. 이 표시가 없는 도시 페이지는 바뀌지 않는다.
   const trackCount = {bath: baths.length, pax3: hotels.filter(h => h.pax3).length, pax4: hotels.filter(h => h.pax4).length};
   html = html.replace(/(<small data-track-count="(\w+)">)[^<]*(<\/small>)/g, (m, a, k, b) => `${a}${trackCount[k]}곳${b}`);

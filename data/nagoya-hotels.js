@@ -14,6 +14,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 1,
     "tripHotelId": "2200363",
+    "naverUrl": "https://naver.me/xEX5CMbO",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=2200363&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "천연온천 대욕장과 사우나, 야식 라멘 서비스",
     "location": {
@@ -124,6 +125,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 2,
     "tripHotelId": "23209885",
+    "naverUrl": "https://naver.me/G2Y4tHis",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=23209885&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "최상층 대욕장과 반노천탕",
     "location": {
