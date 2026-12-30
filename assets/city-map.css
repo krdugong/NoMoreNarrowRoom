@@ -1,0 +1,80 @@
+/* 도시 화면: 어디 근처·몇 명 → 넓은 방부터 목록 + 지도 (body.with-map 인 도시만) */
+.with-map .wrap{max-width:1400px}
+.with-map [hidden]{display:none!important}
+.with-map .nearbar{position:sticky;top:0;z-index:41;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 -28px;padding:10px 28px;background:#fff}
+.nearbar .near-place{position:relative;flex:1 1 220px;min-width:0}
+.nearbar .near-place::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.nearbar select{appearance:none;display:block;width:100%;max-width:none;height:46px;margin:0;padding:0 38px 0 14px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font-size:16px;font-weight:600;text-overflow:ellipsis}
+.nearbar .near-pax{display:flex;flex:none}
+.nearbar .near-pax button{min-width:52px;height:46px;margin-left:-1px;padding:0 12px;border:1px solid #c9ced2;border-radius:0;background:#fff;color:var(--ink);font-size:15px}
+.nearbar .near-pax button:first-child{margin-left:0;border-radius:8px 0 0 8px}
+.nearbar .near-pax button:last-child{border-radius:0 8px 8px 0}
+.nearbar .near-pax button.active{position:relative;background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.with-map .bars{display:contents}
+.with-map .chipbar{position:relative;top:auto}
+.with-map .toolbar{padding-top:16px}
+.with-map .hotel.sel{box-shadow:inset 3px 0 var(--ink);padding-left:12px}
+
+.map-open{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));z-index:55;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);box-shadow:0 3px 12px #0005;color:#fff;font-size:16px;font-weight:700;transform:translateX(-50%)}
+.map-open svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.map-open.away{visibility:hidden}
+.map-panel{display:none;flex-direction:column;background:#fff}
+.map-panel.open{position:fixed;inset:0;z-index:80;display:flex}
+.map-on,.map-on body{overflow:hidden}
+.map-top{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 14px 0 4px}
+.map-back{min-height:44px;padding:0 12px;border:0;background:none;color:var(--ink);font-size:16px;font-weight:700}
+.map-where{overflow:hidden;margin:0;font-size:15px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.map-key{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0;padding:0 16px 10px;color:var(--muted);font-size:12px}
+.map-key span{display:inline-flex;align-items:center;gap:5px}
+.map-key i{font-style:normal}
+.key-wide{width:20px;height:12px;border-radius:999px;background:var(--accent)}
+.key-dot{width:10px;height:10px;border:2px solid var(--accent);border-radius:50%;background:#fff}
+.key-bath{color:var(--bath);font-size:14px}
+.map-body{position:relative;flex:1;min-height:0;background:#eef0f1}
+#cityMap{position:absolute;inset:0;font:inherit}
+.map-message{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#eef0f1;color:var(--ink);font-size:14px;text-align:center}
+.map-message p{margin:0}
+.map-message button{min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:8px;background:#fff}
+.map-again{position:absolute;left:50%;top:12px;z-index:8;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;background:#fff;box-shadow:0 1px 6px #0003;color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap;transform:translateX(-50%)}
+.map-pick{position:absolute;left:12px;right:12px;bottom:calc(34px + env(safe-area-inset-bottom));z-index:9}
+.map-pick .rail-card{width:auto;border-color:var(--ink);box-shadow:0 2px 12px #0003;cursor:auto}
+.map-pick .rail-card h3{padding-right:36px;white-space:normal}
+.pick-close{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:24px;line-height:1}
+#cityMap .map-mark>*{position:absolute;left:0;top:0;white-space:nowrap}
+.mpin{padding:2px 7px;border:1.5px solid var(--accent);border-radius:999px;background:#fff;box-shadow:0 1px 3px #0003;color:var(--ink);font-size:13px;font-weight:700;line-height:1.4;pointer-events:auto;cursor:pointer}
+.mpin::before{content:"";position:absolute;inset:-7px -3px}
+.mpin i{font-style:normal;color:var(--bath)}
+.mpin.wide{background:var(--accent);color:#fff}
+.mpin.wide i{color:#ffc3a8}
+.mpin.dot{width:12px;height:12px;padding:0;border-width:2px}
+.mpin.dot>*{display:none}
+.mpin.dot.wide{border-color:#fff;box-shadow:0 0 0 1px var(--accent)}
+.mpin.out{opacity:.45}
+.mpin.hint{outline:3px solid var(--ink);outline-offset:1px}
+.mpin.sel{background:var(--ink);border-color:var(--ink);color:#fff;font-size:15px;opacity:1}
+.mpin.sel i{color:#ffb38f}
+.mstation{padding:1px 5px;border-radius:4px;background:#ffffffd9;color:#4c5157;font-size:12px;font-weight:600;line-height:1.5}
+.mstation.on{padding:3px 9px;background:#ffe27a;color:var(--ink);font-size:14px;font-weight:700}
+#cityMap .maplibregl-ctrl-attrib{font-size:11px;color:#565b60}
+#cityMap .maplibregl-ctrl-group button{width:40px;height:40px}
+
+@media(max-width:900px){.with-map .nearbar{margin:0 -20px;padding-left:20px;padding-right:20px}}
+@media(max-width:640px){
+.with-map .nearbar{flex-wrap:nowrap;gap:8px;margin:0 -16px;padding:8px 16px}
+.nearbar .near-place{flex:1 1 auto}
+.nearbar .near-pax button{min-width:42px;padding:0 6px}
+}
+@media(min-width:1000px){
+.with-map .bars{position:sticky;top:0;z-index:40;display:flex;align-items:center;margin:0 -28px;border-bottom:1px solid var(--line);background:#fff}
+.with-map .nearbar{position:static;flex:none;flex-wrap:nowrap;margin:0;padding:10px 12px 10px 28px}
+.nearbar .near-place{flex:0 0 250px}
+.with-map .chipbar{flex:1;min-width:0;margin:0;border:0}
+.with-map .chips{padding-left:4px}
+.with-map .filters{padding-left:12px}
+.with-map .split{display:grid;grid-template-columns:minmax(440px,42fr) 58fr;gap:28px;align-items:start}
+.with-map .split .hotel-head{grid-template-columns:minmax(0,1fr) 120px}
+.map-open,.map-back{display:none}
+.map-panel{position:sticky;top:78px;display:flex;height:calc(100vh - 92px);min-height:420px;margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.map-top{min-height:44px;padding:0 16px}
+.map-pick{left:auto;right:auto;left:16px;bottom:34px;width:330px}
+}
