@@ -140,10 +140,19 @@
       settle(station, [best ? best.k : 'center'], true);
     }
     wides.forEach(put);
-    names.filter(n => !n.on).forEach(n => { n.el.style.zIndex = 1; if (!settle(n, ['center', 'top', 'bottom', 'right', 'left']).way) n.top.hidden = true; });
+    // 다른 역 이름은 호텔 점까지 피해 보고, 빈 곳이 없으면 점 위에 글자가 보이게 둬요.
+    const spots = list.map(m => { const {x, y} = map.project(m.at); return [x - 7, y - 7, x + 7, y + 7]; });
+    names.filter(n => !n.on).forEach(n => {
+      const order = ['center', 'top', 'bottom', 'right', 'left'], real = boxes.length;
+      boxes.push(...spots);
+      const clear = settle(n, order).way;
+      boxes.splice(real, spots.length);
+      if (!clear && !settle(n, order).way) n.top.hidden = true;
+      n.el.style.zIndex = 2; n.el.style.pointerEvents = 'none';
+    });
     others.filter(m => !wide(m)).forEach(put);
     for (const m of rest) {
-      m.top.hidden = false; m.top.classList.add('dot'); m.el.style.zIndex = 2;
+      m.top.hidden = false; m.top.classList.add('dot'); m.el.style.zIndex = 1;
       for (const k of Object.keys(ways)) m.top.classList.toggle(`at-${k}`, k === 'center');
       const {x, y} = map.project(m.at);
       boxes.push([x - 6, y - 6, x + 6, y + 6]);
