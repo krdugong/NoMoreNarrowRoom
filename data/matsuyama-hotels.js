@@ -28,13 +28,13 @@ window.NMNR_HOTELS = [
       "sauna": true,
       "verifiedAt": "2027-01-01"
     },
-    "pax3": false,
-    "minRoom3Pax": null,
-    "roomType3Pax": null,
+    "pax3": true,
+    "minRoom3Pax": 30.3,
+    "roomType3Pax": "킹룸(소파베드)",
     "pax4": false,
     "minRoom4Pax": null,
     "roomType4Pax": null,
-    "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=365532&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
+    "paxSourceUrl": "https://www.jalan.net/yad365532/room/",
     "paxVerifiedAt": "2027-01-01",
     "community": {
       "source": "한국어 여행 블로그",
@@ -76,6 +76,11 @@ window.NMNR_HOTELS = [
           "type": "트윈",
           "count": 24,
           "size": "18"
+        },
+        {
+          "type": "킹",
+          "count": 1,
+          "size": "30"
         }
       ],
       "bathHours": [
@@ -1268,10 +1273,10 @@ window.NMNR_HOTELS = [
       "sourceUrl": "https://www.jalan.net/yad324324/",
       "verifiedAt": "2027-01-01"
     },
-    "pax3": false,
+    "pax3": null,
     "minRoom3Pax": null,
     "roomType3Pax": null,
-    "pax4": false,
+    "pax4": null,
     "minRoom4Pax": null,
     "roomType4Pax": null,
     "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=324324&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",
@@ -1351,7 +1356,7 @@ window.NMNR_HOTELS = [
     "pax3": true,
     "minRoom3Pax": 36,
     "roomType3Pax": "디럭스 트윈(엑스트라 베드)",
-    "pax4": false,
+    "pax4": null,
     "minRoom4Pax": null,
     "roomType4Pax": null,
     "paxSourceUrl": "https://www.anacpmatsuyama.com/stay/guest-room/deluxe-twin",
@@ -1554,10 +1559,10 @@ window.NMNR_HOTELS = [
       "sourceUrl": "https://www.jalan.net/yad377316/",
       "verifiedAt": "2027-01-01"
     },
-    "pax3": false,
+    "pax3": null,
     "minRoom3Pax": null,
     "roomType3Pax": null,
-    "pax4": false,
+    "pax4": null,
     "minRoom4Pax": null,
     "roomType4Pax": null,
     "paxSourceUrl": "https://www.jalan.net/uw/uwp3100/uww3101.do?yadNo=377316&adultNum=3&roomCount=1&dateUndecided=1&distCd=01&screenId=UWW3101",

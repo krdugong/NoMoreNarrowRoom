@@ -407,7 +407,7 @@ function landing({c, hotels, kind, area, feature, pax}) {
     kw = `${c.name} ${P.kw}`; url = paxUrl(c, pax); sorted = [...hotels].sort(byPaxGroup(pax)); imgName = `${c.slug}-${P.slug}`;
     const gc = g => hotels.filter(h => paxGroup(h, pax) === g).length;
     intro = `성인 ${pax}명이 한 방에 묵을 수 있는 ${c.name} 숙소 ${n}곳입니다. ${pax === 3 ? '트리플룸·화양실' : '4인용 객실'} ${gc('dedicated')}곳, ${pax === 3 ? '트윈+엑스트라 베드' : '추가 침대 객실'} ${gc('extra')}곳${gc('suite') ? `, ${SUITE}㎡ 이상 ${gc('suite')}곳` : ''}이고 대욕장 있는 곳은 ${baths}곳, ${pax}인 객실 면적 중앙값은 ${pmed ?? '-'}㎡입니다.`;
-    guide = `${pax}인 가능 여부는 일본 현지 예약 사이트에서 성인 ${pax}명으로 검색했을 때 예약 플랜이 있는지로 확인했고, 면적은 그 플랜에 나오는 객실 중 가장 작은 방 기준입니다. 트윈에 추가 침대나 소파베드를 넣는 객실도 포함되니, 침대 구성과 ${pax}인 요금은 예약 화면에서 다시 확인하세요. 트리플룸이 없는 호텔은 방 2개로 나누는 것이 낫습니다.`;
+    guide = `${c.added ? `${pax}인 가능 여부는 일본 현지 예약 사이트의 성인 ${pax}명 검색 결과와 객실별 정원 표기로 확인했고, 면적은 그중` : `${pax}인 가능 여부는 일본 현지 예약 사이트에서 성인 ${pax}명으로 검색했을 때 예약 플랜이 있는지로 확인했고, 면적은 그 플랜에 나오는 객실 중`} 가장 작은 방 기준입니다. 트윈에 추가 침대나 소파베드를 넣는 객실도 포함되니, 침대 구성과 ${pax}인 요금은 예약 화면에서 다시 확인하세요. 트리플룸이 없는 호텔은 방 2개로 나누는 것이 낫습니다.`;
   } else if (kind === 'family') {
     kw = `${c.name} 가족 숙소`; url = familyUrl(c); imgName = `${c.slug}-family`;
     sorted = [...hotels].sort((a, b) => Number(Boolean(b.pax4)) - Number(Boolean(a.pax4)) || (a.pax4 ? byPaxGroup(4)(a, b) : byPaxGroup(3)(a, b)));
@@ -458,7 +458,7 @@ function landing({c, hotels, kind, area, feature, pax}) {
     a0 && {q: `${c.name} ${a0} ${pax}인 숙소는 어디가 있나요?`, a: `${hotels.filter(h => h.area === a0).sort(byPaxGroup(pax)).slice(0, 5).map(h => `${h.name}(${paxRoom(h, pax) || `${pax}인 객실`} ${paxSizeText(h, pax)}, ${bathText(h)})`).join(', ')}입니다.`},
     {q: `${kw} 중 대욕장이 있는 곳은?`, a: baths ? `${sorted.filter(h => h.bath === true).map(h => h.name).join(', ')}입니다.` : '이 목록에는 대욕장이 확인된 호텔이 없습니다.'},
     pax === 4 && {q: `${c.name} 4인 숙소 중 넓은 방(40㎡ 이상)이나 화장실이 따로 있는 곳은?`, a: `화장실 개수는 따로 확인하지 않았습니다. 4인 객실이 40㎡ 이상인 곳은 ${hotels.filter(h => paxSize(h, 4) >= 40).map(h => `${h.name}(${paxSizeText(h, 4)})`).join(', ') || '없습니다'}${hotels.some(h => paxSize(h, 4) >= 40) ? '이며, 스위트·아파트형은 욕실과 화장실이 분리된 경우가 많으니 객실 설명을 확인하세요' : ''}.`},
-    {q: `${pax}인 객실 면적은 어떤 기준인가요?`, a: (cc && cc.paxBasis) || `일본 현지 예약 사이트에서 성인 ${pax}명으로 검색했을 때 나오는 객실 중 가장 작은 방의 면적입니다. 추가 침대나 소파베드를 쓰는 객실이 포함될 수 있습니다.`},
+    {q: `${pax}인 객실 면적은 어떤 기준인가요?`, a: (cc && cc.paxBasis) || `${c.added ? `일본 현지 예약 사이트의 성인 ${pax}명 검색 결과와 객실별 정원 표기로 확인한 객실` : `일본 현지 예약 사이트에서 성인 ${pax}명으로 검색했을 때 나오는 객실`} 중 가장 작은 방의 면적입니다. 추가 침대나 소파베드를 쓰는 객실이 포함될 수 있습니다.`},
     {q: `${c.name}에서 ${pax}인 객실이 없는 호텔은 어떻게 하나요?`, a: `${c.name} 비교 호텔 ${cityData.find(d => d.c === c).hotels.length}곳 중 ${pax}인 플랜이 확인된 곳은 ${n}곳입니다. 나머지는 2인 객실 2개로 나누어 예약하는 것이 일반적이며, 이때는 2인 기본 객실 면적을 비교하세요.`},
   ].filter(Boolean) : kind === 'family' ? [
     {q: `${c.name}에서 4인 가족이 한 방에 묵을 수 있는 숙소는?`, a: hotels.some(h => h.pax4) ? `${sorted.filter(h => h.pax4).slice(0, 8).map(h => `${h.name}(${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)})`).join(', ')}${hotels.filter(h => h.pax4).length > 8 ? ` 등 ${hotels.filter(h => h.pax4).length}곳` : ''}입니다.` : '이 목록에는 4인 객실이 확인된 곳이 없습니다.'},
@@ -553,7 +553,7 @@ function hotelPage(h, c, cityHotels) {
     if (cityPart || areaPart) summary.push(`${cityPart ? cityPart + (areaPart ? '고, ' : gap > 0 ? '어요' : '아요') : ''}${areaPart}.`.replace('비슷하어요', '비슷해요').replace('비슷하아요', '비슷해요'));
   } else summary.push('기본 객실 면적은 아직 공식 자료로 확인 중이에요.');
   const paxLine = n => `${n}인은 ${paxRoom(h, n) || `${n}인 객실`}${num(paxSize(h, n)) ? ` ${paxSize(h, n)}㎡` : ''}`;
-  const paxCheck = h.paxVerifiedAt ? ` (현지 예약 사이트 ${h.paxVerifiedAt} 확인)` : '';
+  const paxCheck = h.paxVerifiedAt ? ` (${c.added && isOfficial(h.paxSourceUrl) ? '호텔 공식 안내' : '현지 예약 사이트'} ${h.paxVerifiedAt} 확인)` : '';
   if (h.pax3 && h.pax4) summary.push(`${paxLine(3)}, ${paxLine(4)}에 묵을 수 있어요${paxCheck}.`);
   else if (h.pax3 || h.pax4) summary.push(`${paxLine(h.pax3 ? 3 : 4)}에 묵을 수 있어요${paxCheck}.${h[h.pax3 ? 'pax4' : 'pax3'] === false ? ` ${h.pax3 ? 4 : 3}인 플랜은 없어요.` : ''}`);
   else if (h.pax3 === false && h.pax4 === false) summary.push(`3인이나 4인이 한 방에 묵는 플랜은 없어요${paxCheck}.`);
