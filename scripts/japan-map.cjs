@@ -25,22 +25,24 @@ const smooth = pts => {
 };
 const landPath = Object.entries(OUTLINE).map(([k, poly]) => smooth(poly.map(([lng, lat]) => (k === 'okinawa' ? px2 : px)(lng, lat)))).join('');
 
+// added(새 소도시)는 지도에 점만 찍고 이름표를 지도 아래에 모은다. 지도 위에는 겹치지 않고 놓을 자리가 없다.
 // 이름표 자리: [점 기준 어느 쪽 끝을 맞출지, 점에서 떨어진 x, y(이름표 가운데)]
 const LABEL = {
   sapporo: ['end', -9, 0], tokyo: ['start', 9, 10], nagoya: ['start', -6, -40], kyoto: ['end', 6, -29], osaka: ['start', -6, 27],
-  fukuoka: ['start', -30, -23], kumamoto: ['start', -30, 24], okinawa: ['mid', 0, 0], kagoshima: ['start',-30,14], matsuyama: ['start',7,6], beppu: ['start',7,-2],
+  fukuoka: ['start', -30, -23], kumamoto: ['start', -30, 24], okinawa: ['mid', 0, 0],
 };
 const pct = (v, total) => (Math.round(v / total * 10000) / 100) + '%';
 
 function render(items) {
-  // items: [{slug, name, href, count, geo: {lat, lng}}]
+  // items: [{slug, name, href, count, geo: {lat, lng}, added}]
   const pins = items.map(it => {
     const inset = it.slug === 'okinawa';
     const [x, y] = (inset ? px2 : px)(it.geo.lng, it.geo.lat);
     const [side, dx, dy] = LABEL[it.slug] || ['start', 9, 0];
     return {...it, x, y, side, lx: inset ? INSET.x + INSET.w / 2 : x + dx, ly: inset ? INSET.y + INSET.h - 20 : y + dy};
   });
-  return `<nav class="jm" id="cities" aria-label="지도에서 도시 고르기"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect class="jm-inset" x="${INSET.x}" y="${INSET.y}" width="${INSET.w}" height="${INSET.h}" rx="10"/><path class="jm-land" d="${landPath}"/>${pins.map(p => `<circle class="jm-dot" cx="${f1(p.x)}" cy="${f1(p.y)}" r="4.5"/>`).join('')}</svg>${pins.map(p => `<a class="jm-${p.side}" href="${p.href}" style="left:${pct(p.lx, W)};top:${pct(p.ly, H)}"><b>${p.name}</b> ${p.count}곳</a>`).join('')}</nav>`;
+  const more = pins.filter(p => p.added), label = p => `<b>${p.name}</b> ${p.count}곳`;
+  return `<nav class="jm" id="cities" aria-label="지도에서 도시 고르기"><div class="jm-box"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect class="jm-inset" x="${INSET.x}" y="${INSET.y}" width="${INSET.w}" height="${INSET.h}" rx="10"/><path class="jm-land" d="${landPath}"/>${pins.map(p => `<circle class="jm-dot" cx="${f1(p.x)}" cy="${f1(p.y)}" r="4.5"/>`).join('')}</svg>${pins.filter(p => !p.added).map(p => `<a class="jm-${p.side}" href="${p.href}" style="left:${pct(p.lx, W)};top:${pct(p.ly, H)}">${label(p)}</a>`).join('')}</div>${more.length ? `<div class="jm-more">${more.map(p => `<a href="${p.href}">${label(p)}</a>`).join('')}</div>` : ''}</nav>`;
 }
 
 module.exports = {render};

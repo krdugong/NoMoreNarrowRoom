@@ -762,12 +762,12 @@ function homePage() {
   html = replaceBetween(html, '<!-- seo-head:start -->', '<!-- seo-head:end -->', '\n' + head + '\n', (h, block) => h.replace(/<title>[\s\S]*?<\/title>\s*<meta name="description"[^>]*>/, block));
   const content = `<section class="wrap seo-guide home-guide" aria-labelledby="guideTitle"><h2 id="guideTitle">도시별 호텔 비교 바로가기</h2><div class="home-guide-grid">${cityData.map(({c, hotels}) => `<div><h3><a href="${cityUrl(c)}">${esc(c.name)} 호텔 ${hotels.length}곳</a></h3><ul>${landingLinks[c.slug].map(l => `<li><a href="${l.url}">${esc(l.label)} <small>${l.count}곳</small></a></li>`).join('')}</ul></div>`).join('')}</div></section>`;
   html = replaceBetween(html, '<!-- seo-content:start -->', '<!-- seo-content:end -->', content, (h, block) => h.replace(/(<footer class="home-footer)/, block + '\n$1'));
-  const jmap = require('./japan-map.cjs').render(cityData.map(({c, hotels}) => ({slug: c.slug, name: c.name, href: './' + c.file, count: hotels.length, geo: c.geo})));
+  const jmap = require('./japan-map.cjs').render(cityData.map(({c, hotels}) => ({slug: c.slug, name: c.name, href: './' + c.file, count: hotels.length, geo: c.geo, added: c.added})));
   html = replaceBetween(html, '<!-- japan-map:start -->', '<!-- japan-map:end -->', jmap, h => h);
   if (!html.includes('assets/seo.css')) html = html.replace(/(<link rel="stylesheet" href="assets\/site\.css[^"]*">)/, `$1<link rel="stylesheet" href="assets/seo.css?v=${ASSET_V}">`);
   // 지도에 모든 도시 링크가 있는지 확인하고, 합계 숫자를 데이터에 맞춘다.
   for (const {c, hotels} of cityData) {
-    if (!html.includes(`href="./${c.file}" style=`) || !html.includes(`<b>${c.name}</b> ${hotels.length}곳</a>`)) throw new Error(`index.html: 지도에 도시 없음 ${c.slug}`);
+    if (!html.includes(c.added ? `<a href="./${c.file}"><b>` : `href="./${c.file}" style=`) || !html.includes(`<b>${c.name}</b> ${hotels.length}곳</a>`)) throw new Error(`index.html: 지도에 도시 없음 ${c.slug}`);
   }
   html = html.replace(/(<p class="home-facts">)\d+개 도시 · 호텔 \d+곳/, `$1${CITIES.length}개 도시 · 호텔 ${all.length}곳`);
   fs.writeFileSync(file, html);
