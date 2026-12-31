@@ -185,7 +185,7 @@ main>.intro>p:last-child{margin-top:3px;font-size:14px}
 .booking-link.naver-link,.price-button.naver-button{background:#fff;color:#047a3a;border:1.5px solid #03a94d}.booking-link.naver-link:hover,.price-button.naver-button:hover{background:#eefaf2}
 @media (max-width:430px){.hotel-actions:has(.naver-button) .price-button{padding:0 10px;font-size:13px}.hotel-actions:has(.naver-button) .room-3d{padding:0 4px;font-size:12px}.hotel-actions:has(.naver-button)+.hotel-info summary{padding-left:4px}}
 @media (max-width:359px){.hotel-actions:has(.naver-button)+.hotel-info{margin-top:0}.hotel-actions:has(.naver-button)+.hotel-info summary{line-height:32px}}
-/* 홈: 도시·인원 고르기와 낮은 도시 카드 */
+/* 홈: 도시·인원 고르기 */
 .home-page .home-intro{display:block;padding-top:48px;padding-bottom:40px}
 .home-find{display:flex;gap:10px;max-width:640px;margin:24px 0 0}
 .home-find .find-city{position:relative;flex:1 1 auto;min-width:0}
@@ -200,18 +200,27 @@ main>.intro>p:last-child{margin-top:3px;font-size:14px}
 .find-pax input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
 .home-find button{flex:none;height:50px;padding:0 24px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-size:16px;font-weight:700}
 .home-page .section-heading h2{margin-bottom:14px}
-.home-page .city-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.home-page .city-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:baseline;align-content:start;min-height:0;padding:13px 14px;border-radius:8px}
-.home-page .city-link>div:first-child{display:contents}
-.home-page .city-link p{grid-column:1/-1;grid-row:2;line-height:1.5;word-break:keep-all}
-.home-note{margin:14px 0 0;font-size:13px;color:var(--muted);word-break:keep-all}
-@media(max-width:900px){.home-page .city-links{grid-template-columns:repeat(2,minmax(0,1fr))}.home-page .city-link .more{display:none}}
+.home-note{margin:10px 0 0;font-size:13px;color:var(--muted);word-break:keep-all}
 @media(max-width:640px){
 .home-page .home-intro{padding-top:24px;padding-bottom:22px}
 .home-find{flex-wrap:wrap;gap:8px;margin-top:16px}
 .home-find .find-city{flex:1 1 100%}
 .home-find .find-pax{flex:1 1 0}.find-pax span{min-width:0}
 .home-find button{flex:1 1 0;padding:0 12px}
-.home-page .city-links{gap:8px}
-.home-page .city-link{padding:11px 12px}
 }
+/* 홈: 바로 보이는 일본 지도 */
+.jm{position:relative;scroll-margin-top:90px;width:100%;border-radius:14px;background:#e9f1f5}
+.jm svg{display:block;width:100%;height:auto}
+.jm-land{fill:#fff;stroke:#c3d2da;stroke-width:1;stroke-linejoin:round}
+.jm-inset{fill:#dde9ef}
+.jm-dot{fill:var(--accent);stroke:#fff;stroke-width:1.5}
+.jm a{position:absolute;display:flex;align-items:center;gap:5px;height:32px;padding:0 10px;border-radius:16px;background:#fff;box-shadow:0 1px 4px #20212433;color:#4a4d52;font-size:12px;white-space:nowrap;transform:translateY(-50%)}
+.jm a::after{content:"";position:absolute;inset:-4px 0}
+.jm a b{color:var(--ink);font-size:14px;font-weight:700}
+.jm a.jm-end{transform:translate(-100%,-50%)}
+.jm a.jm-mid{transform:translate(-50%,-50%)}
+.jm a:hover,.jm a:active{background:var(--ink);color:#fff}.jm a:hover b,.jm a:active b{color:#fff}
+.jm a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(min-width:901px){.home-page .home-intro{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:0 48px;align-items:center;padding-top:36px;padding-bottom:30px}.home-intro .home-note{grid-column:2;text-align:center}.jm a{height:36px;border-radius:18px;padding:0 13px;font-size:13px}.jm a b{font-size:16px}}
+@media(max-width:900px){.jm{max-width:460px;margin:18px auto 0}.home-intro .home-note{max-width:460px;margin-left:auto;margin-right:auto}}
+@media(max-width:359px){.jm a{padding:0 7px;gap:3px}.jm a b{font-size:13px}}

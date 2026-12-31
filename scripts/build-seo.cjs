@@ -10,7 +10,7 @@ const repo = cfg.basePath ? path.resolve(root, '..') : root;  // folder served a
 const BASE = cfg.basePath;                             // '' when the site is served at the domain root
 const ORIGIN = cfg.siteUrl;                            // e.g. https://nomorenarrowroom.com
 const abs = p => ORIGIN + p;
-const ASSET_V = '20261231home';
+const ASSET_V = '20261231map';
 
 // geo: 홈 일본 지도에 찍을 점. 새 도시는 이 줄(geo)만 넣으면 지도에 나와요. label은 점 기준 'r'|'l'|'t'|'b' 또는 [anchor, dx, dy].
 const CITIES = [
@@ -741,11 +741,12 @@ function homePage() {
   html = replaceBetween(html, '<!-- seo-head:start -->', '<!-- seo-head:end -->', '\n' + head + '\n', (h, block) => h.replace(/<title>[\s\S]*?<\/title>\s*<meta name="description"[^>]*>/, block));
   const content = `<section class="wrap seo-guide home-guide" aria-labelledby="guideTitle"><h2 id="guideTitle">도시별 호텔 비교 바로가기</h2><div class="home-guide-grid">${cityData.map(({c, hotels}) => `<div><h3><a href="${cityUrl(c)}">${esc(c.name)} 호텔 ${hotels.length}곳</a></h3><ul>${landingLinks[c.slug].map(l => `<li><a href="${l.url}">${esc(l.label)} <small>${l.count}곳</small></a></li>`).join('')}</ul></div>`).join('')}</div></section>`;
   html = replaceBetween(html, '<!-- seo-content:start -->', '<!-- seo-content:end -->', content, (h, block) => h.replace(/(<footer class="home-footer)/, block + '\n$1'));
+  const jmap = require('./japan-map.cjs').render(cityData.map(({c, hotels}) => ({slug: c.slug, name: c.name, href: './' + c.file, count: hotels.length, geo: c.geo})));
+  html = replaceBetween(html, '<!-- japan-map:start -->', '<!-- japan-map:end -->', jmap, h => h);
   if (!html.includes('assets/seo.css')) html = html.replace(/(<link rel="stylesheet" href="assets\/site\.css[^"]*">)/, `$1<link rel="stylesheet" href="assets/seo.css?v=${ASSET_V}">`);
-  // 손으로 쓴 도시 카드와 합계의 숫자를 데이터에 맞춘다(도시를 더해도 숫자가 어긋나지 않게).
+  // 지도에 모든 도시 링크가 있는지 확인하고, 합계 숫자를 데이터에 맞춘다.
   for (const {c, hotels} of cityData) {
-    if (!html.includes(`<a class="city-link" href="./${c.slug}.html">`)) throw new Error(`index.html: 도시 카드 없음 ${c.slug}`);
-    html = html.replace(new RegExp(`(<a class="city-link" href="\\./${c.slug}\\.html">.*?<div class="city-link-end"><span>호텔 )\\d+(곳</span>)`), `$1${hotels.length}$2`);
+    if (!html.includes(`href="./${c.file}" style=`) || !html.includes(`<b>${c.name}</b> ${hotels.length}곳</a>`)) throw new Error(`index.html: 지도에 도시 없음 ${c.slug}`);
   }
   html = html.replace(/(<p class="home-facts">)\d+개 도시 · 호텔 \d+곳/, `$1${CITIES.length}개 도시 · 호텔 ${all.length}곳`);
   fs.writeFileSync(file, html);
