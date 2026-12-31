@@ -6,6 +6,11 @@
    "status": "ok"
   },
   {
+   "id": "blossom",
+   "url": "https://naver.me/Fz8U0qLZ",
+   "status": "ok"
+  },
+  {
    "id": "candeo",
    "url": "https://naver.me/xSBTWxi5",
    "status": "ok"
@@ -26,6 +31,11 @@
    "status": "ok"
   },
   {
+   "id": "dormy_canal",
+   "url": "https://naver.me/xHE5Nd6I",
+   "status": "ok"
+  },
+  {
    "id": "dormy_gion",
    "url": "https://naver.me/FXnyIMpw",
    "status": "ok"
@@ -38,6 +48,11 @@
   {
    "id": "grand",
    "url": "https://naver.me/5l2h5amw",
+   "status": "ok"
+  },
+  {
+   "id": "greenannex",
+   "url": "https://naver.me/Gi0qXG9k",
    "status": "ok"
   },
   {
@@ -296,6 +311,16 @@
    "status": "ok"
   },
   {
+   "id": "kyoto_28",
+   "url": "https://naver.me/xtN6lzDy",
+   "status": "ok"
+  },
+  {
+   "id": "kyoto_29",
+   "url": "https://naver.me/5NeGr848",
+   "status": "ok"
+  },
+  {
    "id": "lasoeur",
    "url": "https://naver.me/F7FcL4pZ",
    "status": "ok"
@@ -456,6 +481,16 @@
    "status": "ok"
   },
   {
+   "id": "nagoya_29",
+   "url": "https://naver.me/FmGo0PKn",
+   "status": "ok"
+  },
+  {
+   "id": "nagoya_30",
+   "url": "https://naver.me/xXnR9O87",
+   "status": "ok"
+  },
+  {
    "id": "nikko",
    "url": "https://naver.me/GHLaJMvO",
    "status": "ok"
@@ -468,6 +503,11 @@
   {
    "id": "okinawa_03",
    "url": "https://naver.me/xbKVVDtO",
+   "status": "ok"
+  },
+  {
+   "id": "okinawa_04",
+   "url": "https://naver.me/Fz8U0nMK",
    "status": "ok"
   },
   {
@@ -528,6 +568,11 @@
   {
    "id": "okinawa_18",
    "url": "https://naver.me/56XAhiPc",
+   "status": "ok"
+  },
+  {
+   "id": "okinawa_19",
+   "url": "https://naver.me/F1aKCYnX",
    "status": "ok"
   },
   {
@@ -721,6 +766,11 @@
    "status": "ok"
   },
   {
+   "id": "osaka_26",
+   "url": "https://naver.me/5UVRvcfd",
+   "status": "ok"
+  },
+  {
    "id": "osaka_27",
    "url": "https://naver.me/5T0Po0Xu",
    "status": "ok"
@@ -743,6 +793,11 @@
   {
    "id": "osaka_31",
    "url": "https://naver.me/xNpFHICK",
+   "status": "ok"
+  },
+  {
+   "id": "osaka_32",
+   "url": "https://naver.me/IGs0EaeO",
    "status": "ok"
   },
   {
@@ -771,6 +826,11 @@
    "status": "ok"
   },
   {
+   "id": "osaka_38",
+   "url": "https://naver.me/5ECzt2SS",
+   "status": "ok"
+  },
+  {
    "id": "osaka_39",
    "url": "https://naver.me/GzdyWX23",
    "status": "ok"
@@ -796,6 +856,11 @@
    "status": "ok"
   },
   {
+   "id": "osaka_44",
+   "url": "https://naver.me/FZoL1MTW",
+   "status": "ok"
+  },
+  {
    "id": "osaka_45",
    "url": "https://naver.me/FCZDyB0Q",
    "status": "ok"
@@ -816,8 +881,23 @@
    "status": "ok"
   },
   {
+   "id": "osaka_50",
+   "url": "https://naver.me/xjYSHsDG",
+   "status": "ok"
+  },
+  {
+   "id": "osaka_51",
+   "url": "https://naver.me/xqbtslAE",
+   "status": "ok"
+  },
+  {
    "id": "osaka_52",
    "url": "https://naver.me/F93xHi7m",
+   "status": "ok"
+  },
+  {
+   "id": "osaka_53",
+   "url": "https://naver.me/xF4ifGUF",
    "status": "ok"
   },
   {
@@ -826,8 +906,43 @@
    "status": "ok"
   },
   {
+   "id": "osaka_56",
+   "url": "https://naver.me/FpwEfffl",
+   "status": "ok"
+  },
+  {
+   "id": "osaka_57",
+   "url": "https://naver.me/FsojHAG5",
+   "status": "ok"
+  },
+  {
+   "id": "osaka_58",
+   "url": "https://naver.me/GVVUffuf",
+   "status": "ok"
+  },
+  {
+   "id": "osaka_60",
+   "url": "https://naver.me/xaTtiSdL",
+   "status": "ok"
+  },
+  {
+   "id": "osaka_61",
+   "url": "https://naver.me/GNJ19FOS",
+   "status": "ok"
+  },
+  {
+   "id": "osaka_62",
+   "url": "https://naver.me/FgEbPWQf",
+   "status": "ok"
+  },
+  {
    "id": "quintcomic",
    "url": "https://naver.me/x2YRBIgm",
+   "status": "ok"
+  },
+  {
+   "id": "resol_hakata",
+   "url": "https://naver.me/xgXID0HL",
    "status": "ok"
   },
   {
@@ -991,6 +1106,11 @@
    "status": "ok"
   },
   {
+   "id": "sapporo_34",
+   "url": "https://naver.me/xF4ifAxv",
+   "status": "ok"
+  },
+  {
    "id": "sapporo_35",
    "url": "https://naver.me/GsBrGvwb",
    "status": "ok"
@@ -1006,8 +1126,23 @@
    "status": "ok"
   },
   {
+   "id": "sapporo_38",
+   "url": "https://naver.me/xM5VBlpJ",
+   "status": "ok"
+  },
+  {
    "id": "sapporo_39",
    "url": "https://naver.me/G5kinrIr",
+   "status": "ok"
+  },
+  {
+   "id": "sapporo_40",
+   "url": "https://naver.me/5ajR9fsR",
+   "status": "ok"
+  },
+  {
+   "id": "sapporo_41",
+   "url": "https://naver.me/5fdmrVOE",
    "status": "ok"
   },
   {
@@ -1016,8 +1151,18 @@
    "status": "ok"
   },
   {
+   "id": "sapporo_43",
+   "url": "https://naver.me/Fjm0V6Qr",
+   "status": "ok"
+  },
+  {
    "id": "sapporo_44",
    "url": "https://naver.me/5WUVoOLT",
+   "status": "ok"
+  },
+  {
+   "id": "sapporo_45",
+   "url": "https://naver.me/xiLaMJAJ",
    "status": "ok"
   },
   {
@@ -1036,6 +1181,11 @@
    "status": "ok"
   },
   {
+   "id": "sapporo_51",
+   "url": "https://naver.me/GzdyWoQy",
+   "status": "ok"
+  },
+  {
    "id": "sapporo_52",
    "url": "https://naver.me/IFEJhTQQ",
    "status": "ok"
@@ -1046,8 +1196,33 @@
    "status": "ok"
   },
   {
+   "id": "sapporo_54",
+   "url": "https://naver.me/5T0PerVB",
+   "status": "ok"
+  },
+  {
    "id": "sapporo_55",
    "url": "https://naver.me/xYNJ1XaZ",
+   "status": "ok"
+  },
+  {
+   "id": "sapporo_56",
+   "url": "https://naver.me/xgXID6kl",
+   "status": "ok"
+  },
+  {
+   "id": "sapporo_57",
+   "url": "https://naver.me/G7Npwhw7",
+   "status": "ok"
+  },
+  {
+   "id": "sapporo_60",
+   "url": "https://naver.me/xD8HgoGK",
+   "status": "ok"
+  },
+  {
+   "id": "sapporo_61",
+   "url": "https://naver.me/G6RjrEFt",
    "status": "ok"
   },
   {

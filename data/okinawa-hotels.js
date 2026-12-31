@@ -2765,6 +2765,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 26,
     "tripHotelId": "705366",
+    "naverUrl": "https://naver.me/Fz8U0nMK",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=92573&hotelId=705366&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "유이레일 마키시역 직결 · 4인 패밀리 포 객실과 제휴 주차장",
     "location": {
@@ -3306,6 +3307,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 31,
     "tripHotelId": "3176494",
+    "naverUrl": "https://naver.me/F1aKCYnX",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=92573&hotelId=3176494&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오모로마치역 도보 3~4분 · 무료 조식과 웰컴 바, 객실은 12㎡",
     "location": {

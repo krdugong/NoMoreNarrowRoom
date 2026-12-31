@@ -3031,6 +3031,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 34,
     "tripHotelId": "703372",
+    "naverUrl": "https://naver.me/xF4ifAxv",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=703372&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오도리 일정 중심으로 비교할 호텔",
     "location": {
@@ -3428,6 +3429,7 @@ window.NMNR_HOTELS = [
     "verification": "현지 예약 사이트 객실 정보 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 38,
     "tripHotelId": "7607069",
+    "naverUrl": "https://naver.me/xM5VBlpJ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=7607069&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "방은 좁지만 대욕장 있는 가성비 호텔이라는 후기",
     "location": {
@@ -3641,6 +3643,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 40,
     "tripHotelId": "128243259",
+    "naverUrl": "https://naver.me/5ajR9fsR",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=128243259&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오도리역 도보 10분 · 대욕장·사우나, 문신 있어도 이용 가능",
     "location": {
@@ -3743,6 +3746,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 41,
     "tripHotelId": "71417820",
+    "naverUrl": "https://naver.me/5fdmrVOE",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=71417820&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "니시11초메역 도보 6분 · 카르루스 온천수 운반 대욕장·사우나(문신 불가)",
     "location": {
@@ -3948,6 +3952,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 43,
     "tripHotelId": "703493",
+    "naverUrl": "https://naver.me/Fjm0V6Qr",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=703493&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "니시11초메역 도보 3분 · 객실 24㎡부터, 대욕장 없음",
     "location": {
@@ -4125,6 +4130,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 45,
     "tripHotelId": "57324539",
+    "naverUrl": "https://naver.me/xiLaMJAJ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=57324539&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오도리역 도보 4분 · 객실 15㎡부터, 대욕장 없음",
     "location": {
@@ -4750,6 +4756,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 51,
     "tripHotelId": "122405378",
+    "naverUrl": "https://naver.me/GzdyWoQy",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=122405378&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "스스키노역 도보 5분 · 트윈 23㎡, 욕실·화장실·세면대 분리형, 대욕장 없음",
     "location": {
@@ -5022,6 +5029,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 54,
     "tripHotelId": "30790421",
+    "naverUrl": "https://naver.me/5T0PerVB",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=30790421&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "히가시혼간지마에 전차 정류장 도보 2분 · 31㎡ 화양실로 4인 투숙 가능, 대욕장 없음",
     "location": {
@@ -5217,6 +5225,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 56,
     "tripHotelId": "703396",
+    "naverUrl": "https://naver.me/xgXID6kl",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=703396&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 도보 1분 · 라듐 사용 대욕장과 무료 조식 뷔페",
     "location": {
@@ -5318,6 +5327,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 57,
     "tripHotelId": "6695082",
+    "naverUrl": "https://naver.me/G7Npwhw7",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=6695082&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 남쪽 출구 도보 7분 · 대욕장과 무료 라운지, 베개 선택 코너",
     "location": {
@@ -5628,6 +5638,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 60,
     "tripHotelId": "704137",
+    "naverUrl": "https://naver.me/xD8HgoGK",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=704137&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 남쪽 출구 도보 7분, 지하철 삿포로역 1분 · 대욕장 없음, 트리플룸 보유",
     "location": {
@@ -5724,6 +5735,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 61,
     "tripHotelId": "703404",
+    "naverUrl": "https://naver.me/G6RjrEFt",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=703404&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 도보 8분, 지하철 삿포로역 1분 · 대욕장 없음, 객실이 비교적 넓은 편",
     "location": {

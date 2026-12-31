@@ -570,6 +570,7 @@ window.NMNR_HOTELS = [
     "bathLabel": "대욕장·사우나",
     "verifiedAt": "2026-10-28",
     "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
+    "naverUrl": "https://naver.me/Fz8U0qLZ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=248&hotelId=38934428&adult=2&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "캐널시티·하카타역 사이, 관광 후 대욕장으로",
     "reviewSourceUrl": "https://kr.trip.com/hotels/detail/?cityId=248&hotelId=38934428&adult=2&crn=1&curr=KRW&locale=ko-KR#outerReviewList",
@@ -2030,6 +2031,7 @@ window.NMNR_HOTELS = [
     "bathLabel": "대욕장 없음",
     "verifiedAt": "2026-10-28",
     "verification": "현지 예약 사이트 객실 정보 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
+    "naverUrl": "https://naver.me/Gi0qXG9k",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=248&hotelId=705515&adult=2&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "역 주변 이동 편리, 편의점 이용도 수월",
     "reviewSourceUrl": "https://kr.trip.com/hotels/detail/?cityId=248&hotelId=705515&adult=2&crn=1&curr=KRW&locale=ko-KR#outerReviewList",
@@ -2894,6 +2896,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 33,
     "tripHotelId": "1779184",
+    "naverUrl": "https://naver.me/xHE5Nd6I",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=248&hotelId=1779184&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "캐널시티 앞 · 온천·사우나 만족 후기, 가격은 높은 편",
     "location": {
@@ -3104,6 +3107,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 35,
     "tripHotelId": "705213",
+    "naverUrl": "https://naver.me/xgXID0HL",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=248&hotelId=705213&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "나카스 · 위치·룸 컨디션·가격 균형이 좋다는 후기",
     "location": {

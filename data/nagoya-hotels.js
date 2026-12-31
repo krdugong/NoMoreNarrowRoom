@@ -2769,6 +2769,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 29,
     "tripHotelId": "63802337",
+    "naverUrl": "https://naver.me/FmGo0PKn",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=63802337&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "탄산칼슘 인공온천 대욕장(남녀 별도)",
     "location": {
@@ -2868,6 +2869,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 30,
     "tripHotelId": "2509325",
+    "naverUrl": "https://naver.me/xXnR9O87",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=2509325&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "사우나와 암반욕이 있는 대욕장 라쿠다노유",
     "location": {

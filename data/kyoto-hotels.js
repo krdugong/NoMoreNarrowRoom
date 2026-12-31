@@ -3176,6 +3176,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보와 공식 안내 확인(2026-12-15)",
     "popularityRank": 28,
     "tripHotelId": "9038019",
+    "naverUrl": "https://naver.me/xtN6lzDy",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=734&hotelId=9038019&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "기온시조역 도보 2분 · 지하 대욕장 '고모레비'",
     "location": {
@@ -3290,6 +3291,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보와 공식 안내 확인(2026-12-15)",
     "popularityRank": 29,
     "tripHotelId": "2197022",
+    "naverUrl": "https://naver.me/5NeGr848",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=734&hotelId=2197022&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "가와라마치역 도보 3분 · 천연온천 대욕장(남녀 시간 교대)",
     "location": {
