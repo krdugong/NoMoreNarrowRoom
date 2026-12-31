@@ -185,3 +185,33 @@ main>.intro>p:last-child{margin-top:3px;font-size:14px}
 .booking-link.naver-link,.price-button.naver-button{background:#fff;color:#047a3a;border:1.5px solid #03a94d}.booking-link.naver-link:hover,.price-button.naver-button:hover{background:#eefaf2}
 @media (max-width:430px){.hotel-actions:has(.naver-button) .price-button{padding:0 10px;font-size:13px}.hotel-actions:has(.naver-button) .room-3d{padding:0 4px;font-size:12px}.hotel-actions:has(.naver-button)+.hotel-info summary{padding-left:4px}}
 @media (max-width:359px){.hotel-actions:has(.naver-button)+.hotel-info{margin-top:0}.hotel-actions:has(.naver-button)+.hotel-info summary{line-height:32px}}
+/* 홈: 도시·인원 고르기와 낮은 도시 카드 */
+.home-page .home-intro{display:block;padding-top:48px;padding-bottom:40px}
+.home-find{display:flex;gap:10px;max-width:640px;margin:24px 0 0}
+.home-find .find-city{position:relative;flex:1 1 auto;min-width:0}
+.home-find .find-city::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.home-find select{appearance:none;display:block;width:100%;max-width:none;height:50px;margin:0;padding:0 38px 0 14px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font-size:16px;font-weight:600}
+.find-pax{display:flex;flex:none;min-width:0;margin:0;padding:0;border:0}
+.find-pax label{position:relative;flex:1;margin-left:-1px;cursor:pointer}
+.find-pax input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.find-pax span{display:flex;align-items:center;justify-content:center;min-width:56px;height:50px;border:1px solid #c9ced2;background:#fff;font-size:15px}
+.find-pax label:first-of-type span{border-radius:8px 0 0 8px}.find-pax label:last-of-type span{border-radius:0 8px 8px 0}
+.find-pax input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.find-pax input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.home-find button{flex:none;height:50px;padding:0 24px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-size:16px;font-weight:700}
+.home-page .section-heading h2{margin-bottom:14px}
+.home-page .city-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.home-page .city-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:baseline;align-content:start;min-height:0;padding:13px 14px;border-radius:8px}
+.home-page .city-link>div:first-child{display:contents}
+.home-page .city-link p{grid-column:1/-1;grid-row:2;line-height:1.5;word-break:keep-all}
+.home-note{margin:14px 0 0;font-size:13px;color:var(--muted);word-break:keep-all}
+@media(max-width:900px){.home-page .city-links{grid-template-columns:repeat(2,minmax(0,1fr))}.home-page .city-link .more{display:none}}
+@media(max-width:640px){
+.home-page .home-intro{padding-top:24px;padding-bottom:22px}
+.home-find{flex-wrap:wrap;gap:8px;margin-top:16px}
+.home-find .find-city{flex:1 1 100%}
+.home-find .find-pax{flex:1 1 0}.find-pax span{min-width:0}
+.home-find button{flex:1 1 0;padding:0 12px}
+.home-page .city-links{gap:8px}
+.home-page .city-link{padding:11px 12px}
+}

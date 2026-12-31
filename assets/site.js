@@ -194,6 +194,9 @@ document.querySelector('#search')?.addEventListener('keydown', event => { if (ev
 document.querySelector('#reset')?.addEventListener('click', resetAll);
 document.querySelectorAll('[data-area-count]').forEach(label => { label.textContent = `${hotels.filter(h => h.area === label.dataset.areaCount).length}곳`; });
 document.querySelector('#total').textContent = `${hotels.length}곳`;
+// 홈에서 고른 인원(#pax=3)을 이어받아요.
+const fromHome = /^#pax=([34])$/.exec(location.hash);
+if (fromHome) { state.pax = Number(fromHome[1]); autoSort(); }
 sync(); render();
 
 /* 방 크기 3D */
