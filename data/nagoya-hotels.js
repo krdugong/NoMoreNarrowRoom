@@ -605,6 +605,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 7,
     "tripHotelId": "2198985",
+    "naverUrl": "https://naver.me/xQJfDran",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=2198985&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "인공 온천 대욕장과 12층 전망 라운지",
     "location": {
@@ -708,6 +709,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 8,
     "tripHotelId": "5086203",
+    "naverUrl": "https://naver.me/GGGvIo67",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=5086203&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "고층 객실과 숙박객 전용 대욕장",
     "location": {
@@ -815,6 +817,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 9,
     "tripHotelId": "18026699",
+    "naverUrl": "https://naver.me/56XASXbo",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=18026699&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "사우나 대욕장과 나고야 명물 조식",
     "location": {
@@ -1001,6 +1004,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 11,
     "tripHotelId": "70950849",
+    "naverUrl": "https://naver.me/5hoqixX8",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=70950849&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "전 객실 금연에 웰컴 와인·커피 무료",
     "location": {
@@ -1093,6 +1097,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 12,
     "tripHotelId": "8344318",
+    "naverUrl": "https://naver.me/Fdq5brXk",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=8344318&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "신칸센·JR·메이테쓰·긴테쓰 환승이 편한 호텔",
     "location": {
@@ -1259,6 +1264,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 14,
     "tripHotelId": "25262599",
+    "naverUrl": "https://naver.me/FtoJUN7T",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=25262599&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "3층 남녀 대욕장과 여성 전용 객실층",
     "location": {

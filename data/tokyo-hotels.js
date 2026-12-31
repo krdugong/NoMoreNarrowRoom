@@ -379,6 +379,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.the-squarehotel.com/sgi/room/",
     "reviewNote": "대욕장과 방 크기를 함께 비교하기 좋은 후보 · 짐 펼칠 공간은 확인",
     "tripHotelId": "21434381",
+    "naverUrl": "https://naver.me/FRoaSA7C",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=21434381&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad310276/",
     "popularityRank": 8,
@@ -708,6 +709,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.superhotel.co.jp/s_hotels/ginza/gallery.html",
     "reviewNote": "대욕장과 방 크기를 함께 비교하기 좋은 후보 · 짐 펼칠 공간은 확인",
     "tripHotelId": "23207244",
+    "naverUrl": "https://naver.me/5bCZ94Kw",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=23207244&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad389255/",
     "popularityRank": 10,
@@ -901,6 +903,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://gracery.com/ginza/room/",
     "reviewNote": "긴자 일정 중심으로 비교할 호텔 · 짐 펼칠 공간은 확인",
     "tripHotelId": "688252",
+    "naverUrl": "https://naver.me/FgEbQUXd",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688252&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 7,
     "location": {
@@ -989,6 +992,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.hotelmonterey.co.jp/ginza/stay/room/7.html",
     "reviewNote": "긴자 일정 중심으로 비교할 호텔",
     "tripHotelId": "1438372",
+    "naverUrl": "https://naver.me/GIIagmLS",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=1438372&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 8,
     "location": {
@@ -1266,6 +1270,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.superhotel.co.jp/s_hotels/yaesu/gallery.html",
     "reviewNote": "대욕장과 방 크기를 함께 비교하기 좋은 후보 · 짐 펼칠 공간은 확인",
     "tripHotelId": "2695279",
+    "naverUrl": "https://naver.me/5UVRnUyU",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=2695279&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad379411/",
     "popularityRank": 10,
@@ -1367,6 +1372,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://karaksahotels.com/en/tokyostation/room/",
     "reviewNote": "도쿄역 일정 중심으로 비교할 호텔 · 짐 펼칠 공간은 확인",
     "tripHotelId": "23747912",
+    "naverUrl": "https://naver.me/x0OgdfK7",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=23747912&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 12,
     "location": {
@@ -1452,6 +1458,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://karaksahotels.com/en/tokyoyaesu/room/room5/",
     "reviewNote": "도쿄역 일정 중심으로 비교할 호텔",
     "tripHotelId": "102628594",
+    "naverUrl": "https://naver.me/GArup5Rx",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=102628594&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 12,
     "location": {
@@ -1606,6 +1613,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.candeohotels.com/en/tokyo-roppongi/rooms/",
     "reviewNote": "역 주변 식사와 옥상 대욕장을 함께 이용하기 편한 곳",
     "tripHotelId": "9148139",
+    "naverUrl": "https://naver.me/FVFrRpDz",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=9148139&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad366039/",
     "reviewSourceUrl": "https://www.trip.com/hotels/tokyo-hotel-detail-9148139/candeo-hotels-tokyo-roppongi/review.html",
@@ -1697,6 +1705,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.princehotels.com/shinagawa/guest-rooms/",
     "reviewNote": "시나가와 일정 중심으로 비교할 호텔",
     "tripHotelId": "994895",
+    "naverUrl": "https://naver.me/F7FcJaef",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=994895&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 12,
     "location": {
@@ -1777,6 +1786,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://richmondhotel.jp/tokyo-shiba/rooms/",
     "reviewNote": "시바·다이몬 일정 중심으로 비교할 호텔",
     "tripHotelId": "1837756",
+    "naverUrl": "https://naver.me/FKGWtGhG",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=1837756&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 11,
     "location": {
@@ -1860,6 +1870,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.princehotels.com/tokyo/room/superior-double-room-4-8f/",
     "reviewNote": "시바공원 일정 중심으로 비교할 호텔",
     "tripHotelId": "688271",
+    "naverUrl": "https://naver.me/G3vqjwIS",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688271&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 9,
     "location": {
@@ -1953,6 +1964,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.tokyuhotels.co.jp/en/shibuya-r/rooms/index.html",
     "reviewNote": "시부야 일정 중심으로 비교할 호텔 · 짐 펼칠 공간은 확인",
     "tripHotelId": "759797",
+    "naverUrl": "https://naver.me/x4l5gmFX",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=759797&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 10,
     "location": {
@@ -2037,6 +2049,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.tokyuhotels.co.jp/en/shibuyastream/room/index.html",
     "reviewNote": "시부야 이동과 식사가 편리한 곳 · 객실별 욕실 형태 확인",
     "tripHotelId": "22564082",
+    "naverUrl": "https://naver.me/5If8nCnX",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=22564082&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewSourceUrl": "https://www.trip.com/hotels/tokyo-hotel-detail-22564082/shibuya-stream-excel-hotel-tokyu/review.html",
     "reviewCheckedAt": "2026-10-13",
@@ -2215,6 +2228,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.tobuhotel.co.jp/shibuya/rooms/",
     "reviewNote": "시부야 일정 중심으로 비교할 호텔 · 짐 펼칠 공간은 확인",
     "tripHotelId": "686310",
+    "naverUrl": "https://naver.me/xG0J10Sa",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=686310&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 9,
     "location": {
@@ -2387,6 +2401,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.hvf.jp/shiodome/room/detail_124.html",
     "reviewNote": "시오도메 일정 중심으로 비교할 호텔",
     "tripHotelId": "737054",
+    "naverUrl": "https://naver.me/5zUMygMZ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=737054&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 12,
     "location": {
@@ -2470,6 +2485,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.hotelkaie.jp/datas/pamphlet/pdf/pamphlet.pdf",
     "reviewNote": "시오미 일정 중심으로 비교할 호텔",
     "tripHotelId": "49140310",
+    "naverUrl": "https://naver.me/xiLaR1pV",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=49140310&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 11,
     "location": {
@@ -2557,6 +2573,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.hankyu-hotel.com/en/hotel/dh/dhtokyo/accommodation/Moderate_Double",
     "reviewNote": "신바시 일정 중심으로 비교할 호텔",
     "tripHotelId": "688586",
+    "naverUrl": "https://naver.me/GArupZc8",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688586&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 8,
     "location": {
@@ -2812,6 +2829,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.princehotels.com/shinjuku/guest-rooms/standard-double-room/",
     "reviewNote": "신주쿠 일정 중심으로 비교할 호텔",
     "tripHotelId": "994923",
+    "naverUrl": "https://naver.me/FuNfHpwt",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=994923&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 12,
     "location": {
@@ -2925,6 +2943,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://gracery.com/shinjuku/page/godzilla/index.html",
     "reviewNote": "신주쿠 일정 중심으로 비교할 호텔",
     "tripHotelId": "1841600",
+    "naverUrl": "https://naver.me/x4l5gksX",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=1841600&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 8,
     "location": {
@@ -3013,6 +3032,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.sotetsu-hotels.com/sunroute/plazashinjuku/rooms/",
     "reviewNote": "신주쿠 일정 중심으로 비교할 호텔",
     "tripHotelId": "688313",
+    "naverUrl": "https://naver.me/5qLQVKXo",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688313&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 11,
     "location": {
@@ -3188,6 +3208,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.tobuhotel.co.jp/asakusa/rooms/",
     "reviewNote": "아사쿠사 일정 중심으로 비교할 호텔",
     "tripHotelId": "57099041",
+    "naverUrl": "https://naver.me/5Z1Q62Vj",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=57099041&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 9,
     "location": {
@@ -3267,6 +3288,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.tourist-hotel.com/akihabara/rooms/",
     "reviewNote": "아키하바라 일정 중심으로 비교할 호텔",
     "tripHotelId": "54252179",
+    "naverUrl": "https://naver.me/GgUbCgx1",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=54252179&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 6,
     "location": {
@@ -3336,6 +3358,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://dormy-hotels.com/dormyinn/hotels/akihabara/rooms/",
     "reviewNote": "대욕장과 방 크기를 함께 비교하기 좋은 후보 · 짐 펼칠 공간은 확인",
     "tripHotelId": "688177",
+    "naverUrl": "https://naver.me/F059yX5y",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688177&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad333285/",
     "popularityRank": 12,
@@ -4342,6 +4365,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.hankyu-hotel.com/en/hotel/remm/hibiya/accommodation/single",
     "reviewNote": "히비야 일정 중심으로 비교할 호텔",
     "tripHotelId": "1458596",
+    "naverUrl": "https://naver.me/FM9Nl3tT",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=1458596&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 13,
     "location": {

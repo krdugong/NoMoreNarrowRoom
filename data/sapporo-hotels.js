@@ -675,6 +675,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 8,
     "tripHotelId": "52762809",
+    "naverUrl": "https://naver.me/Gowd0iMQ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=52762809&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 일정 중심으로 비교할 호텔",
     "location": {
@@ -755,6 +756,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 PDF(2024년판) · 공식 스파 안내 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 9,
     "tripHotelId": "705159",
+    "naverUrl": "https://naver.me/GkITSwcu",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=705159&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 일정 중심으로 비교할 호텔",
     "location": {
@@ -862,6 +864,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 10,
     "tripHotelId": "31315741",
+    "naverUrl": "https://naver.me/xYNJ8Lvw",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=31315741&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "스스키노 일정 중심으로 비교할 호텔",
     "location": {
@@ -1155,6 +1158,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 13,
     "tripHotelId": "72005271",
+    "naverUrl": "https://naver.me/FyA4r6j4",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=72005271&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "다누키코지 일정 중심으로 비교할 호텔",
     "location": {
@@ -1310,6 +1314,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 15,
     "tripHotelId": "112955989",
+    "naverUrl": "https://naver.me/xLNyG1BE",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=112955989&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "더블 A 13㎡ · 더블 B와 트윈은 면적이 다름",
     "location": {

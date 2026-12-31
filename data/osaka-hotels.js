@@ -237,6 +237,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 3,
     "tripHotelId": "686335",
+    "naverUrl": "https://naver.me/FG3DCG15",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=686335&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "온천과 무료 야식 라면이 장점, 기본 더블은 15㎡ 미만",
     "location": {
@@ -351,6 +352,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 4,
     "tripHotelId": "18431746",
+    "naverUrl": "https://naver.me/GEdo1CyW",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=18431746&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "본관 옆 신관 · 전 객실 2인 정원이라 3인 이상은 본관으로",
     "location": {
@@ -760,6 +762,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 8,
     "tripHotelId": "117477710",
+    "naverUrl": "https://naver.me/x4l5xaHo",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=117477710&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "2024년 개업 고층 호텔 · 기본 객실 24㎡, 요도야바시역 도보 6분",
     "location": {
@@ -956,6 +959,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 10,
     "tripHotelId": "63326122",
+    "naverUrl": "https://naver.me/x4l5gP78",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=63326122&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "라운지 무료 커피·간식 · JR 오사카역 사쿠라바시구치 도보 5분",
     "location": {
@@ -1170,6 +1174,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 12,
     "tripHotelId": "83786770",
+    "naverUrl": "https://naver.me/xQJfD4Zg",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=83786770&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "기타하마역 도보 3분 · 2인 객실뿐이라 3인 이상 플랜 없음",
     "location": {
@@ -1386,6 +1391,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 공식 시설 안내 확인(2026-10-29)",
     "popularityRank": 14,
     "tripHotelId": "84903681",
+    "naverUrl": "https://naver.me/xpjZGyY8",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=84903681&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "신이마미야역 앞 · 기본 객실 29㎡로 넓고 USJ 무료 셔틀",
     "location": {

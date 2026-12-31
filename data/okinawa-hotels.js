@@ -789,6 +789,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 8,
     "tripHotelId": "2112698",
+    "naverUrl": "https://naver.me/5nhtUCy5",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=35725&hotelId=2112698&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "해변 바로 앞 · 투숙객 무료 주차 200대와 플리퍼스 패밀리룸",
     "location": {
@@ -1008,6 +1009,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 10,
     "tripHotelId": "19598723",
+    "naverUrl": "https://naver.me/xON3pZz8",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=35725&hotelId=19598723&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "세라가키 섬 전용 해변 · 셀프·발레 주차 선택",
     "location": {
@@ -1201,6 +1203,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 12,
     "tripHotelId": "2612287",
+    "naverUrl": "https://naver.me/FM9N8SML",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=92573&hotelId=2612287&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "국제거리 도보 3분 · 투숙객 무료 야외 수영장, 28㎡ 이상 트윈",
     "location": {
@@ -1292,6 +1295,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 13,
     "tripHotelId": "737038",
+    "naverUrl": "https://naver.me/xaTtcdRt",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=92573&hotelId=737038&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "국제거리 한복판 · 트리플·포 룸과 호텔 뒤 주차장 85대",
     "location": {
@@ -1400,6 +1404,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 14,
     "tripHotelId": "711312",
+    "naverUrl": "https://naver.me/FuNfH6wT",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=62278&hotelId=711312&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "북쪽 해변 앞 오키나와 최고층 호텔 · 인접 천연온천과 수영장",
     "location": {
@@ -1643,6 +1648,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 16,
     "tripHotelId": "49846896",
+    "naverUrl": "https://naver.me/xllHEYYp",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=92573&hotelId=49846896&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "미에바시역 도보 30초 · 루프톱 바와 4~10월 가든 수영장",
     "location": {
