@@ -540,7 +540,7 @@ function hotelPage(h, c, cityHotels) {
   const roomWords = [...new Set([h.roomType, h.roomType3Pax, h.roomType4Pax].filter(Boolean).flatMap(t => t.match(/세미더블|더블|트윈|트리플|화양실|패밀리|스위트|싱글|퀸|킹|4베드|포스/g) || []))];
   const roomWordText = roomWords.length ? roomWords.join('·') : '객실';
   const kw = `${h.name} 방 크기`;
-  // 새 도시에서 대욕장이 없거나 확인 못 한 호텔은 제목에 '대욕장'을 넣지 않는다.
+  // 새 도시에서 대욕장이 없거나 확인 못 한 호텔은 제목과 H1에 '대욕장'을 넣지 않는다.
   const title = `${h.name} ${roomWordText} 방 크기 ${sizeText(h)}${c.added && s !== 'yes' ? '' : ` · ${bathText(h)}`} | ${placeOf(c, h.area)} 호텔`;
   const desc = `${h.details && h.details.access && h.details.access.length ? `${accessText(h.details).split(' · ')[0]}. ` : ''}${h.name}의 2인 기본 객실은 ${baseRoom(h)}${sizeText(h)}입니다(${roomFeel(h.minRoom2Pax)}).${h.pax3 ? ` 3인은 ${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)}${h.pax4 ? `, 4인은 ${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}` : ''}.` : ''} ${s === 'yes' ? `대욕장: ${h.bathLabel}.` : `${bathText(h)}.`} ${placeOf(c, h.area)} 호텔 ${areaHotels.length}곳과 방 크기를 비교해 보세요.${h.aliases && h.aliases.length ? ` (${h.aliases.join(', ')}로도 검색)` : ''}`;
   // 머리 요약: 목록·표에 없는 비교만 짧게 적는다.
@@ -591,7 +591,7 @@ function hotelPage(h, c, cityHotels) {
   const hotelBar = `<div class="hotel-bar" hidden><span><b>${esc(h.name)}</b><small>${esc(sizeText(h))}</small></span>${tripLink(h, 'hotel-sticky')}</div>`;
   const body = `    ${crumbs(trail)}
     <article class="hotel-page">
-      <h1>${esc(h.name)} 방 크기 · ${esc(roomWordText)} · 대욕장</h1>
+      <h1>${esc(h.name)} 방 크기 · ${esc(roomWordText)}${c.added && s !== 'yes' ? '' : ' · 대욕장'}</h1>
       <div class="hotel-facts"><div><span>기본 객실</span><strong>${esc(sizeText(h))}</strong><small>${esc(roomFeel(h.minRoom2Pax))}</small></div><div><span>대욕장</span><strong class="bath-${s}">${s === 'yes' ? '♨ 있음' : s === 'no' ? '없음' : '확인 필요'}</strong><small>${esc(s === 'yes' ? h.bathLabel : '')}</small></div><div><span>${accessFact ? '가까운 역' : '지역'}</span><strong class="fact-place">${accessFact ? accessFact.split(/ (?=도보|직결)/).map(t => `<span>${esc(t)}</span>`).join(' ') : esc(h.area)}</strong><small>${esc(accessFact ? h.area : c.name)}</small></div></div>
       <div class="hotel-cta">${tripLink(h, 'hotel-top')}${naverLink(h)}${num(h.minRoom2Pax) ? `<a class="simulation-link" href="${BASE}/simulator.html?area=${h.minRoom2Pax}">방 크기 3D로 보기</a>` : ''}</div>
       <p class="hotel-text">${memo ? `<b>${esc(memo)}</b><br>` : ''}${esc(summaryText)}</p>

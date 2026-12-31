@@ -28,8 +28,8 @@ const landPath = Object.entries(OUTLINE).map(([k, poly]) => smooth(poly.map(([ln
 // added(새 소도시)는 지도에 점만 찍고 이름표를 지도 아래에 모은다. 지도 위에는 겹치지 않고 놓을 자리가 없다.
 // 이름표 자리: [점 기준 어느 쪽 끝을 맞출지, 점에서 떨어진 x, y(이름표 가운데)]
 const LABEL = {
-  sapporo: ['end', -9, 0], tokyo: ['start', 9, 10], nagoya: ['start', -6, -40], kyoto: ['end', 6, -29], osaka: ['start', -6, 27],
-  fukuoka: ['start', -30, -23], kumamoto: ['start', -30, 24], okinawa: ['mid', 0, 0],
+  sapporo: ['end', -9, 0], tokyo: ['start', 9, 10], nagoya: ['start', -6, -40], kyoto: ['end', 6, -32], osaka: ['start', -6, 24],
+  fukuoka: ['start', -30, -29], kumamoto: ['start', 12, 14], okinawa: ['mid', 0, 0],
 };
 const pct = (v, total) => (Math.round(v / total * 10000) / 100) + '%';
 
