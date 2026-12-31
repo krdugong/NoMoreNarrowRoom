@@ -10,7 +10,7 @@ const repo = cfg.basePath ? path.resolve(root, '..') : root;  // folder served a
 const BASE = cfg.basePath;                             // '' when the site is served at the domain root
 const ORIGIN = cfg.siteUrl;                            // e.g. https://nomorenarrowroom.com
 const abs = p => ORIGIN + p;
-const ASSET_V = '20261231map';
+const ASSET_V = '20261231fix';
 
 // geo: 홈 일본 지도에 찍을 점. 새 도시는 이 줄(geo)만 넣으면 지도에 나와요. label은 점 기준 'r'|'l'|'t'|'b' 또는 [anchor, dx, dy].
 const CITIES = [
@@ -237,8 +237,9 @@ const gaTag = () => cfg.googleAnalyticsId ? `<script async src="https://www.goog
 // Naver Analytics (wcslog.js), placed before </body> on every HTML page when seo-config.json has naverAnalyticsId.
 const naverTag = () => cfg.naverAnalyticsId ? `<script src="https://wcs.pstatic.net/wcslog.js"></script>
 <script>if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "${esc(cfg.naverAnalyticsId)}";if(window.wcs) {wcs_do();}</script>` : '';
+// GA4에는 누른 자리(trip_sub2)를 이벤트 이름으로 보낸다(예: trip_landing_list). 자동 링크 클릭은 주소가 100자에서 잘려 자리를 알 수 없다.
 // 자체 방문 통계(stats.nomorenarrowroom.com 워커, 소스는 _stats-worker/). 페이지 조회와 트립닷컴 예약 링크 클릭을 보낸다.
-const STATS_TAG = `<script>(function(){try{if(!/(^|\\.)nomorenarrowroom\\.com$/.test(location.hostname)||navigator.webdriver)return;var E='https://stats.nomorenarrowroom.com/c',s=function(o){var b=JSON.stringify(o);if(!(navigator.sendBeacon&&navigator.sendBeacon(E,b)))fetch(E,{method:'POST',body:b,keepalive:true,mode:'no-cors'})};s({p:location.pathname,r:document.referrer,q:location.search});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="trip.com"],a[data-track]');if(!a)return;var l=a.getAttribute('data-track')||(a.getAttribute('aria-label')||'').replace(/ 트립닷컴에서.*$/,'');if(!l){var c=a.closest('.rank-item,article');var h=c&&c.querySelector('h3,strong');l=h?h.textContent:((document.querySelector('h1')||{}).textContent||'').replace(/ 방 크기.*$/,'')}s({t:'click',p:location.pathname,l:l.trim()})},true)}catch(e){}})();</script>`;
+const STATS_TAG = `<script>(function(){try{if(!/(^|\\.)nomorenarrowroom\\.com$/.test(location.hostname)||navigator.webdriver)return;var E='https://stats.nomorenarrowroom.com/c',s=function(o){var b=JSON.stringify(o);if(!(navigator.sendBeacon&&navigator.sendBeacon(E,b)))fetch(E,{method:'POST',body:b,keepalive:true,mode:'no-cors'})};s({p:location.pathname,r:document.referrer,q:location.search});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="trip.com"],a[data-track]');if(!a)return;var l=a.getAttribute('data-track')||(a.getAttribute('aria-label')||'').replace(/ 트립닷컴에서.*$/,'');if(!l){var c=a.closest('.rank-item,article');var h=c&&c.querySelector('h3,strong');l=h?h.textContent:((document.querySelector('h1')||{}).textContent||'').replace(/ 방 크기.*$/,'')}l=l.trim();s({t:'click',p:location.pathname,l:l});var m=/[?&]trip_sub2=([a-z-]+)/.exec(a.href);if(m&&window.gtag)gtag('event','trip_'+m[1].replace(/-/g,'_'),{hotel_name:l})},true)}catch(e){}})();</script>`;
 // 모바일 앱처럼 보이는 하단 메뉴(자로자로닷컴과 같은 방식). 가운데 '3D 방' 버튼으로 짐 넣어보기 시뮬레이터를 강조한다.
 // 도시는 파일 경로로 정하고, 홈·시뮬레이터처럼 도시가 없는 페이지는 마지막으로 본 도시(localStorage)로 링크를 바꾼다.
 const TAB_ICONS = {
@@ -335,9 +336,13 @@ const faqLd = faqs => ({'@context': 'https://schema.org', '@type': 'FAQPage', ma
 const webPageLd = (name, desc, url, updated) => ({'@context': 'https://schema.org', '@type': 'WebPage', name, description: desc, url: abs(url), inLanguage: 'ko-KR', dateModified: updated, isPartOf: {'@type': 'WebSite', name: cfg.siteName, url: abs(BASE + '/')}});
 // 한국어 조사: 이름 끝 글자의 받침을 보고 은/는·이/가·을/를을 고른다(숫자·영문은 읽는 소리로 대강 판단).
 const hasBatchim = w => { const s = String(w).trim(); const ch = s[s.length - 1] || ''; const c = ch.charCodeAt(0); if (c >= 0xAC00 && c <= 0xD7A3) return (c - 0xAC00) % 28 !== 0; if (/[0-9]/.test(ch)) return /[013678]/.test(ch); if (/[a-z]/i.test(ch)) return /[lmnr]/i.test(ch); return false; };
+// 객실 이름을 따로 모르는 호텔(roomType이 '2인 기본 객실')은 같은 말이 겹치지 않게 이름을 뺀다.
+const baseRoom = h => h.roomType === '2인 기본 객실' ? '' : `${h.roomType} `;
 const jo = (w, a, b) => `${w}${hasBatchim(w) ? a : b}`;
 // 조건 랜딩 버튼: 네이버 노출 회복을 보는 동안(12/31·1/7 확인) 글과 태그를 개편 전 그대로 둔다. 주소에 trip_sub2만 붙인다.
 const landingLink = h => h.tripUrl ? `<a class="booking-link" href="${esc(`${h.tripUrl}&trip_sub2=landing-list`)}" data-track="${esc(h.name)}" target="_blank" rel="sponsored noopener">트립닷컴에서 가격 보기 <span aria-hidden="true">↗</span></a>` : '';
+// 후기 링크에도 가격 버튼과 같은 제휴 값을 붙여요(# 앞에 넣어야 해서 URL로 다뤄요).
+const reviewUrl = h => { const u = new URL(h.reviewSourceUrl); if (h.tripUrl) { const t = new URL(h.tripUrl).searchParams; for (const k of ['Allianceid', 'SID', 'trip_sub1', 'trip_sub3']) if (t.has(k)) u.searchParams.set(k, t.get(k)); u.searchParams.set('trip_sub2', 'review'); } return u.href; };
 const tripLink = (h, slot, text = '가격 보기') => h.tripUrl ? `<a class="booking-link" href="${esc(`${h.tripUrl}&trip_sub2=${slot}`)}" data-track="${esc(h.name)}" aria-label="${esc(h.name)} 트립닷컴에서 가격 보기 · 새 탭" target="_blank" rel="sponsored nofollow noopener">${text}</a>` : '';
 
 // 네이버 정책이 한 페이지에 같은 상품 링크를 거듭 싣는 것을 막아, 호텔마다 한 페이지에 한 번만 넣는다(호텔 상단·도시 목록).
@@ -523,14 +528,14 @@ function hotelPage(h, c, cityHotels) {
   const roomWordText = roomWords.length ? roomWords.join('·') : '객실';
   const kw = `${h.name} 방 크기`;
   const title = `${h.name} ${roomWordText} 방 크기 ${sizeText(h)} · ${bathText(h)} | ${placeOf(c, h.area)} 호텔`;
-  const desc = `${h.details && h.details.access && h.details.access.length ? `${accessText(h.details).split(' · ')[0]}. ` : ''}${h.name}의 2인 기본 객실은 ${h.roomType} ${sizeText(h)}입니다(${roomFeel(h.minRoom2Pax)}).${h.pax3 ? ` 3인은 ${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)}${h.pax4 ? `, 4인은 ${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}` : ''}.` : ''} ${s === 'yes' ? `대욕장: ${h.bathLabel}.` : `${bathText(h)}.`} ${placeOf(c, h.area)} 호텔 ${areaHotels.length}곳과 방 크기를 비교해 보세요.${h.aliases && h.aliases.length ? ` (${h.aliases.join(', ')}로도 검색)` : ''}`;
+  const desc = `${h.details && h.details.access && h.details.access.length ? `${accessText(h.details).split(' · ')[0]}. ` : ''}${h.name}의 2인 기본 객실은 ${baseRoom(h)}${sizeText(h)}입니다(${roomFeel(h.minRoom2Pax)}).${h.pax3 ? ` 3인은 ${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)}${h.pax4 ? `, 4인은 ${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}` : ''}.` : ''} ${s === 'yes' ? `대욕장: ${h.bathLabel}.` : `${bathText(h)}.`} ${placeOf(c, h.area)} 호텔 ${areaHotels.length}곳과 방 크기를 비교해 보세요.${h.aliases && h.aliases.length ? ` (${h.aliases.join(', ')}로도 검색)` : ''}`;
   // 머리 요약: 목록·표에 없는 비교만 짧게 적는다.
   const summary = [];
   if (num(h.minRoom2Pax)) {
     const gap = med == null ? 0 : Math.round((h.minRoom2Pax - med) * 10) / 10;
     const cityPart = med == null ? '' : gap === 0 ? `${c.name} 호텔 중앙값과 같` : Math.abs(gap) < 0.5 ? `${c.name} 호텔 중앙값(${med}㎡)과 비슷하` : `${c.name} 호텔 중앙값(${med}㎡)보다 ${Math.abs(gap)}㎡ ${gap > 0 ? '넓' : '좁'}`;
     const areaPart = areaHotels.length > 1 && areaRank ? `${h.area} ${areaHotels.length}곳 중 ${areaRank}번째로 넓어요` : '';
-    summary.push(`2인 기본 객실은 ${h.roomType} ${sizeText(h)}예요.`);
+    summary.push(`2인 기본 객실은 ${baseRoom(h)}${sizeText(h)}예요.`);
     if (cityPart || areaPart) summary.push(`${cityPart ? cityPart + (areaPart ? '고, ' : gap > 0 ? '어요' : '아요') : ''}${areaPart}.`.replace('비슷하어요', '비슷해요').replace('비슷하아요', '비슷해요'));
   } else summary.push('기본 객실 면적은 아직 공식 자료로 확인 중이에요.');
   const paxLine = n => `${n}인은 ${paxRoom(h, n) || `${n}인 객실`}${num(paxSize(h, n)) ? ` ${paxSize(h, n)}㎡` : ''}`;
@@ -544,12 +549,12 @@ function hotelPage(h, c, cityHotels) {
   const similar = cityHotels.filter(x => x !== h && num(x.minRoom2Pax) && num(h.minRoom2Pax) && Math.abs(x.minRoom2Pax - h.minRoom2Pax) <= 2.5).sort(byRoom).slice(0, 6);
   const neighbours = areaHotels.filter(x => x !== h).sort(byRoom).slice(0, 6);
   const faqs = [
-    {q: `${h.name} 방 크기는 몇 ㎡인가요?`, a: num(h.minRoom2Pax) ? `2인 기본 객실(${h.roomType}) 기준 ${h.minRoom2Pax}㎡입니다. 상위 객실은 더 넓을 수 있습니다.` : '기본 객실 면적은 확인 중입니다.'},
+    {q: `${h.name} 방 크기는 몇 ㎡인가요?`, a: num(h.minRoom2Pax) ? `2인 기본 객실${baseRoom(h) ? `(${h.roomType})` : ''} 기준 ${h.minRoom2Pax}㎡입니다. 상위 객실은 더 넓을 수 있습니다.` : '기본 객실 면적은 확인 중입니다.'},
     {q: `${h.name}에 대욕장이 있나요?`, a: s === 'yes' ? `네, 있습니다(${h.bathLabel}).` : s === 'no' ? '대욕장은 없습니다.' : '대욕장 여부는 확인 중입니다.'},
     s === 'yes' && h.bathFeatures && {q: `${h.name} 대욕장에 온천이나 노천탕, 사우나가 있나요?`, a: `${featureText(h)}입니다.`},
     {q: `${jo(h.name, '은', '는')} 어느 지역에 있나요?`, a: `${placeOf(c, h.area)} 지역에 있습니다. 같은 지역 호텔 ${areaHotels.length}곳과 비교할 수 있습니다.${nearOf(c, h.area) ? ` ${nearOf(c, h.area).tax}` : ''}`},
     (h.pax3 !== undefined || h.pax4 !== undefined) && {q: `${h.name}에 3명이나 4명이 한 방에 묵을 수 있나요?`, a: `${paxText(h, 3)}, ${paxText(h, 4)}입니다. ${h.pax3 || h.pax4 ? '침대 구성과 인원별 요금은 예약 화면에서 확인하세요.' : '2인 객실 2개로 나누어 예약하는 것이 일반적입니다.'}`},
-    {q: `${h.name} 객실 유형은 어떤 차이가 있나요?`, a: `2인 기본 객실은 ${h.roomType} ${sizeText(h)}입니다.${h.pax3 ? ` 3인은 ${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)},` : ' 3인 플랜은 없고,'}${h.pax4 ? ` 4인은 ${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}입니다.` : ' 4인 플랜은 없습니다.'} 상위 객실은 더 넓고, 요금 차이와 침대 구성은 예약 화면에서 확인하세요.`},
+    {q: `${h.name} 객실 유형은 어떤 차이가 있나요?`, a: `2인 기본 객실은 ${baseRoom(h)}${sizeText(h)}입니다.${h.pax3 ? ` 3인은 ${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)},` : ' 3인 플랜은 없고,'}${h.pax4 ? ` 4인은 ${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}입니다.` : ' 4인 플랜은 없습니다.'} 상위 객실은 더 넓고, 요금 차이와 침대 구성은 예약 화면에서 확인하세요.`},
     h.details && h.details.access && h.details.access.length && {q: byCar(h.details) ? `${jo(h.name, '은', '는')} 공항에서 얼마나 걸리나요?` : `${h.name}에서 가장 가까운 역은 어디인가요?`, a: `${accessText(h.details)}입니다.${h.details.conbini ? ' 도보 5분 안에 편의점도 있습니다.' : ''}`},
     h.details && h.details.parking !== undefined && {q: `${h.name} 주차장이 있나요? 주차비는 얼마인가요?`, a: parkObj(h) ? (parkObj(h).available === false ? `호텔 전용 주차장은 없습니다.${parkObj(h).note ? ` ${parkObj(h).note}.` : ' 렌터카라면 주변 유료 주차장을 이용해야 합니다.'}` : `있습니다. ${parkLong(parkObj(h))}입니다. 요금과 대수는 바뀔 수 있으니 예약 전에 호텔 안내를 확인하세요.`.replace('..', '.')) : (h.details.parking ? '주차장이 있습니다. 요금과 이용 조건은 호텔에 확인하세요.' : '호텔 전용 주차장은 없습니다.')},
     h.details && h.details.amenities && h.details.amenities.yes.length && {q: `${h.name}에 잠옷이나 칫솔 같은 비품이 있나요?`, a: `객실 비품으로 ${jo(h.details.amenities.yes.slice(0, 8).join(', ') + (h.details.amenities.yes.length > 8 ? ' 등' : ''), '이', '가')} 있습니다.${h.details.amenities.no.length ? ` ${jo(h.details.amenities.no.join(', '), '은', '는')} 없습니다.` : ''}`},
@@ -590,7 +595,7 @@ function hotelPage(h, c, cityHotels) {
       ${dx.am || ''}
       <h2>확인한 정보</h2>
       <dl class="fact-table">${h.community ? `<div><dt>후기 언급</dt><dd>${h.community.mentions}건 · ${esc(c.name)} ${esc(comScope(h))} 중 ${h.community.rank}위 (${esc(comWhen(h))}, ${esc(h.community.checkedAt)} 집계)${esc(comSummary(h))}</dd></div>` : ''}${h.aliases && h.aliases.length ? `<div><dt>다른 표기</dt><dd>${esc(h.aliases.join(', '))}</dd></div>` : ''}<div><dt>확인 근거</dt><dd>${esc(h.verification)}</dd></div><div><dt>정보 확인일</dt><dd>${esc(h.verifiedAt)}</dd></div></dl>
-      ${h.reviewSourceUrl ? `<p class="sources"><a href="${esc(h.reviewSourceUrl)}" target="_blank" rel="noopener">트립닷컴 후기 ↗</a></p>` : ''}
+      ${h.reviewSourceUrl ? `<p class="sources"><a href="${esc(reviewUrl(h))}" data-track="${esc(h.name)} (후기)" target="_blank" rel="sponsored nofollow noopener">트립닷컴 후기 ↗</a></p>` : ''}
     </article>
     ${dx.nearHtml || ''}
     ${relatedHtml}
@@ -610,7 +615,7 @@ function replaceBetween(html, start, end, content, fallback) {
 function prerenderList(c, hotels, html) {
   const results = {innerHTML: ''}, count = {textContent: ''};
   const renderer = fs.readFileSync(path.join(root, 'assets/site.js'), 'utf8');
-  const ctx = vm.createContext({window: {NMNR_HOTELS: hotels}, document: {querySelector: s => s === '#results' ? results : s === '#count' ? count : null, dispatchEvent() {}}, Event: class {}});
+  const ctx = vm.createContext({window: {NMNR_HOTELS: hotels}, document: {querySelector: s => s === '#results' ? results : s === '#count' ? count : null, dispatchEvent() {}}, Event: class {}, URL});
   vm.runInContext(renderer.slice(0, renderer.indexOf('function sync()')) + '\nrender();', ctx);
   html = replaceBetween(html, '<!-- hotel-list:start -->', '<!-- hotel-list:end -->', results.innerHTML, (h, block) => h.replace('<div id="results"></div>', `<div id="results">${block}</div>`));
   html = html.replace(/(<p id="count"[^>]*>)[^<]*(<\/p>)/, '$1' + count.textContent + '$2');

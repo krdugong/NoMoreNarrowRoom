@@ -218,4 +218,12 @@
   wideScreen.addEventListener('change', () => { if (wideScreen.matches) { if (isOpen()) back(); load(); } });
   // 목록을 지나 아래 글을 읽을 때는 '지도 보기' 단추를 감춰요.
   new IntersectionObserver(entries => { openButton.classList.toggle('away', !entries[entries.length - 1].isIntersecting); }).observe(document.querySelector('.split'));
+  // 목록을 내리는 동안에는 가격 버튼을 가리지 않게 감추고, 조금이라도 올리면 다시 보여요.
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (isOpen() || Math.abs(y - lastY) < 6) return;
+    openButton.classList.toggle('down', y > lastY && y > 80);
+    lastY = y;
+  }, {passive: true});
 })();

@@ -15,9 +15,9 @@
 .with-map .toolbar{padding-top:16px}
 .with-map .hotel.sel{box-shadow:inset 3px 0 var(--ink);padding-left:12px}
 
-.map-open{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));z-index:55;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);box-shadow:0 3px 12px #0005;color:#fff;font-size:16px;font-weight:700;transform:translateX(-50%)}
-.map-open svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
-.map-open.away{visibility:hidden}
+.map-open{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));z-index:55;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--ink);box-shadow:0 2px 8px #0004;color:#fff;font-size:14px;font-weight:700;transform:translateX(-50%);transition:opacity .2s,visibility .2s}
+.map-open svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.map-open.away,.map-open.down{opacity:0;visibility:hidden}
 .map-panel{display:none;flex-direction:column;background:#fff}
 .map-panel.open{position:fixed;inset:0;z-index:80;display:flex}
 .map-on,.map-on body{overflow:hidden}
