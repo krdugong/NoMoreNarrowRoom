@@ -198,7 +198,15 @@ const paxSize = (h, n) => n === 3 ? h.minRoom3Pax : n === 4 ? h.minRoom4Pax : h.
 const paxRoom = (h, n) => n === 3 ? h.roomType3Pax : n === 4 ? h.roomType4Pax : h.roomType;
 const paxSizeText = (h, n) => num(paxSize(h, n)) ? `${paxSize(h, n)}㎡` : '면적 확인 중';
 const byPax = n => (a, b) => (num(paxSize(b, n)) ? paxSize(b, n) : -1) - (num(paxSize(a, n)) ? paxSize(a, n) : -1) || a.name.localeCompare(b.name, 'ko');
-const paxText = (h, n) => h[`pax${n}`] === undefined ? `${n}인 객실 확인 중` : h[`pax${n}`] ? `${n}인은 ${paxRoom(h, n) || `${n}인 객실`}${num(paxSize(h, n)) ? ` ${paxSize(h, n)}㎡` : ''}` : `${n}인 플랜은 없음`;
+// pax3·pax4: true는 가능, false만 '없음', null·undefined는 확인 중이다.
+const paxText = (h, n) => h[`pax${n}`] === true ? `${n}인은 ${paxRoom(h, n) || `${n}인 객실`}${num(paxSize(h, n)) ? ` ${paxSize(h, n)}㎡` : ''}` : h[`pax${n}`] === false ? `${n}인 플랜은 없음` : `${n}인 객실은 확인 중`;
+const paxAnswer = h => h.pax3 == null && h.pax4 == null ? '3인·4인 객실은 확인 중입니다. 예약 화면에 인원수를 넣어 객실이 나오는지 확인하세요.' : `${paxText(h, 3)}, ${paxText(h, 4)}입니다. ${h.pax3 || h.pax4 ? '침대 구성과 인원별 요금은 예약 화면에서 확인하세요.' : h.pax3 === false && h.pax4 === false ? '2인 객실 2개로 나누어 예약하는 것이 일반적입니다.' : '확인 중인 인원은 예약 화면에 인원수를 넣어 객실이 나오는지 확인하세요.'}`;
+const paxDiff = h => {
+  if (h.pax3 == null && h.pax4 == null) return ' 3인·4인 객실은 확인 중입니다.';
+  const three = h.pax3 ? ` 3인은 ${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)},` : h.pax3 === false ? ' 3인 플랜은 없고,' : ' 3인 객실은 확인 중이고,';
+  const four = h.pax4 ? ` 4인은 ${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}입니다.` : h.pax4 === false ? ' 4인 플랜은 없습니다.' : ' 4인 객실은 확인 중입니다.';
+  return three + four;
+};
 const featureText = h => h.bathFeatures ? ['onsen', 'rotenburo', 'sauna'].map(k => `${FEATURES[k].ko} ${h.bathFeatures[k] ? '있음' : '없음'}`).join(' · ') : '';
 const areaUrl = (c, area) => `${BASE}/${c.slug}/${c.areas[area]}/`;
 const hotelSlug = h => h.citySlug === 'fukuoka' ? `fukuoka-${h.id}` : String(h.id).replace(/_/g, '-');
@@ -567,8 +575,8 @@ function hotelPage(h, c, cityHotels) {
     {q: `${h.name}에 대욕장이 있나요?`, a: s === 'yes' ? `네, 있습니다(${h.bathLabel}).` : s === 'no' ? '대욕장은 없습니다.' : '대욕장 여부는 확인 중입니다.'},
     s === 'yes' && h.bathFeatures && {q: `${h.name} 대욕장에 온천이나 노천탕, 사우나가 있나요?`, a: `${featureText(h)}입니다.`},
     {q: `${jo(h.name, '은', '는')} 어느 지역에 있나요?`, a: `${placeOf(c, h.area)} 지역에 있습니다. 같은 지역 호텔 ${areaHotels.length}곳과 비교할 수 있습니다.${nearOf(c, h.area) ? ` ${nearOf(c, h.area).tax}` : ''}`},
-    (h.pax3 !== undefined || h.pax4 !== undefined) && {q: `${h.name}에 3명이나 4명이 한 방에 묵을 수 있나요?`, a: `${paxText(h, 3)}, ${paxText(h, 4)}입니다. ${h.pax3 || h.pax4 ? '침대 구성과 인원별 요금은 예약 화면에서 확인하세요.' : '2인 객실 2개로 나누어 예약하는 것이 일반적입니다.'}`},
-    {q: `${h.name} 객실 유형은 어떤 차이가 있나요?`, a: `2인 기본 객실은 ${baseRoom(h)}${sizeText(h)}입니다.${h.pax3 ? ` 3인은 ${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)},` : ' 3인 플랜은 없고,'}${h.pax4 ? ` 4인은 ${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}입니다.` : ' 4인 플랜은 없습니다.'} 상위 객실은 더 넓고, 요금 차이와 침대 구성은 예약 화면에서 확인하세요.`},
+    (h.pax3 !== undefined || h.pax4 !== undefined) && {q: `${h.name}에 3명이나 4명이 한 방에 묵을 수 있나요?`, a: paxAnswer(h)},
+    {q: `${h.name} 객실 유형은 어떤 차이가 있나요?`, a: `2인 기본 객실은 ${baseRoom(h)}${sizeText(h)}입니다.${paxDiff(h)} 상위 객실은 더 넓고, 요금 차이와 침대 구성은 예약 화면에서 확인하세요.`},
     h.details && h.details.access && h.details.access.length && {q: byCar(h.details) ? `${jo(h.name, '은', '는')} 공항에서 얼마나 걸리나요?` : `${h.name}에서 가장 가까운 역은 어디인가요?`, a: `${accessText(h.details)}입니다.${h.details.conbini ? ' 도보 5분 안에 편의점도 있습니다.' : ''}`},
     h.details && h.details.parking !== undefined && {q: `${h.name} 주차장이 있나요? 주차비는 얼마인가요?`, a: parkObj(h) ? (parkObj(h).available === false ? `호텔 전용 주차장은 없습니다.${parkObj(h).note ? ` ${parkObj(h).note}.` : ' 렌터카라면 주변 유료 주차장을 이용해야 합니다.'}` : `있습니다. ${parkLong(parkObj(h))}입니다. 요금과 대수는 바뀔 수 있으니 예약 전에 호텔 안내를 확인하세요.`.replace('..', '.')) : (h.details.parking ? '주차장이 있습니다. 요금과 이용 조건은 호텔에 확인하세요.' : '호텔 전용 주차장은 없습니다.')},
     h.details && h.details.amenities && h.details.amenities.yes.length && {q: `${h.name}에 잠옷이나 칫솔 같은 비품이 있나요?`, a: `객실 비품으로 ${jo(h.details.amenities.yes.slice(0, 8).join(', ') + (h.details.amenities.yes.length > 8 ? ' 등' : ''), '이', '가')} 있습니다.${h.details.amenities.no.length ? ` ${jo(h.details.amenities.no.join(', '), '은', '는')} 없습니다.` : ''}`},
