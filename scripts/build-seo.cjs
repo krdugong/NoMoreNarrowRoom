@@ -10,7 +10,7 @@ const repo = cfg.basePath ? path.resolve(root, '..') : root;  // folder served a
 const BASE = cfg.basePath;                             // '' when the site is served at the domain root
 const ORIGIN = cfg.siteUrl;                            // e.g. https://nomorenarrowroom.com
 const abs = p => ORIGIN + p;
-const ASSET_V = '20270101city2';
+const ASSET_V = '20270101city3';
 
 // geo: 홈 일본 지도에 찍을 점. 새 도시는 이 줄(geo)만 넣으면 지도에 나와요. label은 점 기준 'r'|'l'|'t'|'b' 또는 [anchor, dx, dy].
 const CITIES = [
@@ -34,6 +34,8 @@ const CITIES = [
     areas: {'벳푸역': 'beppu-station', '기타하마': 'kitahama', '간카이지·고지대': 'kankaiji', '칸나와·북부': 'kannawa'}},
   {slug: 'matsuyama', name: '마쓰야마', en: 'MATSUYAMA', file: 'matsuyama.html', added: true, geo: {lat: 33.84, lng: 132.77, label: 'r'}, data: 'data/matsuyama-hotels.js',
     areas: {'오카이도': 'okaido', '마쓰야마역·마쓰야마시역': 'matsuyama-station', '도고온천': 'dogo-onsen'}},
+  {slug: 'kagoshima', name: '가고시마', en: 'KAGOSHIMA', file: 'kagoshima.html', added: true, geo: {lat: 31.59, lng: 130.55, label: 'r'}, data: 'data/kagoshima-hotels.js',
+    areas: {'가고시마추오역': 'chuo-station', '텐몬칸': 'tenmonkan', '시로야마': 'shiroyama', '요지로·고라이': 'yojiro-korai'}},
 ];
 // 렌터카로 다니는 도시만 같은 운영자의 렌트카 정보 사이트(로드트립위키) 해당 지역 글로 한 번 연결한다.
 // 링크 문구는 도시마다 다르게 두고, 호텔 상세 페이지에는 넣지 않는다(도시 페이지·무료 주차 페이지만).
@@ -44,6 +46,7 @@ const DRIVE = {
   fukuoka: {url: `${RW}/kyushu/`, city: '후쿠오카에서 차를 빌려 유후인·벳푸 등 규슈를 돌 계획이면 로드트립위키의 ', anchor: '후쿠오카·규슈 렌트카 정리'},
   kumamoto: {url: `${RW}/kyushu/`, city: '구마모토에서 아소 쪽까지 차로 다닐 계획이면 로드트립위키의 ', anchor: '규슈 렌트카 비용과 주의사항'},
   beppu: {url: `${RW}/kyushu/`, city: '벳푸에서 유후인·아소까지 렌터카로 둘러보려면 로드트립위키의 ', anchor: '규슈 렌트카 여행 정보'},
+  kagoshima: {url: `${RW}/kagoshima/`, city: '가고시마에서 사쿠라지마·이부스키 쪽을 차로 다녀올 생각이라면 로드트립위키의 ', anchor: '가고시마 렌트카 정리'},
 };
 const driveHtml = (c, kind) => { const d = DRIVE[c.slug]; if (!d) return ''; const lead = kind === 'parking' ? d.parking : d.city; if (!lead) return ''; return `<p class="drive-link">${esc(lead)}<a href="${d.url}">${esc(kind === 'parking' ? d.parkingAnchor : d.anchor)}</a>${kind === 'parking' ? '에 따로 정리해 두었습니다.' : `${hasBatchim(d.anchor) ? '을' : '를'} 참고하세요.`}</p>`; };
 const AREA_NOTES = {
@@ -121,6 +124,7 @@ const familyUrl = c => `${BASE}/${c.slug}/family/`;
 const parkingUrl = c => `${BASE}/${c.slug}/free-parking/`;   // 주차 정보(details.parking 객체)가 있는 도시만 생긴다
 // FAQ 재료: 검색창 자동완성·관련 질문(대욕장 이용방법·옷·문신·준비물·아기, 3인/4인, 숙박세, 객실 유형 차이)에 맞춘 공통 답변.
 const TAX = {
+  kagoshima: '가고시마시에는 현재 숙박세가 없지만, 2027년 4월 1일 숙박분부터 1인 1박 200엔이 부과될 예정입니다. 그전에 예약했더라도 4월 1일 이후 숙박에는 적용됩니다(2026년 12월 기준, 예약 화면의 세금 안내도 확인하세요).',
   matsuyama: '마쓰야마에는 현재 숙박세가 없으며, 확정 발표된 도입 일정도 확인되지 않았습니다(2026년 12월 기준, 예약 화면의 세금 안내도 확인하세요).',
   beppu: '벳푸에는 현재 숙박세가 없지만, 2027년 6월 1일 숙박분부터 오이타현 숙박세가 1인 1박 요금(세금 제외)에 따라 100~2,000엔 부과될 예정입니다. 온천 입욕세(입탕세)는 별도이며, 1인 1일 요금이 6,001~50,000엔이면 250엔입니다(2026년 12월 기준, 예약 화면의 세금 안내도 확인하세요).',
   fukuoka: '후쿠오카시 숙박세는 1인 1박 200엔(숙박 요금이 2만 엔 이상이면 500엔)입니다. 예약 요금에 포함되지 않은 경우 체크인 때 호텔에서 따로 냅니다(2026년 10월 기준).',
