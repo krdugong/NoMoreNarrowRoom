@@ -10,7 +10,7 @@ const repo = cfg.basePath ? path.resolve(root, '..') : root;  // folder served a
 const BASE = cfg.basePath;                             // '' when the site is served at the domain root
 const ORIGIN = cfg.siteUrl;                            // e.g. https://nomorenarrowroom.com
 const abs = p => ORIGIN + p;
-const ASSET_V = '20261231fix';
+const ASSET_V = '20270101city';
 
 // geo: 홈 일본 지도에 찍을 점. 새 도시는 이 줄(geo)만 넣으면 지도에 나와요. label은 점 기준 'r'|'l'|'t'|'b' 또는 [anchor, dx, dy].
 const CITIES = [
@@ -30,6 +30,8 @@ const CITIES = [
     areas: {'국제거리': 'kokusai-dori', '아사히바시·도마리': 'asahibashi', '오모로마치': 'omoromachi', '차탄': 'chatan', '온나': 'onna'}},
   {slug: 'kumamoto', name: '구마모토', en: 'KUMAMOTO', file: 'kumamoto.html', geo: {lat: 32.55, lng: 130.78, label: 'r'}, data: 'data/kumamoto-hotels.js',
     areas: {'구마모토역': 'kumamoto-station', '사쿠라마치': 'sakuramachi', '시모토리': 'shimotori', '스이도초': 'suidocho'}},
+  {slug: 'beppu', name: '벳푸', en: 'BEPPU', file: 'beppu.html', added: true, geo: {lat: 33.28, lng: 131.5, label: 'r'}, data: 'data/beppu-hotels.js',
+    areas: {'벳푸역': 'beppu-station', '기타하마': 'kitahama', '간카이지·고지대': 'kankaiji', '칸나와·북부': 'kannawa'}},
 ];
 // 렌터카로 다니는 도시만 같은 운영자의 렌트카 정보 사이트(로드트립위키) 해당 지역 글로 한 번 연결한다.
 // 링크 문구는 도시마다 다르게 두고, 호텔 상세 페이지에는 넣지 않는다(도시 페이지·무료 주차 페이지만).
@@ -39,6 +41,7 @@ const DRIVE = {
   sapporo: {url: `${RW}/hokkaido/`, city: '삿포로에서 오타루·비에이·후라노까지 차로 돌 계획이면 로드트립위키의 ', anchor: '홋카이도 렌트카 비용과 겨울 운전 주의사항'},
   fukuoka: {url: `${RW}/kyushu/`, city: '후쿠오카에서 차를 빌려 유후인·벳푸 등 규슈를 돌 계획이면 로드트립위키의 ', anchor: '후쿠오카·규슈 렌트카 정리'},
   kumamoto: {url: `${RW}/kyushu/`, city: '구마모토에서 아소 쪽까지 차로 다닐 계획이면 로드트립위키의 ', anchor: '규슈 렌트카 비용과 주의사항'},
+  beppu: {url: `${RW}/kyushu/`, city: '벳푸에서 유후인·아소까지 렌터카로 둘러보려면 로드트립위키의 ', anchor: '규슈 렌트카 여행 정보'},
 };
 const driveHtml = (c, kind) => { const d = DRIVE[c.slug]; if (!d) return ''; const lead = kind === 'parking' ? d.parking : d.city; if (!lead) return ''; return `<p class="drive-link">${esc(lead)}<a href="${d.url}">${esc(kind === 'parking' ? d.parkingAnchor : d.anchor)}</a>${kind === 'parking' ? '에 따로 정리해 두었습니다.' : `${hasBatchim(d.anchor) ? '을' : '를'} 참고하세요.`}</p>`; };
 const AREA_NOTES = {
@@ -116,6 +119,7 @@ const familyUrl = c => `${BASE}/${c.slug}/family/`;
 const parkingUrl = c => `${BASE}/${c.slug}/free-parking/`;   // 주차 정보(details.parking 객체)가 있는 도시만 생긴다
 // FAQ 재료: 검색창 자동완성·관련 질문(대욕장 이용방법·옷·문신·준비물·아기, 3인/4인, 숙박세, 객실 유형 차이)에 맞춘 공통 답변.
 const TAX = {
+  beppu: '벳푸에는 현재 숙박세가 없지만, 2027년 6월 1일 숙박분부터 오이타현 숙박세가 1인 1박 요금(세금 제외)에 따라 100~2,000엔 부과될 예정입니다. 온천 입욕세(입탕세)는 별도이며, 1인 1일 요금이 6,001~50,000엔이면 250엔입니다(2026년 12월 기준, 예약 화면의 세금 안내도 확인하세요).',
   fukuoka: '후쿠오카시 숙박세는 1인 1박 200엔(숙박 요금이 2만 엔 이상이면 500엔)입니다. 예약 요금에 포함되지 않은 경우 체크인 때 호텔에서 따로 냅니다(2026년 10월 기준).',
   tokyo: '도쿄도 숙박세는 1인 1박 요금이 1만 엔 이상 1만 5천 엔 미만이면 100엔, 1만 5천 엔 이상이면 200엔이고 1만 엔 미만은 없습니다(2026년 10월 기준, 인상이 논의되고 있으니 예약 화면의 세금 안내도 확인하세요). 요코하마 지역 호텔은 가나가와현이라 이 숙박세가 적용되지 않습니다.',
   sapporo: '삿포로는 2026년부터 홋카이도 숙박세와 삿포로시 숙박세가 함께 붙어 1인 1박 수백 엔 수준이며, 금액은 숙박 요금 구간에 따라 다릅니다. 정확한 금액은 예약 화면의 세금 안내에서 확인하세요.',
@@ -529,7 +533,8 @@ function hotelPage(h, c, cityHotels) {
   const roomWords = [...new Set([h.roomType, h.roomType3Pax, h.roomType4Pax].filter(Boolean).flatMap(t => t.match(/세미더블|더블|트윈|트리플|화양실|패밀리|스위트|싱글|퀸|킹|4베드|포스/g) || []))];
   const roomWordText = roomWords.length ? roomWords.join('·') : '객실';
   const kw = `${h.name} 방 크기`;
-  const title = `${h.name} ${roomWordText} 방 크기 ${sizeText(h)} · ${bathText(h)} | ${placeOf(c, h.area)} 호텔`;
+  // 새 도시에서 대욕장이 없거나 확인 못 한 호텔은 제목에 '대욕장'을 넣지 않는다.
+  const title = `${h.name} ${roomWordText} 방 크기 ${sizeText(h)}${c.added && s !== 'yes' ? '' : ` · ${bathText(h)}`} | ${placeOf(c, h.area)} 호텔`;
   const desc = `${h.details && h.details.access && h.details.access.length ? `${accessText(h.details).split(' · ')[0]}. ` : ''}${h.name}의 2인 기본 객실은 ${baseRoom(h)}${sizeText(h)}입니다(${roomFeel(h.minRoom2Pax)}).${h.pax3 ? ` 3인은 ${paxRoom(h, 3) || '3인 객실'} ${paxSizeText(h, 3)}${h.pax4 ? `, 4인은 ${paxRoom(h, 4) || '4인 객실'} ${paxSizeText(h, 4)}` : ''}.` : ''} ${s === 'yes' ? `대욕장: ${h.bathLabel}.` : `${bathText(h)}.`} ${placeOf(c, h.area)} 호텔 ${areaHotels.length}곳과 방 크기를 비교해 보세요.${h.aliases && h.aliases.length ? ` (${h.aliases.join(', ')}로도 검색)` : ''}`;
   // 머리 요약: 목록·표에 없는 비교만 짧게 적는다.
   const summary = [];
@@ -677,9 +682,11 @@ function cityPage(c, hotels) {
 // 객실·침대 용어 페이지: '더블베드 사이즈', '대욕장 뜻', '엑스트라 베드 뜻' 같은 검색에 답하는 한 페이지.
 // 침대 폭은 이 사이트가 확인한 일본 호텔 객실 설명에 자주 나온 값이고, 면적 통계는 비교 중인 호텔 데이터에서 계산한다.
 function roomTermsPage() {
-  const url = `${BASE}/guide/room-terms/`, updated = maxDate(all);
+  // 용어 가이드는 새 도시(added)를 통계·링크에 넣지 않는다(기존 조건 랜딩 nav와 같은 이유).
+  const guideData = cityData.filter(x => !x.c.added), guideHotels = guideData.flatMap(x => x.hotels);
+  const url = `${BASE}/guide/room-terms/`, updated = maxDate(guideHotels);
   const TYPES = ['세미더블', '더블', '트윈', '퀸', '킹', '싱글'];
-  const by = {}; all.filter(h => num(h.minRoom2Pax)).forEach(h => { const t = TYPES.find(t => (h.roomType || '').includes(t)); if (t) (by[t] = by[t] || []).push(h); });
+  const by = {}; guideHotels.filter(h => num(h.minRoom2Pax)).forEach(h => { const t = TYPES.find(t => (h.roomType || '').includes(t)); if (t) (by[t] = by[t] || []).push(h); });
   const statRow = t => { const l = by[t] || []; return l.length ? `${l.length}곳 · 면적 중앙값 ${median(l.map(h => h.minRoom2Pax))}㎡` : '비교 호텔에 없음'; };
   const beds = [
     ['싱글', '100~110cm', '한 명용. 일본 가구 표준은 97cm지만 호텔은 100cm 이상이 많아요.', '싱글'],
@@ -705,7 +712,7 @@ function roomTermsPage() {
   ];
   const kw = '호텔 침대 사이즈와 객실 용어';
   const title = '호텔 침대 사이즈·객실 용어 - 더블·퀸·트윈·대욕장 뜻';
-  const desc = `더블 140cm, 퀸 160cm처럼 일본 호텔 침대 폭과 엑스트라 베드·화양실·대욕장 뜻을 정리했어요. 비교 호텔 ${all.length}곳 객실 통계 포함.`;
+  const desc = `더블 140cm, 퀸 160cm처럼 일본 호텔 침대 폭과 엑스트라 베드·화양실·대욕장 뜻을 정리했어요. 비교 호텔 ${guideHotels.length}곳 객실 통계 포함.`;
   const faqs = [
     {q: '더블베드 사이즈는 얼마인가요?', a: '일본 호텔 더블 침대는 폭 140cm, 길이 195~200cm가 가장 흔합니다. 둘이 쓰면 한 사람당 70cm라 한국 퀸(150cm 전후)보다 좁게 느껴질 수 있습니다.'},
     {q: '더블과 퀸은 얼마나 다른가요?', a: '더블은 폭 140cm, 퀸은 160cm로 20cm 차이입니다. 일본 퀸은 한국 매트리스의 킹(160cm 전후)과 비슷합니다.'},
@@ -723,16 +730,16 @@ function roomTermsPage() {
       <p class="lead">일본 호텔 더블은 폭 140cm, 퀸은 160cm, 트윈은 100~120cm 침대 두 개가 가장 흔해요. 이름만 보고 고르면 생각보다 좁은 경우가 많아서, 침대 폭과 객실 면적(㎡)을 같이 보는 게 좋아요.</p>
       <h2>일본 호텔 침대 사이즈</h2>
       <table class="room-table bed-table"><thead><tr><th>침대</th><th>폭</th><th>설명</th><th>비교 호텔 기본 객실</th></tr></thead><tbody>${beds.map(([n, w, d, t]) => `<tr><td data-label="침대"><b>${esc(n)}</b></td><td data-label="폭">${esc(w)}</td><td data-label="설명">${esc(d)}</td><td data-label="비교 호텔 기본 객실">${esc(statRow(t))}</td></tr>`).join('')}</tbody></table>
-      <p class="room-note">폭은 이 사이트가 확인한 일본 호텔 객실 설명에 자주 나온 값이에요. 같은 이름이라도 호텔마다 다를 수 있으니 객실 설명의 '베드 폭'을 확인하세요. 오른쪽 칸은 비교 중인 호텔 ${all.length}곳의 2인 기본 객실을 침대 종류별로 센 것이에요.</p>
+      <p class="room-note">폭은 이 사이트가 확인한 일본 호텔 객실 설명에 자주 나온 값이에요. 같은 이름이라도 호텔마다 다를 수 있으니 객실 설명의 '베드 폭'을 확인하세요. 오른쪽 칸은 비교 중인 호텔 ${guideHotels.length}곳의 2인 기본 객실을 침대 종류별로 센 것이에요.</p>
       <h2>객실·침대 용어</h2>
       <dl class="fact-table term-list">${terms.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       <h2>방 크기로 다시 고르기</h2>
       <p>침대 이름보다 면적이 정확해요. 도시별로 2인 기본 객실 면적과 3인·4인 객실을 비교해 보세요.</p>
-      <ul class="guide-links">${cityData.flatMap(({c}) => landingLinks[c.slug].filter(l => l.url === paxUrl(c, 3) || l.url === largeUrl(c)).sort((a, b) => Number(a.kind === 'large') - Number(b.kind === 'large')).map(l => `<li><a href="${l.url}">${esc(c.name)} ${l.kind === 'pax' ? esc(PAX[3].kw) : '넓은 호텔'}</a></li>`)).join('')}<li><a href="${BASE}/simulator.html">내 짐을 3D 방에 넣어보기</a></li></ul>
+      <ul class="guide-links">${guideData.flatMap(({c}) => landingLinks[c.slug].filter(l => l.url === paxUrl(c, 3) || l.url === largeUrl(c)).sort((a, b) => Number(a.kind === 'large') - Number(b.kind === 'large')).map(l => `<li><a href="${l.url}">${esc(c.name)} ${l.kind === 'pax' ? esc(PAX[3].kw) : '넓은 호텔'}</a></li>`)).join('')}<li><a href="${BASE}/simulator.html">내 짐을 3D 방에 넣어보기</a></li></ul>
     </article>
     ${faqHtml(faqs)}`;
   const head = headTags({title, desc, url, image: img, updated, jsonld: [webPageLd(title, desc, url, updated), crumbLd(trail), faqLd(faqs)]});
-  write(url.slice(1) + 'index.html', shell({head, current: '', body}));
+  write(url.slice(1) + 'index.html', shell({head, current: '', body, cities: CITIES.filter(x => !x.added)}));
   pages.push({url, title, desc, updated});
 }
 
