@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const V = fs.readFileSync(path.join(__dirname, 'build-seo.cjs'), 'utf8').match(/const ASSET_V = '([^']+)'/)[1];
-const NAMES = {fukuoka: '후쿠오카', tokyo: '도쿄', kyoto: '교토', sapporo: '삿포로', osaka: '오사카', nagoya: '나고야', okinawa: '오키나와', kumamoto: '구마모토', beppu: '벳푸'};
+const NAMES = {fukuoka: '후쿠오카', tokyo: '도쿄', kyoto: '교토', sapporo: '삿포로', osaka: '오사카', nagoya: '나고야', okinawa: '오키나와', kumamoto: '구마모토', beppu: '벳푸', matsuyama: '마쓰야마'};
 for (const city of process.argv.slice(2)) {
   const file = path.join(ROOT, `${city}.html`), name = NAMES[city];
   if (!name) throw new Error(`모르는 도시: ${city}`);
