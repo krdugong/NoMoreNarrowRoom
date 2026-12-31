@@ -127,6 +127,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 2,
     "tripHotelId": "5782369",
+    "naverUrl": "https://naver.me/xjYSnmAi",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=5782369&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "료칸풍 다다미 객실 · 무료 야식 소바와 아이스크림",
     "location": {
@@ -454,6 +455,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 5,
     "tripHotelId": "92816062",
+    "naverUrl": "https://naver.me/GcAzSL25",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=92816062&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "우메다역 도보 3분 · 대욕장은 암반욕까지 무료, 사우나는 유료 개인실만",
     "location": {
@@ -560,6 +562,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 6,
     "tripHotelId": "109104712",
+    "naverUrl": "https://naver.me/xYNJwvNV",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=109104712&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "신사이바시스지 바로 앞 2023년 개업 · 트리플룸이 넓은 편",
     "location": {
@@ -649,6 +652,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 7,
     "tripHotelId": "88627973",
+    "naverUrl": "https://naver.me/5CC5gWXS",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=88627973&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "저렴한 편이고 한국어 가능 직원 · 기본 객실은 13㎡로 좁음",
     "location": {

@@ -1,8 +1,58 @@
 {
  "links": [
   {
+   "id": "candeo",
+   "url": "https://naver.me/xSBTWxi5",
+   "status": "ok"
+  },
+  {
    "id": "kumamoto_02",
    "url": "https://naver.me/Gi0qdHSS",
+   "status": "ok"
+  },
+  {
+   "id": "kumamoto_04",
+   "url": "https://naver.me/5HyloZlV",
+   "status": "ok"
+  },
+  {
+   "id": "kyoto_01",
+   "url": "https://naver.me/FQuHcDfl",
+   "status": "ok"
+  },
+  {
+   "id": "kyoto_02",
+   "url": "https://naver.me/FG3DCyP1",
+   "status": "ok"
+  },
+  {
+   "id": "kyoto_03",
+   "url": "https://naver.me/F4WT8tp9",
+   "status": "ok"
+  },
+  {
+   "id": "kyoto_04",
+   "url": "https://naver.me/F5s3yDTj",
+   "status": "ok"
+  },
+  {
+   "id": "kyoto_09",
+   "url": "https://naver.me/xCjTDZdz",
+   "status": "ok"
+  },
+  {
+   "id": "lasoeur",
+   "url": "https://naver.me/F7FcL4pZ",
+   "status": "ok"
+  },
+  {
+   "id": "mitsui_gion",
+   "url": "https://naver.me/xjYSn94A",
+   "status": "ok"
+  },
+  {
+   "id": "miyako",
+   "url": "https://naver.me/FpwEylxY",
    "status": "ok"
   },
   {
@@ -21,8 +71,63 @@
    "status": "ok"
   },
   {
+   "id": "nagoya_03",
+   "url": "https://naver.me/G7Npmvto",
+   "status": "ok"
+  },
+  {
+   "id": "nagoya_04",
+   "url": "https://naver.me/G2Y4kTpy",
+   "status": "ok"
+  },
+  {
+   "id": "nagoya_05",
+   "url": "https://naver.me/FtoJEiF0",
+   "status": "ok"
+  },
+  {
+   "id": "nagoya_06",
+   "url": "https://naver.me/F3EcyYPh",
+   "status": "ok"
+  },
+  {
    "id": "okinawa_02",
    "url": "https://naver.me/FNtCcuQc",
+   "status": "ok"
+  },
+  {
+   "id": "okinawa_06",
+   "url": "https://naver.me/5WUVZUuk",
+   "status": "ok"
+  },
+  {
+   "id": "okinawa_20",
+   "url": "https://naver.me/FriQfyiV",
+   "status": "ok"
+  },
+  {
+   "id": "okinawa_22",
+   "url": "https://naver.me/GvWjRcz3",
+   "status": "ok"
+  },
+  {
+   "id": "okinawa_25",
+   "url": "https://naver.me/FUiV4hHX",
+   "status": "ok"
+  },
+  {
+   "id": "okinawa_27",
+   "url": "https://naver.me/FCZDpPZJ",
+   "status": "ok"
+  },
+  {
+   "id": "okinawa_32",
+   "url": "https://naver.me/FCZDU4Jx",
+   "status": "ok"
+  },
+  {
+   "id": "oriental_hakata",
+   "url": "https://naver.me/xAf282hu",
    "status": "ok"
   },
   {
@@ -31,8 +136,53 @@
    "status": "ok"
   },
   {
+   "id": "osaka_02",
+   "url": "https://naver.me/xjYSnmAi",
+   "status": "ok"
+  },
+  {
+   "id": "osaka_05",
+   "url": "https://naver.me/GcAzSL25",
+   "status": "ok"
+  },
+  {
+   "id": "osaka_06",
+   "url": "https://naver.me/xYNJwvNV",
+   "status": "ok"
+  },
+  {
+   "id": "osaka_07",
+   "url": "https://naver.me/5CC5gWXS",
+   "status": "ok"
+  },
+  {
    "id": "sapporo_01",
    "url": "https://naver.me/Gwf16DQf",
+   "status": "ok"
+  },
+  {
+   "id": "sapporo_03",
+   "url": "https://naver.me/xxoM07Lv",
+   "status": "ok"
+  },
+  {
+   "id": "sapporo_04",
+   "url": "https://naver.me/5YoyplGp",
+   "status": "ok"
+  },
+  {
+   "id": "sapporo_05",
+   "url": "https://naver.me/5ECz2ata",
+   "status": "ok"
+  },
+  {
+   "id": "sapporo_06",
+   "url": "https://naver.me/GGGvzfdA",
+   "status": "ok"
+  },
+  {
+   "id": "sapporo_07",
+   "url": "https://naver.me/FlBiEGol",
    "status": "ok"
   },
   {
@@ -51,8 +201,78 @@
    "status": "ok"
   },
   {
+   "id": "tokyo_03",
+   "url": "https://naver.me/5RAbgzWe",
+   "status": "ok"
+  },
+  {
+   "id": "tokyo_07",
+   "url": "https://naver.me/GYDIfe0g",
+   "status": "ok"
+  },
+  {
+   "id": "tokyo_14",
+   "url": "https://naver.me/GCJody81",
+   "status": "ok"
+  },
+  {
+   "id": "tokyo_18",
+   "url": "https://naver.me/5SKhjMWu",
+   "status": "ok"
+  },
+  {
+   "id": "tokyo_25",
+   "url": "https://naver.me/GDQM6GR2",
+   "status": "ok"
+  },
+  {
+   "id": "tokyo_31",
+   "url": "https://naver.me/5DZz0jtY",
+   "status": "ok"
+  },
+  {
+   "id": "tokyo_32",
+   "url": "https://naver.me/GCJod3EZ",
+   "status": "ok"
+  },
+  {
+   "id": "tokyo_37",
+   "url": "https://naver.me/GkITNvBg",
+   "status": "ok"
+  },
+  {
+   "id": "tokyo_41",
+   "url": "https://naver.me/xiLaJ39p",
+   "status": "ok"
+  },
+  {
+   "id": "tokyo_42",
+   "url": "https://naver.me/xzHN1DCt",
+   "status": "ok"
+  },
+  {
+   "id": "tokyo_44",
+   "url": "https://naver.me/GAruXpFf",
+   "status": "ok"
+  },
+  {
+   "id": "tokyo_47",
+   "url": "https://naver.me/FKGWL3CW",
+   "status": "ok"
+  },
+  {
    "id": "tokyo_48",
    "url": "https://naver.me/xG0JEbPr",
+   "status": "ok"
+  },
+  {
+   "id": "tokyo_49",
+   "url": "https://naver.me/GQGCVdvr",
+   "status": "ok"
+  },
+  {
+   "id": "yaoji",
+   "url": "https://naver.me/FDco3G3e",
    "status": "ok"
   }
  ]

@@ -344,6 +344,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 4,
     "tripHotelId": "127914090",
+    "naverUrl": "https://naver.me/5HyloZlV",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4009&hotelId=127914090&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "가라시마초 도보 6분 · 천연온천 대욕장과 로우류 사우나, 패밀리룸 있음",
     "location": {

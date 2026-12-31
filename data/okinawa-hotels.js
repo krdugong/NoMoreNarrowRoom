@@ -127,6 +127,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 2,
     "tripHotelId": "35953012",
+    "naverUrl": "https://naver.me/5WUVZUuk",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=92573&hotelId=35953012&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "전 객실 30㎡ 이상 · 대욕장·사우나와 여름 야외 수영장",
     "location": {
@@ -246,6 +247,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 3,
     "tripHotelId": "52769968",
+    "naverUrl": "https://naver.me/FCZDU4Jx",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=62278&hotelId=52769968&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "북곡온천 대욕장·사우나와 옥상 인피니티 풀, 무료 주차 250대",
     "location": {
@@ -350,6 +352,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 4,
     "tripHotelId": "705561",
+    "naverUrl": "https://naver.me/FriQfyiV",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=62278&hotelId=705561&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "아메리칸빌리지 선셋 비치 앞 · 전망 대욕장·사우나, 무료 주차장",
     "location": {
@@ -469,6 +472,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 5,
     "tripHotelId": "1779182",
+    "naverUrl": "https://naver.me/GvWjRcz3",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=62278&hotelId=1779182&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "아메리칸 빌리지 도보권 · 비치 앞 대형 리조트와 쾌적한 객실",
     "location": {
@@ -660,6 +664,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 7,
     "tripHotelId": "703616",
+    "naverUrl": "https://naver.me/FCZDpPZJ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=35725&hotelId=703616&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "이부 비치 앞 · 대욕장 2곳과 가족 4인 객실 140실",
     "location": {
@@ -878,6 +883,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 9,
     "tripHotelId": "1005498",
+    "naverUrl": "https://naver.me/FUiV4hHX",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=35725&hotelId=1005498&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "타이거 비치 앞 · 온천 스파와 워터슬라이드 풀",
     "location": {

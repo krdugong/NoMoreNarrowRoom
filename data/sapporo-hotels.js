@@ -163,6 +163,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 3,
     "tripHotelId": "9147711",
+    "naverUrl": "https://naver.me/xxoM07Lv",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=9147711&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "다누키코지 일정 중심으로 비교할 호텔",
     "location": {
@@ -269,6 +270,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 4,
     "tripHotelId": "5253272",
+    "naverUrl": "https://naver.me/5YoyplGp",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=5253272&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "다누키코지 일정 중심으로 비교할 호텔",
     "location": {
@@ -370,6 +372,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 5,
     "tripHotelId": "703370",
+    "naverUrl": "https://naver.me/5ECz2ata",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=703370&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 일정 중심으로 비교할 호텔",
     "location": {
@@ -476,6 +479,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선",
     "popularityRank": 6,
     "tripHotelId": "993375",
+    "naverUrl": "https://naver.me/GGGvzfdA",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=993375&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오도리 일정 중심으로 비교할 호텔",
     "location": {
@@ -570,6 +574,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 7,
     "tripHotelId": "62987948",
+    "naverUrl": "https://naver.me/FlBiEGol",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=62987948&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 일정 중심으로 비교할 호텔",
     "location": {

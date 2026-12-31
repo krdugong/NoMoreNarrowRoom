@@ -207,6 +207,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.tobuhotel.co.jp/levant/rooms/double/",
     "reviewNote": "긴시초 일정 중심으로 비교할 호텔",
     "tripHotelId": "686270",
+    "naverUrl": "https://naver.me/5RAbgzWe",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=686270&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 7,
     "location": {
@@ -508,6 +509,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.gardenhotels.co.jp/ginza-gochome/eng/room/",
     "reviewNote": "대욕장과 방 크기를 함께 비교하기 좋은 후보",
     "tripHotelId": "32621197",
+    "naverUrl": "https://naver.me/GYDIfe0g",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=32621197&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad381362/",
     "popularityRank": 5,
@@ -1175,6 +1177,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.marunouchi-hotel.co.jp/pdf/factsheet.pdf",
     "reviewNote": "도쿄역 일정 중심으로 비교할 호텔",
     "tripHotelId": "688434",
+    "naverUrl": "https://naver.me/GCJody81",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688434&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 10,
     "location": {
@@ -1520,6 +1523,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.hankyu-hotel.com/en/hotel/remm/roppongi/accommodation/single/",
     "reviewNote": "롯폰기역 접근은 편하지만 짐 펼칠 공간은 타이트",
     "tripHotelId": "6347584",
+    "naverUrl": "https://naver.me/5SKhjMWu",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=6347584&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewSourceUrl": "https://www.trip.com/hotels/tokyo-hotel-detail-6347584/remm-roppongi/review.html",
     "reviewCheckedAt": "2026-10-13",
@@ -2120,6 +2124,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.tokyuhotels.co.jp/en/shibuya-e/room/index.html",
     "reviewNote": "시부야 일정 중심으로 비교할 호텔",
     "tripHotelId": "994472",
+    "naverUrl": "https://naver.me/GDQM6GR2",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=994472&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 5,
     "location": {
@@ -2624,6 +2629,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.candeohotels.com/en/tokyo-shimbashi/rooms/",
     "reviewNote": "대욕장과 방 크기를 함께 비교하기 좋은 후보 · 짐 펼칠 공간은 확인",
     "tripHotelId": "12162801",
+    "naverUrl": "https://naver.me/5DZz0jtY",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=12162801&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad384083/",
     "popularityRank": 4,
@@ -2721,6 +2727,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://washington-hotels.jp/shinjuku/room/",
     "reviewNote": "신주쿠 일정 중심으로 비교할 호텔 · 짐 펼칠 공간은 확인",
     "tripHotelId": "994914",
+    "naverUrl": "https://naver.me/GCJod3EZ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=994914&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 3,
     "location": {
@@ -3095,6 +3102,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.viewhotels.co.jp/asakusa/rooms/standard.html",
     "reviewNote": "아사쿠사 일정 중심으로 비교할 호텔",
     "tripHotelId": "686243",
+    "naverUrl": "https://naver.me/GkITNvBg",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=686243&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 5,
     "location": {
@@ -3434,6 +3442,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.superhotel.co.jp/s_hotels/p_akiba/gallery.html",
     "reviewNote": "대욕장과 방 크기를 함께 비교하기 좋은 후보 · 짐 펼칠 공간은 확인",
     "tripHotelId": "44404791",
+    "naverUrl": "https://naver.me/xiLaJ39p",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=44404791&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad317136/",
     "popularityRank": 7,
@@ -3534,6 +3543,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://en.washington-hotels.jp/akihabara/room/3819/",
     "reviewNote": "아키하바라 일정 중심으로 비교할 호텔 · 짐 펼칠 공간은 확인",
     "tripHotelId": "994528",
+    "naverUrl": "https://naver.me/xzHN1DCt",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=994528&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 4,
     "location": {
@@ -3707,6 +3717,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://oimachi-tracks.metropolitan.jp/stay/rooms/king.html",
     "reviewNote": "오이마치 일정 중심으로 비교할 호텔",
     "tripHotelId": "132802408",
+    "naverUrl": "https://naver.me/GAruXpFf",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=132802408&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 11,
     "location": {
@@ -3975,6 +3986,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.hotel-sardonyx.com/ueno/cn/room/room_standard.php",
     "reviewNote": "우에노 일정 중심으로 비교할 호텔 · 짐 펼칠 공간은 확인",
     "tripHotelId": "759852",
+    "naverUrl": "https://naver.me/FKGWL3CW",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=759852&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 10,
     "location": {
@@ -4150,6 +4162,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://ikebukuro.metropolitan.jp/stay/rooms/",
     "reviewNote": "이케부쿠로 일정 중심으로 비교할 호텔",
     "tripHotelId": "1489108",
+    "naverUrl": "https://naver.me/GQGCVdvr",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=1489108&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 7,
     "location": {
