@@ -10,7 +10,7 @@ const sizeOf = h => state.pax === 3 ? h.minRoom3Pax : state.pax === 4 ? h.minRoo
 const roomOf = h => state.pax === 3 ? h.roomType3Pax : state.pax === 4 ? h.roomType4Pax : h.roomType;
 const paxOk = h => state.pax === 2 || (state.pax === 3 ? h.pax3 === true : h.pax4 === true);
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
-const paxCell = n => h => h[`pax${n}`] === undefined ? '미확인' : h[`pax${n}`] ? `${escapeHTML(h[`roomType${n}Pax`] || `${n}인 객실`)}${Number.isFinite(h[`minRoom${n}Pax`]) ? ` ${h[`minRoom${n}Pax`]}㎡` : ''}` : `${n}인 플랜 없음`;
+const paxCell = n => h => h[`pax${n}`] == null ? '미확인' : h[`pax${n}`] ? `${escapeHTML(h[`roomType${n}Pax`] || `${n}인 객실`)}${Number.isFinite(h[`minRoom${n}Pax`]) ? ` ${h[`minRoom${n}Pax`]}㎡` : ''}` : `${n}인 플랜 없음`;
 const hasFeature = (h, key) => key === 'all' || Boolean(h.bath === true && h.bathFeatures && h.bathFeatures[key]);
 // 호텔 페이지 주소. scripts/build-seo.cjs의 hotelSlug와 같은 규칙이에요(후쿠오카만 id에 도시 이름이 없어요).
 const hotelSlug = h => /^(tokyo|osaka|kyoto|sapporo|nagoya|okinawa|kumamoto|beppu|matsuyama|kagoshima)_/.test(h.id) ? h.id.replace(/_/g, '-') : `fukuoka-${h.id}`;

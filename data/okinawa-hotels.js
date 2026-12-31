@@ -2101,6 +2101,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 20,
     "tripHotelId": "1572600",
+    "naverUrl": "https://naver.me/58qCVTNf",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=35725&hotelId=1572600&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "만자모 앞 · 투숙객 주차 620대 수용과 대욕장",
     "location": {
@@ -2862,6 +2863,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 27,
     "tripHotelId": "926342",
+    "naverUrl": "https://naver.me/xfbvXpI5",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=92573&hotelId=926342&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "아사히바시역 도보 1분 · 호텔 뒤편 자주식 주차장 200대",
     "location": {
@@ -3205,6 +3207,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 30,
     "tripHotelId": "113004908",
+    "naverUrl": "https://naver.me/56XAhiPc",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=92573&hotelId=113004908&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오모로마치역 도보 6분 · 욕실·화장실 분리형 넓은 객실",
     "location": {

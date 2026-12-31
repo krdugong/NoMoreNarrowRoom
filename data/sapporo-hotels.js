@@ -1592,6 +1592,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 18,
     "tripHotelId": "77274627",
+    "naverUrl": "https://naver.me/xPYf5Cvm",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=77274627&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "스스키노 일정 중심으로 비교할 호텔",
     "location": {
@@ -2044,6 +2045,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 23,
     "tripHotelId": "72213523",
+    "naverUrl": "https://naver.me/FQuH0mbb",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=72213523&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "다누키코지 일정 중심으로 비교할 호텔",
     "location": {
@@ -2233,6 +2235,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선",
     "popularityRank": 25,
     "tripHotelId": "705841",
+    "naverUrl": "https://naver.me/x1uZkLti",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=705841&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오도리 일정 중심으로 비교할 호텔",
     "location": {
@@ -2324,6 +2327,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 26,
     "tripHotelId": "62657810",
+    "naverUrl": "https://naver.me/GprEs63s",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=62657810&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "스스키노 일정 중심으로 비교할 호텔",
     "location": {
@@ -2410,6 +2414,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 27,
     "tripHotelId": "12829051",
+    "naverUrl": "https://naver.me/FtoJt7lZ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=12829051&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오도리 일정 중심으로 비교할 호텔",
     "location": {
@@ -2488,6 +2493,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 28,
     "tripHotelId": "1647806",
+    "naverUrl": "https://naver.me/xZKScir2",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=1647806&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "스스키노 일정 중심으로 비교할 호텔",
     "location": {
@@ -2576,6 +2582,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 29,
     "tripHotelId": "703364",
+    "naverUrl": "https://naver.me/x0Og5xrb",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=703364&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "2026년 리뉴얼 객실 기준",
     "location": {
@@ -2675,6 +2682,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 30,
     "tripHotelId": "114435820",
+    "naverUrl": "https://naver.me/GXFZPJ8Y",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=114435820&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오도리 일정 중심으로 비교할 호텔",
     "location": {
@@ -2765,6 +2773,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 31,
     "tripHotelId": "12591944",
+    "naverUrl": "https://naver.me/FCZDWmKm",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=12591944&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "스스키노 일정 중심으로 비교할 호텔",
     "location": {
@@ -2844,6 +2853,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 32,
     "tripHotelId": "57831126",
+    "naverUrl": "https://naver.me/GLhL4Uws",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=57831126&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오도리 일정 중심으로 비교할 호텔",
     "location": {
@@ -3127,6 +3137,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 35,
     "tripHotelId": "96613617",
+    "naverUrl": "https://naver.me/GsBrGvwb",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=96613617&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "스스키노 일정 중심으로 비교할 호텔",
     "location": {
@@ -3206,6 +3217,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 36,
     "tripHotelId": "706004",
+    "naverUrl": "https://naver.me/F7FcGXEM",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=706004&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "도미인 프리미엄 삿포로 맞은편 · 여성 사우나는 아넥스에만",
     "location": {
@@ -3310,6 +3322,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 37,
     "tripHotelId": "1061749",
+    "naverUrl": "https://naver.me/xwoIzy9M",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=1061749&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "다누키코지 · 여성 대욕장에는 사우나·냉탕 없음",
     "location": {
@@ -3520,6 +3533,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 39,
     "tripHotelId": "21148866",
+    "naverUrl": "https://naver.me/G5kinrIr",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=21148866&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오도리역 도보 7분 · 대욕장·노천탕, 사우나 없음",
     "location": {
@@ -3832,6 +3846,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 42,
     "tripHotelId": "993416",
+    "naverUrl": "https://naver.me/G2Y4zUjb",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=993416&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "니시11초메역 도보 3분 · 천연온천 노천탕(유료) 있는 대형 호텔",
     "location": {
@@ -4021,6 +4036,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 44,
     "tripHotelId": "96691475",
+    "naverUrl": "https://naver.me/5WUVoOLT",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=96691475&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오도리역 도보 3분 · 객실 15㎡부터, 대욕장 없음",
     "location": {
@@ -4403,6 +4419,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 48,
     "tripHotelId": "2636531",
+    "naverUrl": "https://naver.me/xON39vIX",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=2636531&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "스스키노역 도보 7분 · 천연온천 노천탕과 사우나, 숙박객 무료",
     "location": {
@@ -4526,6 +4543,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 49,
     "tripHotelId": "81140999",
+    "naverUrl": "https://naver.me/x0OgjHAS",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=81140999&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오도리역 도보 6분 · 전 객실 33㎡ 이상, 주방 딸린 아파트형, 대욕장 없음",
     "location": {
@@ -4619,6 +4637,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 50,
     "tripHotelId": "78384590",
+    "naverUrl": "https://naver.me/x9Vydjxf",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=78384590&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오도리역 도보 3분 · 건물 안 편의점, 트리플·포스 등 객실 종류 다양",
     "location": {
@@ -4822,6 +4841,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 52,
     "tripHotelId": "134877194",
+    "naverUrl": "https://naver.me/IFEJhTQQ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=134877194&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "스스키노역 도보 5분 · 12층 2단 침대 트윈 21㎡로 4인 투숙 가능, 대욕장 없음",
     "location": {
@@ -4909,6 +4929,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 53,
     "tripHotelId": "44402748",
+    "naverUrl": "https://naver.me/GHLaG1nw",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=44402748&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "스스키노역 도보 3분 · 스탠다드 더블 13㎡, 3·4인 객실 없음",
     "location": {
@@ -5092,6 +5113,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 55,
     "tripHotelId": "993405",
+    "naverUrl": "https://naver.me/xYNJ1XaZ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=993405&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 서쪽 출구 도보 4분 · 대욕장(ReFa 샤워헤드)과 탕 후 아이스 무료",
     "location": {
