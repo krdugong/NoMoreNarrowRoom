@@ -251,7 +251,8 @@ const TAB_ICONS = {
 };
 function tabbar(rel, html) {
   rel = rel.split(path.sep).join('/');
-  const m = rel.match(/(?:^|\/|-)(fukuoka|tokyo|sapporo|osaka|nagoya|kyoto|okinawa|kumamoto)(?=[/._-])/);
+  const slugs = CITIES.map(c => c.slug).join('|');
+  const m = rel.match(new RegExp(`(?:^|/|-)(${slugs})(?=[/._-])`));
   const city = m ? m[1] : 'fukuoka', known = !!m;
   const area = (html.match(/href="\/simulator\.html\?area=([\d.]+)"/) || [])[1];
   const on = /simulator\.html$/.test(rel) ? 'sim' : /\/(bath|onsen|rotenburo|sauna)\//.test(rel) ? 'bath' : /\/(triple|quad|family)\//.test(rel) ? 'family' : rel === 'index.html' ? 'home' : known ? 'city' : '';
@@ -262,7 +263,7 @@ function tabbar(rel, html) {
     ['bath', `/${city}/bath/`, '대욕장'],
     ['family', `/${city}/family/`, '가족·3인'],
   ];
-  return `<nav class="tabbar" aria-label="바로가기"${known ? ` data-city="${city}"` : ''}>${tabs.map(([k, href, label]) => `<a class="tab-${k}${k === on ? ' on' : ''}" href="${href}"${k === on ? ' aria-current="page"' : ''}>${TAB_ICONS[k]}<span>${label}</span></a>`).join('')}</nav><script>(function(){try{var n=document.currentScript.previousElementSibling,c=n.getAttribute('data-city');if(c){localStorage.setItem('nmnr-city',c);return}c=localStorage.getItem('nmnr-city');if(!c||!/^(fukuoka|tokyo|sapporo|osaka|nagoya|kyoto|okinawa|kumamoto)$/.test(c))return;n.querySelector('.tab-city').href='/'+c+'.html';n.querySelector('.tab-bath').href='/'+c+'/bath/';n.querySelector('.tab-family').href='/'+c+'/family/'}catch(e){}})();</script>`;
+  return `<nav class="tabbar" aria-label="바로가기"${known ? ` data-city="${city}"` : ''}>${tabs.map(([k, href, label]) => `<a class="tab-${k}${k === on ? ' on' : ''}" href="${href}"${k === on ? ' aria-current="page"' : ''}>${TAB_ICONS[k]}<span>${label}</span></a>`).join('')}</nav><script>(function(){try{var n=document.currentScript.previousElementSibling,c=n.getAttribute('data-city');if(c){localStorage.setItem('nmnr-city',c);return}c=localStorage.getItem('nmnr-city');if(!c||!/^(${slugs})$/.test(c))return;n.querySelector('.tab-city').href='/'+c+'.html';n.querySelector('.tab-bath').href='/'+c+'/bath/';n.querySelector('.tab-family').href='/'+c+'/family/'}catch(e){}})();</script>`;
 }
 function addNaverAnalytics(dir) {
   for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
@@ -303,11 +304,12 @@ function headTags({title, desc, url, image, updated, jsonld, type = 'website'}) 
   ];
   return v.filter(Boolean).join('\n  ');
 }
-const nav = current => `<header class="top"><div class="wrap topin">
+// added: true인 새 도시는 기존 도시의 조건별 랜딩 메뉴에서 뺀다(네이버 노출을 보는 동안 그 페이지의 화면 글을 그대로 두기 위해).
+const nav = (current, cities = CITIES) => `<header class="top"><div class="wrap topin">
     <a class="brand" href="${BASE}/">NoMoreNarrowRoom<span>일본 호텔 · 방 크기와 대욕장</span></a>
-    <nav aria-label="도시 선택"><a href="${BASE}/">홈</a>${CITIES.map(c => `<a href="${cityUrl(c)}"${c.slug === current ? ' aria-current="page"' : ''}>${c.name}</a>`).join('')}</nav>
+    <nav aria-label="도시 선택"><a href="${BASE}/">홈</a>${cities.map(c => `<a href="${cityUrl(c)}"${c.slug === current ? ' aria-current="page"' : ''}>${c.name}</a>`).join('')}</nav>
   </div></header>`;
-function shell({head, current, body, hotel = false, naver = false}) {
+function shell({head, current, body, hotel = false, naver = false, cities}) {
   return `<!doctype html>
 <html lang="ko">
 <head>
@@ -319,7 +321,7 @@ function shell({head, current, body, hotel = false, naver = false}) {
 </head>
 <body class="seo-page${hotel ? ' hotel-detail-page' : ''}">
   <a class="skip" href="#content">본문으로 바로가기</a>
-  ${nav(current)}
+  ${nav(current, cities)}
   <main class="wrap seo-main" id="content">
 ${body}
     ${affiliateNote(naver)}
@@ -481,7 +483,7 @@ function landing({c, hotels, kind, area, feature, pax}) {
     ${faqHtml(faqs)}
     <section class="related"><h2>${esc(c.name)} 호텔 더 보기</h2><ul>${related.map(l => `<li><a href="${l.url}">${esc(l.label)} <small>${l.count}곳</small></a></li>`).join('')}</ul></section>`;
   const head = headTags({title, desc, url, image: img, updated, jsonld: [webPageLd(title, desc, url, updated), crumbLd(trail), itemListLd(kw, sorted), faqLd(faqs)]});
-  write(url.slice(1) + 'index.html', shell({head, current: c.slug, body}));
+  write(url.slice(1) + 'index.html', shell({head, current: c.slug, body, cities: c.added ? CITIES : CITIES.filter(x => !x.added)}));
   pages.push({url, title, desc, updated});
 }
 
@@ -726,7 +728,7 @@ function roomTermsPage() {
       <dl class="fact-table term-list">${terms.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       <h2>방 크기로 다시 고르기</h2>
       <p>침대 이름보다 면적이 정확해요. 도시별로 2인 기본 객실 면적과 3인·4인 객실을 비교해 보세요.</p>
-      <ul class="guide-links">${cityData.map(({c}) => `<li><a href="${paxUrl(c, 3)}">${esc(c.name)} ${esc(PAX[3].kw)}</a></li><li><a href="${largeUrl(c)}">${esc(c.name)} 넓은 호텔</a></li>`).join('')}<li><a href="${BASE}/simulator.html">내 짐을 3D 방에 넣어보기</a></li></ul>
+      <ul class="guide-links">${cityData.flatMap(({c}) => landingLinks[c.slug].filter(l => l.url === paxUrl(c, 3) || l.url === largeUrl(c)).sort((a, b) => Number(a.kind === 'large') - Number(b.kind === 'large')).map(l => `<li><a href="${l.url}">${esc(c.name)} ${l.kind === 'pax' ? esc(PAX[3].kw) : '넓은 호텔'}</a></li>`)).join('')}<li><a href="${BASE}/simulator.html">내 짐을 3D 방에 넣어보기</a></li></ul>
     </article>
     ${faqHtml(faqs)}`;
   const head = headTags({title, desc, url, image: img, updated, jsonld: [webPageLd(title, desc, url, updated), crumbLd(trail), faqLd(faqs)]});
