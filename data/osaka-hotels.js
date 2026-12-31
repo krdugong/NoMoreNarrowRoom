@@ -5281,6 +5281,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 55,
     "tripHotelId": "62614364",
+    "naverUrl": "https://naver.me/F93xYMhy",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=62614364&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "난바역 5번 출구 도보 5분 · 전 객실 21㎡, 대욕장 없이 객실 샤워 위주",
     "location": {
@@ -5636,6 +5637,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 59,
     "tripHotelId": "93853357",
+    "naverUrl": "https://naver.me/FmGoHcaB",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=93853357&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "신사이바시역 도보 3분 · 최상층 48㎡ 트리플룸 · 로비 어메니티 뷔페",
     "location": {
@@ -6029,6 +6031,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 63,
     "tripHotelId": "688187",
+    "naverUrl": "https://naver.me/G9UMIzQn",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=688187&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "교바시역 도보 5분 · 16층 천연온천 스파(사우나 포함), 트리플·4인 객실 있음",
     "location": {
@@ -6135,6 +6138,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 64,
     "tripHotelId": "64207866",
+    "naverUrl": "https://naver.me/5AuBPOE8",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=64207866&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "JR 교바시역 서쪽 출구 도보 1분 · 최상층 대욕장과 노천탕을 숙박객이 무료로 이용",
     "location": {
@@ -6237,6 +6241,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 65,
     "tripHotelId": "1060942",
+    "naverUrl": "https://naver.me/F3EcnUz1",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=1060942&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "케이한·JR 교바시역 바로 앞 · 대욕장은 없지만 36㎡ 4인 객실과 3인 객실이 다양해요",
     "location": {
@@ -6326,6 +6331,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 66,
     "tripHotelId": "132248293",
+    "naverUrl": "https://naver.me/GSQ5MGbT",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=132248293&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "에비스초역 도보 2분 · 2026년 4월 개업, 최상층 대욕장·사우나, 전 객실 24㎡ 이상",
     "location": {
@@ -6429,6 +6435,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 67,
     "tripHotelId": "69197985",
+    "naverUrl": "https://naver.me/xTyNJwdi",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=69197985&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "에비스초역 도보 1~2분 · 전 객실 37㎡, 주방·세탁기 완비, 4인 객실 있음",
     "location": {
@@ -6509,6 +6516,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 68,
     "tripHotelId": "101175481",
+    "naverUrl": "https://naver.me/5eDS73VP",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=101175481&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "동물원마에역·신이마미야역 도보 5분 · 통천각 도보 2분, 대욕장 없음",
     "location": {
@@ -7019,6 +7027,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 73,
     "tripHotelId": "70888367",
+    "naverUrl": "https://naver.me/F059oR3Z",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=423&hotelId=70888367&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "산노미야역 도보 6분 · 1층 남녀 무료 대욕장, 트윈 19.5㎡(3인실은 없음)",
     "location": {

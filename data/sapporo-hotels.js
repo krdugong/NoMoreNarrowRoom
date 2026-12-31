@@ -5434,6 +5434,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 58,
     "tripHotelId": "21830077",
+    "naverUrl": "https://naver.me/5rew5u96",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=21830077&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 북쪽 출구 도보 10분 · 대욕장(광명석 사용)과 노천탕, 15시~다음 날 10시",
     "location": {
@@ -5540,6 +5541,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 59,
     "tripHotelId": "703378",
+    "naverUrl": "https://naver.me/GxrinIUk",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=703378&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 북쪽 출구 도보 2분 · 대욕장 없음, 4베드룸·트리플 등 다인실 보유",
     "location": {
@@ -5833,6 +5835,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 62,
     "tripHotelId": "37074183",
+    "naverUrl": "https://naver.me/GCJoePXF",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=37074183&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "나카지마코엔역 도보 3분 · 대욕장(남탕 사우나)과 전 객실 21㎡ 이상",
     "location": {
@@ -5930,6 +5933,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 63,
     "tripHotelId": "92381544",
+    "naverUrl": "https://naver.me/xvC2rWr5",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=92381544&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "나카지마코엔역 도보 3분 · 대욕장과 아메니티 바, 56㎡ 4인실",
     "location": {
@@ -6025,6 +6029,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 64,
     "tripHotelId": "2113114",
+    "naverUrl": "https://naver.me/xk9vOVIp",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=2113114&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "나카지마코엔역 도보 2분 · 전 객실 30㎡ 이상, 1층 편의점",
     "location": {
@@ -6182,6 +6187,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 66,
     "tripHotelId": "1572571",
+    "naverUrl": "https://naver.me/xxoM5eAm",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=1572571&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "나카지마코엔역 도보 4분 · 전 객실 28㎡ 이상, 유료 개인 사우나",
     "location": {
@@ -6263,6 +6269,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 67,
     "tripHotelId": "993398",
+    "naverUrl": "https://naver.me/GT4lV9QO",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=993398&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "나카지마코엔역 도보 3분 · 20층 건물, 트윈 30㎡ 이상과 44㎡ 패밀리룸",
     "location": {
@@ -6355,6 +6362,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 68,
     "tripHotelId": "705328",
+    "naverUrl": "https://naver.me/F8lEUrQN",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=705328&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "나카지마코엔역 도보 1분 · 전 객실 금연, 18세 이하 어린이 동침 무료",
     "location": {
@@ -6446,6 +6454,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 69,
     "tripHotelId": "2099950",
+    "naverUrl": "https://naver.me/xON39iSn",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=2099950&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "나카지마코엔역 도보 3분 · 남녀 교대제 대욕장(2026-07-27 재개)과 만화 코너",
     "location": {
@@ -6551,6 +6560,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 70,
     "tripHotelId": "705949",
+    "naverUrl": "https://naver.me/FsojAfFb",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=35773&hotelId=705949&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오타루역 도보 1분 · 천연온천 대욕장과 사우나, 해산물덮밥 조식 뷔페",
     "location": {
@@ -6656,6 +6666,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 71,
     "tripHotelId": "13915585",
+    "naverUrl": "https://naver.me/FCZDsTKX",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=35773&hotelId=13915585&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오타루 운하 도보 3분·오타루역 도보 7분 · 쇼와 레트로 센토풍 대욕장",
     "location": {
@@ -6761,6 +6772,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 72,
     "tripHotelId": "703470",
+    "naverUrl": "https://naver.me/GYDIBjMy",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=35773&hotelId=703470&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오타루 운하 바로 앞·오타루역 도보 8분 · 천연온천 대욕장, 운하 쪽 객실 약 7할",
     "location": {
@@ -6859,6 +6871,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 73,
     "tripHotelId": "127060709",
+    "naverUrl": "https://naver.me/FriQm5aj",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=35773&hotelId=127060709&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오타루 운하 도보 1분(역 도보 15분) · 최상층 전망 노천 대욕장과 사우나, 2025년 7월 개업",
     "location": {

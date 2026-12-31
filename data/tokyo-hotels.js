@@ -4452,6 +4452,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://dormy-hotels.com/dormyinn/hotels/shibuya/rooms/",
     "reviewNote": "시부야 일정 중심으로 비교할 대욕장 호텔",
     "tripHotelId": "688128",
+    "naverUrl": "https://naver.me/FRoaqrQj",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688128&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad395399/",
     "location": {
@@ -4662,6 +4663,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://dormy-hotels.com/dormyinn/hotels/tokyokodenmacho/rooms/",
     "reviewNote": "니혼바시 일정 중심으로 비교할 대욕장 호텔",
     "tripHotelId": "5969165",
+    "naverUrl": "https://naver.me/GT4lImHi",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=5969165&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad348123/",
     "location": {
@@ -4882,6 +4884,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://dormy-hotels.com/dormyinn/hotels/ueno/rooms/",
     "reviewNote": "우에노 일정 중심으로 비교할 대욕장 호텔",
     "tripHotelId": "2124497",
+    "naverUrl": "https://naver.me/GO67gckF",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=2124497&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad373656/",
     "location": {
@@ -5088,6 +5091,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://dormy-hotels.com/dormyinn/hotels/tokyohatchobori/rooms/",
     "reviewNote": "핫초보리 일정 중심으로 비교할 대욕장 호텔",
     "tripHotelId": "688176",
+    "naverUrl": "https://naver.me/GXFZCUd6",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688176&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad312600/",
     "location": {
@@ -5474,6 +5478,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.gardenhotels.co.jp/nihonbashi-premier/room/",
     "reviewNote": "니혼바시 일정 중심으로 비교할 대욕장 호텔",
     "tripHotelId": "17015534",
+    "naverUrl": "https://naver.me/xG0JN2qv",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=17015534&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad334982/",
     "location": {
@@ -5575,6 +5580,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.gardenhotels.co.jp/shiodome-italiagai/room/",
     "reviewNote": "시오도메 일정 중심으로 비교할 대욕장 호텔",
     "tripHotelId": "688367",
+    "naverUrl": "https://naver.me/FuNf4LDz",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688367&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad348770/",
     "location": {
@@ -5783,6 +5789,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.gardenhotels.co.jp/toyosu-premier/room/",
     "reviewNote": "도요스 일정 중심으로 비교할 대욕장 호텔",
     "tripHotelId": "52320512",
+    "naverUrl": "https://naver.me/5qLQY3Um",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=52320512&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad304890/",
     "location": {
@@ -5984,6 +5991,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.jalan.net/yad359452/room/",
     "reviewNote": "아카사카 일정 중심으로 비교할 대욕장 호텔",
     "tripHotelId": "91864618",
+    "naverUrl": "https://naver.me/xzHN4FJo",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=91864618&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad359452/",
     "location": {
@@ -6090,6 +6098,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://dormy-hotels.com/resort/hotels/la_tokyobay/rooms/",
     "reviewNote": "도요스 일정 중심으로 비교할 대욕장 호텔",
     "tripHotelId": "83067673",
+    "naverUrl": "https://naver.me/xtN6tF7N",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=83067673&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad307416/",
     "location": {
@@ -6187,6 +6196,7 @@ window.NMNR_HOTELS = [
     "verifiedAt": "2026-10-28",
     "verification": "공식 객실 자료 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "tripHotelId": "108104078",
+    "naverUrl": "https://naver.me/xRge9PZu",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=108104078&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "츠키지 · 대욕장·조식은 좋지만 위치가 애매하다는 후기",
     "location": {
@@ -6300,6 +6310,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.jalan.net/yad309641/room/",
     "reviewNote": "우에노역 3번 출구 도보 1분 · 최상층 15층 대욕장과 노천탕",
     "tripHotelId": "123269150",
+    "naverUrl": "https://naver.me/xgXIxmdM",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=123269150&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad309641/",
     "location": {
@@ -6400,6 +6411,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.centurion-hotel.com/ueno/rooms/",
     "reviewNote": "오카치마치역 도보 3분 · 대욕장은 없고 일부 스위트에 객실 노천탕",
     "tripHotelId": "846392",
+    "naverUrl": "https://naver.me/xTyNhl1R",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=846392&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad314739/",
     "location": {
@@ -6500,6 +6512,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://sotetsu-hotels.com/fresa-inn/okachimachi/rooms/",
     "reviewNote": "오카치마치역 북쪽 출구 도보 3분 · 대욕장은 없고 시몬스 침대 전 객실",
     "tripHotelId": "10930000",
+    "naverUrl": "https://naver.me/x8kuwGAX",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=10930000&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad363022/",
     "location": {
@@ -6586,6 +6599,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://mimaruhotels.com/ja/hotel/ueno-north/",
     "reviewNote": "우에노역 도보 4분 · 전 객실 키친이 있는 34㎡부터의 가족 객실",
     "tripHotelId": "13671810",
+    "naverUrl": "https://naver.me/FmGoHFer",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=13671810&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad369430/",
     "location": {
@@ -6674,6 +6688,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://hotel-monday.com/tabi/locations/ueno/",
     "reviewNote": "우에노역 도보 3분 · 2026년 4월 개업, 전 객실 38㎡ 이상 키친·세탁기 객실",
     "tripHotelId": "133409687",
+    "naverUrl": "https://naver.me/52aK2OLj",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=133409687&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad338445/",
     "location": {
@@ -6764,6 +6779,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.gardenhotels.co.jp/ueno/room/",
     "reviewNote": "우에노역 도보 1~2분 · 판다 객실이 있고 대욕장은 없음",
     "tripHotelId": "688243",
+    "naverUrl": "https://naver.me/GUTbfz6i",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688243&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad345040/",
     "location": {
@@ -6958,6 +6974,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.jalan.net/yad382598/room/",
     "reviewNote": "롯폰기잇초메역 도보 3분 · 1001실 규모, 대욕장은 없음",
     "tripHotelId": "123269116",
+    "naverUrl": "https://naver.me/GjyN5w3d",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=123269116&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad382598/",
     "location": {
@@ -7051,6 +7068,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.choice-hotels.jp/inn/roppongi/rooms/",
     "reviewNote": "롯폰기역 5번 출구 도보 1분 · 31㎡ 4베드 패밀리룸이 있는 호텔",
     "tripHotelId": "71449286",
+    "naverUrl": "https://naver.me/xQJfa3SX",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=71449286&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad330535/",
     "location": {
@@ -7154,6 +7172,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://sotetsu-hotels.com/fresa-inn/roppongi/rooms/",
     "reviewNote": "롯폰기역 5번 출구 도보 1분 · 대욕장은 없고 서타 침대 전 객실",
     "tripHotelId": "8351625",
+    "naverUrl": "https://naver.me/FvTpxFK0",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=8351625&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad364444/",
     "location": {
@@ -7241,6 +7260,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.jalan.net/yad347008/room/",
     "reviewNote": "다와라마치역 도보 1분 · 최상층 대욕장과 노천탕",
     "tripHotelId": "21161347",
+    "naverUrl": "https://naver.me/FIcHlObW",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=21161347&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad347008/",
     "location": {
@@ -7342,6 +7362,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.jalan.net/yad370700/room/",
     "reviewNote": "아사쿠사바시역 도보 2분 · 라듐 대욕장(천연온천 아님, 노천탕·사우나 없음)",
     "tripHotelId": "17514687",
+    "naverUrl": "https://naver.me/x8kuwlFS",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=17514687&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad370700/",
     "location": {
@@ -7642,6 +7663,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.tour.ne.jp/j_hotel/69445/",
     "reviewNote": "쿠라마에역 도보 3분 · 총 14실 소규모 호텔, 3베드 객실 중심",
     "tripHotelId": "124190701",
+    "naverUrl": "https://naver.me/GqfapvR6",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=124190701&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad359372/",
     "location": {
@@ -7717,6 +7739,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://richmondhotel.jp/keisei-tokyo-oshiage/rooms/",
     "reviewNote": "오시아게역 도보 1분 · 스카이트리 뷰 객실, 21㎡ 컴포트 더블에서 3인 이용 가능",
     "tripHotelId": "81141182",
+    "naverUrl": "https://naver.me/5LQJR0VM",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=81141182&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad368910/",
     "location": {
@@ -8079,6 +8102,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.jalan.net/yad318408/room/",
     "reviewNote": "이케부쿠로역 동쪽 출구 도보 3분 · 23㎡ 디럭스 트윈에서 3인 이용 가능",
     "tripHotelId": "993900",
+    "naverUrl": "https://naver.me/Gxrin5gi",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=993900&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad318408/",
     "location": {
@@ -8390,6 +8414,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.jalan.net/yad355647/room/",
     "reviewNote": "서부신주쿠역 도보 2분 · 28층 대욕장과 노천탕",
     "tripHotelId": "22936444",
+    "naverUrl": "https://naver.me/FkaBFjwR",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=22936444&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad355647/",
     "location": {
@@ -8715,6 +8740,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.sotetsu-hotels.com/fresa-inn/higashishinjuku/rooms/",
     "reviewNote": "히가시신주쿠역 도보 1분 · 시몬스 침대, 더블 14.5㎡부터",
     "tripHotelId": "688315",
+    "naverUrl": "https://naver.me/Fc6oQtVf",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688315&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad318247/",
     "location": {
@@ -8806,6 +8832,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.sakura-hotel.co.jp/ikebukuro/",
     "reviewNote": "이케부쿠로역 서쪽 출구 도보 3분 · 더블 12㎡, 3·4인 객실 있음",
     "tripHotelId": "686621",
+    "naverUrl": "https://naver.me/xSBTJn0V",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=686621&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad382604/",
     "location": {
@@ -8893,6 +8920,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.hankyu-hotel.com/hotel/dh/ikebukuro/accommodation/semi-double-sd2",
     "reviewNote": "이케부쿠로역 동쪽 출구 도보 2분 · 1층 편의점, 24㎡ 트리플·29㎡ 4인실",
     "tripHotelId": "688294",
+    "naverUrl": "https://naver.me/xsZecvqx",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688294&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad324627/",
     "location": {
