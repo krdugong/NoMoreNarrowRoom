@@ -884,6 +884,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 9,
     "tripHotelId": "705263",
+    "naverUrl": "https://naver.me/FXnyQBZX",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4009&hotelId=705263&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "사쿠라마치 버스터미널 도보 1분 · 최상층 천연온천 대욕장과 노천탕",
     "location": {
@@ -1093,6 +1094,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 11,
     "tripHotelId": "114782339",
+    "naverUrl": "https://naver.me/5zUMQ9PH",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4009&hotelId=114782339&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "가라시마초역 도보 3분 · 2024년 개업, 18.5㎡ 트리플룸과 23.6㎡ 코너 트윈",
     "location": {
@@ -1184,6 +1186,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 12,
     "tripHotelId": "704129",
+    "naverUrl": "https://naver.me/5Gc12UP4",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4009&hotelId=704129&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "구마모토성 바로 앞 · 성이 보이는 조식 레스토랑, 공식 사이트 예약 시 조식 무료",
     "location": {
@@ -1276,6 +1279,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 13,
     "tripHotelId": "105494276",
+    "naverUrl": "https://naver.me/IGs08hVF",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4009&hotelId=105494276&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "쓰루야(도리초스지) 도보 1분 · 최대 4인 야구라 룸, 최대 6인 OMO 하우스(48.8㎡)",
     "location": {
@@ -1661,6 +1665,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 17,
     "tripHotelId": "704126",
+    "naverUrl": "https://naver.me/57466aBk",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4009&hotelId=704126&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "구마모토역 도보 3분 · 인공 대욕장과 무료 조식 뷔페",
     "location": {
@@ -1779,6 +1784,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 18,
     "tripHotelId": "704890",
+    "naverUrl": "https://naver.me/GKICCTbt",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4009&hotelId=704890&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "가라시마초역 도보 3분, 신시가이 아케이드 안 · 24㎡ 트리플룸 보유",
     "location": {
@@ -1870,6 +1876,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 19,
     "tripHotelId": "85649825",
+    "naverUrl": "https://naver.me/5Qsm6Cnv",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4009&hotelId=85649825&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "하나바타초 전정 도보 2분 · 1층 24시간 편의점, 전 객실 욕실 분리형",
     "location": {
@@ -1962,6 +1969,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 20,
     "tripHotelId": "1678488",
+    "naverUrl": "https://naver.me/xdMTRdLO",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4009&hotelId=1678488&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "구마모토성 바로 옆 · 성이 보이는 객실, 70㎡ 특별 화양실은 최대 5인",
     "location": {
@@ -2053,6 +2061,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 21,
     "tripHotelId": "133275969",
+    "naverUrl": "https://naver.me/5746KoyG",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4009&hotelId=133275969&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "구마모토역 도보 5분 · 2026년 7월 개업, 최상층 노천탕 대욕장",
     "location": {

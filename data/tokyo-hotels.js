@@ -299,6 +299,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.daiwaroynet.jp/ginza/room/",
     "reviewNote": "긴자 일정 중심으로 비교할 호텔",
     "tripHotelId": "3095695",
+    "naverUrl": "https://naver.me/GkIT8bFq",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=3095695&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 11,
     "location": {
@@ -486,6 +487,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://hotel.muji.com/ginza/en/rooms/",
     "reviewNote": "긴자 일정 중심으로 비교할 호텔 · 짐 펼칠 공간은 확인",
     "tripHotelId": "76284241",
+    "naverUrl": "https://naver.me/50BNgonY",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=76284241&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 12,
     "location": {
@@ -1080,6 +1082,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.almont.jp/nippori/room.html",
     "reviewNote": "조식 평가가 좋고, 짐이 많다면 역에서 도보 동선 확인",
     "tripHotelId": "71942669",
+    "naverUrl": "https://naver.me/5t7nwIjT",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=71942669&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad380132/",
     "reviewSourceUrl": "https://www.trip.com/hotels/tokyo-hotel-detail-71942669/almont-hotel-nippori/review.html",

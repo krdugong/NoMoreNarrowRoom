@@ -1378,6 +1378,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 15,
     "tripHotelId": "93970929",
+    "naverUrl": "https://naver.me/xTyNC7cK",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=93970929&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "세미더블 13㎡부터 주니어 스위트 45㎡까지 객실 구성",
     "location": {
@@ -1466,6 +1467,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 16,
     "tripHotelId": "926338",
+    "naverUrl": "https://naver.me/5t7nvyo2",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=926338&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "30㎡ 이상 객실과 실내 수영장, 4인 패밀리 디럭스",
     "location": {
@@ -1554,6 +1556,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 17,
     "tripHotelId": "9332747",
+    "naverUrl": "https://naver.me/5eDSSAtd",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=9332747&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "전 객실 욕실·화장실·세면대 3점 분리형",
     "location": {
@@ -1759,6 +1762,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 19,
     "tripHotelId": "44185521",
+    "naverUrl": "https://naver.me/F059hYFY",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=44185521&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "트윈룸에 엑스트라 베드로 3인 이용 가능",
     "location": {
@@ -1959,6 +1963,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 21,
     "tripHotelId": "117008444",
+    "naverUrl": "https://naver.me/F5s3i3mQ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=117008444&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "무료 조식과 2층 어메니티 코너",
     "location": {
@@ -2050,6 +2055,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 22,
     "tripHotelId": "17448116",
+    "naverUrl": "https://naver.me/57466fm1",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=17448116&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "무료 조식 뷔페와 라이브러리 카페",
     "location": {
@@ -2240,6 +2246,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 24,
     "tripHotelId": "2196828",
+    "naverUrl": "https://naver.me/GHLaaz2m",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=2196828&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "24㎡ 이상 넓은 객실과 30층 바",
     "location": {
@@ -2554,6 +2561,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 27,
     "tripHotelId": "75318285",
+    "naverUrl": "https://naver.me/58qCCuFh",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=75318285&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "천연온천 대욕장과 사우나, 냉탕",
     "location": {

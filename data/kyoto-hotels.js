@@ -1403,6 +1403,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보와 공식 안내 확인(2026-12-15)",
     "popularityRank": 13,
     "tripHotelId": "1437724",
+    "naverUrl": "https://naver.me/FyA4CJvz",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=734&hotelId=1437724&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "시조역·가라스마역 도보 6분 · 숙박객 무료 대욕장, 문신 제한 없음",
     "location": {
@@ -1531,6 +1532,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보와 공식 안내 확인(2026-12-15)",
     "popularityRank": 14,
     "tripHotelId": "7045649",
+    "naverUrl": "https://naver.me/FZoLHGov",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=734&hotelId=7045649&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "기온 야사카 거리 · 지하 1층 대욕장과 교토역 무료 셔틀",
     "location": {
@@ -1646,6 +1648,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보와 공식 안내 확인(2026-12-15)",
     "popularityRank": 15,
     "tripHotelId": "56659766",
+    "naverUrl": "https://naver.me/GtYfXTsp",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=734&hotelId=56659766&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "우메코지교토니시역 도보 2분 · 사우나 있는 대욕장, 교토역 1정거장",
     "location": {
@@ -1883,6 +1886,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보와 공식 안내 확인(2026-12-15)",
     "popularityRank": 17,
     "tripHotelId": "25098068",
+    "naverUrl": "https://naver.me/FDcoPlK6",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=734&hotelId=25098068&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "교토역 하치조구치 도보 2분 · 대욕장과 드라이·미스트 사우나",
     "location": {
@@ -2124,6 +2128,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보와 공식 안내 확인(2026-12-15)",
     "popularityRank": 19,
     "tripHotelId": "21869296",
+    "naverUrl": "https://naver.me/xm0AMYHK",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=734&hotelId=21869296&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "시청앞역·산조역 도보 4분 · 가와라마치 산조 중심가 호텔",
     "location": {
@@ -2822,6 +2827,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보와 공식 안내 확인(2026-12-15)",
     "popularityRank": 25,
     "tripHotelId": "40694354",
+    "naverUrl": "https://naver.me/Ge7uufH8",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=734&hotelId=40694354&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "교토역 하치조구치 도보 2분 · 전 객실 40㎡ 이상 4인 아파트형",
     "location": {

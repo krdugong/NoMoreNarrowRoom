@@ -973,6 +973,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 11,
     "tripHotelId": "105135623",
+    "naverUrl": "https://naver.me/FaeY9md4",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=105135623&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "다누키코지 일정 중심으로 비교할 호텔",
     "location": {
@@ -1062,6 +1063,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 공식 시설 안내 확인(2026-10-28)",
     "popularityRank": 12,
     "tripHotelId": "129923417",
+    "naverUrl": "https://naver.me/FbVh33kU",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=129923417&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 일정 중심으로 비교할 호텔",
     "location": {
@@ -1230,6 +1232,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 14,
     "tripHotelId": "993399",
+    "naverUrl": "https://naver.me/5FD6AeQR",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=993399&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 일정 중심으로 비교할 호텔",
     "location": {
@@ -1418,6 +1421,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 16,
     "tripHotelId": "993365",
+    "naverUrl": "https://naver.me/xVRrrppz",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=993365&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 일정 중심으로 비교할 호텔",
     "location": {
@@ -1503,6 +1507,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선",
     "popularityRank": 17,
     "tripHotelId": "846368",
+    "naverUrl": "https://naver.me/xzHNUKOu",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=846368&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "다누키코지 일정 중심으로 비교할 호텔",
     "location": {
@@ -1744,6 +1749,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 20,
     "tripHotelId": "49334869",
+    "naverUrl": "https://naver.me/5ulH3eWL",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=49334869&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 일정 중심으로 비교할 호텔",
     "location": {
@@ -1844,6 +1850,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 21,
     "tripHotelId": "1454486",
+    "naverUrl": "https://naver.me/xVRrr8j1",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=1454486&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 일정 중심으로 비교할 호텔",
     "location": {
@@ -2129,6 +2136,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-28)",
     "popularityRank": 24,
     "tripHotelId": "31315743",
+    "naverUrl": "https://naver.me/GowddKEw",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=641&hotelId=31315743&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "삿포로역 일정 중심으로 비교할 호텔",
     "location": {

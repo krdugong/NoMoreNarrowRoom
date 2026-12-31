@@ -849,6 +849,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 9,
     "tripHotelId": "10836901",
+    "naverUrl": "https://naver.me/5WUVJMrJ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=10836901&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "에비스초역 도보 1분 · 온천·라멘·음료 무료 제공으로 가성비 평",
     "location": {
@@ -1068,6 +1069,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 11,
     "tripHotelId": "29538280",
+    "naverUrl": "https://naver.me/GCJoy1iw",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=29538280&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "USJ 옆 사쿠라지마역 도보 1분 · 4인 가족 객실이 많음",
     "location": {
@@ -1275,6 +1277,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 13,
     "tripHotelId": "1655547",
+    "naverUrl": "https://naver.me/x9VyH8aa",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=1655547&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "신세카이 온천 테마파크 직결 · 쓰텐카쿠 도보 5분",
     "location": {
@@ -1443,6 +1446,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 15,
     "tripHotelId": "1483463",
+    "naverUrl": "https://naver.me/GCJooDgL",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=1483463&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "나카노시마 · 오사카역 무료 셔틀버스 운행",
     "location": {
@@ -1548,6 +1552,7 @@ window.NMNR_HOTELS = [
     "verification": "현지 예약 사이트 객실 정보 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 16,
     "tripHotelId": "992438",
+    "naverUrl": "https://naver.me/xxoMrEWm",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=992438&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "아와자역 도보 5분 · 기본 객실 9㎡로 매우 좁고 대욕장이 장점",
     "location": {
@@ -1974,6 +1979,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 20,
     "tripHotelId": "688204",
+    "naverUrl": "https://naver.me/58qCC3Hy",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=688204&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "도톤보리 글리코 간판 1분 · 기본 객실 24㎡에 욕실·화장실 분리",
     "location": {
@@ -2071,6 +2077,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 21,
     "tripHotelId": "976800",
+    "naverUrl": "https://naver.me/xqbtRncY",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=976800&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "난카이 난바역 직결 · 유료 스파·수영장은 있으나 대욕장은 없음",
     "location": {
@@ -2147,6 +2154,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 22,
     "tripHotelId": "37082416",
+    "naverUrl": "https://naver.me/GrgRRjfp",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=37082416&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "JR 오사카역 연락교 도보 3분 · 3인·4인 객실이 넓은 편",
     "location": {
@@ -2647,6 +2655,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-10-29)",
     "popularityRank": 28,
     "tripHotelId": "759843",
+    "naverUrl": "https://naver.me/Gxri8fwR",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=219&hotelId=759843&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "신사이바시역 도보 2분 · 저렴하지만 기본 객실 12㎡",
     "location": {
