@@ -620,6 +620,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.gardenhotels.co.jp/brochure/eng/millennium-tokyo/millennium-tokyo.pdf",
     "reviewNote": "긴자 일정 중심으로 비교할 호텔",
     "tripHotelId": "1683161",
+    "naverUrl": "https://naver.me/xsZesxyR",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=1683161&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 12,
     "location": {
@@ -2316,6 +2317,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.royalparkhotels.co.jp/ic/tokyoshiodome/stay/standard/index.html",
     "reviewNote": "시오도메 일정 중심으로 비교할 호텔",
     "tripHotelId": "688618",
+    "naverUrl": "https://naver.me/xB7ZVEVd",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=688618&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 12,
     "location": {
@@ -4279,6 +4281,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.jrk-hotels.co.jp/hotels/pdf/hibiya.pdf",
     "reviewNote": "히비야 일정 중심으로 비교할 호텔",
     "tripHotelId": "34011678",
+    "naverUrl": "https://naver.me/5Gc1FP5j",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=34011678&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "popularityRank": 14,
     "location": {

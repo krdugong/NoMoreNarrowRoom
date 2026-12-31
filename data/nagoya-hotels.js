@@ -1181,6 +1181,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 13,
     "tripHotelId": "18026695",
+    "naverUrl": "https://naver.me/xiLaYrzs",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=18026695&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "스탠다드 트윈이 성인 최대 4명까지 투숙 가능",
     "location": {
@@ -1649,6 +1650,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 18,
     "tripHotelId": "21145030",
+    "naverUrl": "https://naver.me/GCJoju8E",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=21145030&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "최상층 대욕장과 노천탕 이용 가능",
     "location": {
@@ -1850,6 +1852,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 20,
     "tripHotelId": "15839645",
+    "naverUrl": "https://naver.me/5mvRmefM",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=15839645&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "12층 노천탕 딸린 대욕장, 새벽 2시까지 이용 가능",
     "location": {
@@ -2142,6 +2145,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 23,
     "tripHotelId": "846836",
+    "naverUrl": "https://naver.me/F7FcDxAq",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=846836&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "3층 대욕장과 유니몰 지하상가 직결",
     "location": {
@@ -2445,6 +2449,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 26,
     "tripHotelId": "1182146",
+    "naverUrl": "https://naver.me/5FD6fTl9",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=1182146&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "호텔 부지 자가 원천 천연온천(가온·가케나가시)",
     "location": {
@@ -2670,6 +2675,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-14)",
     "popularityRank": 28,
     "tripHotelId": "703764",
+    "naverUrl": "https://naver.me/5Hyl19CB",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=360&hotelId=703764&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "라듐 인공온천 대욕장과 주차장",
     "location": {

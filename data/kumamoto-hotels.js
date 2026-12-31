@@ -1479,6 +1479,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 15,
     "tripHotelId": "2171030",
+    "naverUrl": "https://naver.me/xB7ZVnvo",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4009&hotelId=2171030&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "구마모토역 도보 8분 · 25층 시티호텔, 트윈 27㎡ 중심과 4베드룸 보유",
     "location": {
@@ -2277,6 +2278,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 23,
     "tripHotelId": "5517454",
+    "naverUrl": "https://naver.me/5imDvpEt",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4009&hotelId=5517454&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "가미토리 아케이드 도보 1분 · 최상층 다다미 대욕장과 일본식 객실",
     "location": {
@@ -2393,6 +2395,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 24,
     "tripHotelId": "6509964",
+    "naverUrl": "https://naver.me/GJZ2DvKR",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4009&hotelId=6509964&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "게이토쿠코마에 전차역 도보 3분 · 남성 전용 대욕장·사우나, 주차 가능",
     "location": {
@@ -2614,6 +2617,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 26,
     "tripHotelId": "127856703",
+    "naverUrl": "https://naver.me/5Xcrw6I5",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4009&hotelId=127856703&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "가와라마치 버스 정류장 바로 옆 · 남녀 대욕장과 무료 생맥주·아침 뷔페 (2025년 12월 리뉴얼)",
     "location": {
