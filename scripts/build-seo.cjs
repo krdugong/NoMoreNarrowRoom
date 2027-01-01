@@ -36,6 +36,8 @@ const CITIES = [
     areas: {'오카이도': 'okaido', '마쓰야마역·마쓰야마시역': 'matsuyama-station', '도고온천': 'dogo-onsen'}},
   {slug: 'kagoshima', name: '가고시마', en: 'KAGOSHIMA', file: 'kagoshima.html', added: true, geo: {lat: 31.59, lng: 130.55, label: 'r'}, data: 'data/kagoshima-hotels.js',
     areas: {'가고시마추오역': 'chuo-station', '텐몬칸': 'tenmonkan', '시로야마': 'shiroyama', '요지로·고라이': 'yojiro-korai'}},
+  {slug: 'nagasaki', name: '나가사키', en: 'NAGASAKI', file: 'nagasaki.html', added: true, newer: true, geo: {lat: 32.7448, lng: 129.8737, label: 'r'}, data: 'data/nagasaki-hotels.js',
+    areas: {'나가사키역': 'nagasaki-station', '차이나타운·시안바시': 'chinatown-shianbashi', '오우라·글로버가든': 'oura-glover-garden', '이나사야마': 'inasayama'}},
 ];
 // 렌터카로 다니는 도시만 같은 운영자의 렌트카 정보 사이트(로드트립위키) 해당 지역 글로 한 번 연결한다.
 // 링크 문구는 도시마다 다르게 두고, 호텔 상세 페이지에는 넣지 않는다(도시 페이지·무료 주차 페이지만).
@@ -124,6 +126,7 @@ const familyUrl = c => `${BASE}/${c.slug}/family/`;
 const parkingUrl = c => `${BASE}/${c.slug}/free-parking/`;   // 주차 정보(details.parking 객체)가 있는 도시만 생긴다
 // FAQ 재료: 검색창 자동완성·관련 질문(대욕장 이용방법·옷·문신·준비물·아기, 3인/4인, 숙박세, 객실 유형 차이)에 맞춘 공통 답변.
 const TAX = {
+  nagasaki: '나가사키시는 숙박세로 1인 1박 요금이 1만 엔 미만이면 100엔, 1만 엔 이상 2만 엔 미만이면 200엔, 2만 엔 이상이면 500엔을 받으며, 2027년 4월 1일 숙박분부터는 6천 엔 미만 100엔, 6천 엔 이상 2만 엔 미만 300엔, 2만 엔 이상 500엔으로 바뀝니다. 온천(광천) 욕장이 있는 숙소에 묵으면 입탕세 1인 1박 150엔이 따로 붙으며 12세 미만은 면제됩니다. (2026년 12월 기준, 예약 화면의 세금 안내도 확인하세요)',
   kagoshima: '가고시마시에는 현재 숙박세가 없지만, 2027년 4월 1일 숙박분부터 1인 1박 200엔이 부과될 예정입니다. 그전에 예약했더라도 4월 1일 이후 숙박에는 적용됩니다(2026년 12월 기준, 예약 화면의 세금 안내도 확인하세요).',
   matsuyama: '마쓰야마에는 현재 숙박세가 없으며, 확정 발표된 도입 일정도 확인되지 않았습니다(2026년 12월 기준, 예약 화면의 세금 안내도 확인하세요).',
   beppu: '벳푸에는 현재 숙박세가 없지만, 2027년 6월 1일 숙박분부터 오이타현 숙박세가 1인 1박 요금(세금 제외)에 따라 100~2,000엔 부과될 예정입니다. 온천 입욕세(입탕세)는 별도이며, 1인 1일 요금이 6,001~50,000엔이면 250엔입니다(2026년 12월 기준, 예약 화면의 세금 안내도 확인하세요).',
@@ -271,6 +274,8 @@ const TAB_ICONS = {
 function tabbar(rel, html) {
   rel = rel.split(path.sep).join('/');
   const slugs = CITIES.map(c => c.slug).join('|');
+  // 도시가 정해진 페이지는 저장만 하고 목록을 쓰지 않으니, 나중에 더한 도시(newer)는 넣지 않아 기존 페이지 스크립트를 그대로 둔다.
+  const savedSlugs = CITIES.filter(c => !c.newer).map(c => c.slug).join('|');
   const m = rel.match(new RegExp(`(?:^|/|-)(${slugs})(?=[/._-])`));
   const city = m ? m[1] : 'fukuoka', known = !!m;
   const area = (html.match(/href="\/simulator\.html\?area=([\d.]+)"/) || [])[1];
@@ -282,7 +287,7 @@ function tabbar(rel, html) {
     ['bath', `/${city}/bath/`, '대욕장'],
     ['family', `/${city}/family/`, '가족·3인'],
   ];
-  return `<nav class="tabbar" aria-label="바로가기"${known ? ` data-city="${city}"` : ''}>${tabs.map(([k, href, label]) => `<a class="tab-${k}${k === on ? ' on' : ''}" href="${href}"${k === on ? ' aria-current="page"' : ''}>${TAB_ICONS[k]}<span>${label}</span></a>`).join('')}</nav><script>(function(){try{var n=document.currentScript.previousElementSibling,c=n.getAttribute('data-city');if(c){localStorage.setItem('nmnr-city',c);return}c=localStorage.getItem('nmnr-city');if(!c||!/^(${slugs})$/.test(c))return;n.querySelector('.tab-city').href='/'+c+'.html';n.querySelector('.tab-bath').href='/'+c+'/bath/';n.querySelector('.tab-family').href='/'+c+'/family/'}catch(e){}})();</script>`;
+  return `<nav class="tabbar" aria-label="바로가기"${known ? ` data-city="${city}"` : ''}>${tabs.map(([k, href, label]) => `<a class="tab-${k}${k === on ? ' on' : ''}" href="${href}"${k === on ? ' aria-current="page"' : ''}>${TAB_ICONS[k]}<span>${label}</span></a>`).join('')}</nav><script>(function(){try{var n=document.currentScript.previousElementSibling,c=n.getAttribute('data-city');if(c){localStorage.setItem('nmnr-city',c);return}c=localStorage.getItem('nmnr-city');if(!c||!/^(${known ? savedSlugs : slugs})$/.test(c))return;n.querySelector('.tab-city').href='/'+c+'.html';n.querySelector('.tab-bath').href='/'+c+'/bath/';n.querySelector('.tab-family').href='/'+c+'/family/'}catch(e){}})();</script>`;
 }
 function addNaverAnalytics(dir) {
   for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
@@ -762,9 +767,12 @@ function homePage() {
   const file = path.join(root, 'index.html');
   let html = fs.readFileSync(file, 'utf8');
   const updated = maxDate(all), url = `${BASE}/`;
-  const title = `NoMoreNarrowRoom - 일본 호텔 방 크기·대욕장 비교 (${CITIES.map(c => c.name).join('·')})`;
-  const desc = `일본 호텔 ${all.length}곳의 2인 기본 객실 면적과 대욕장을 비교하세요. ${CITIES.map(c => c.name).join('·')} 대욕장 호텔, 방 넓은 호텔, 지역별 호텔을 호텔 공식 자료 기준으로 정리했습니다.`;
-  const img = card('home', {title: '일본 호텔 방 크기·대욕장 비교', sub: `${CITIES.map(c => c.name).join('·')} ${all.length}곳`});
+  // 홈의 title·description·공유 이미지는 나중에 더한 도시(newer)를 넣지 않아 그대로 둔다. 화면의 지도·목록·합계에는 모든 도시가 나온다.
+  const headNames = CITIES.filter(c => !c.newer).map(c => c.name).join('·');
+  const headCount = cityData.filter(({c}) => !c.newer).reduce((n, {hotels}) => n + hotels.length, 0);
+  const title = `NoMoreNarrowRoom - 일본 호텔 방 크기·대욕장 비교 (${headNames})`;
+  const desc = `일본 호텔 ${headCount}곳의 2인 기본 객실 면적과 대욕장을 비교하세요. ${headNames} 대욕장 호텔, 방 넓은 호텔, 지역별 호텔을 호텔 공식 자료 기준으로 정리했습니다.`;
+  const img = card('home', {title: '일본 호텔 방 크기·대욕장 비교', sub: `${headNames} ${headCount}곳`});
   const site = {'@context': 'https://schema.org', '@type': 'WebSite', name: cfg.siteName, alternateName: '노모어내로우룸', url: abs(url), inLanguage: 'ko-KR'};
   const head = headTags({title, desc, url, image: img, updated, jsonld: [site, webPageLd(title, desc, url, updated)]});
   html = replaceBetween(html, '<!-- seo-head:start -->', '<!-- seo-head:end -->', '\n' + head + '\n', (h, block) => h.replace(/<title>[\s\S]*?<\/title>\s*<meta name="description"[^>]*>/, block));
