@@ -40,6 +40,8 @@ const CITIES = [
     areas: {'나가사키역': 'nagasaki-station', '차이나타운·시안바시': 'chinatown-shianbashi', '오우라·글로버가든': 'oura-glover-garden', '이나사야마': 'inasayama'}},
   {slug: 'takamatsu', name: '다카마쓰', en: 'TAKAMATSU', file: 'takamatsu.html', added: true, newer: true, geo: {lat: 34.3428, lng: 134.0467, label: 'r'}, data: 'data/takamatsu-hotels.js',
     areas: {'다카마쓰역 주변': 'takamatsu-station', '가타하라마치·효고마치': 'katahara-hyogomachi', '가와라마치': 'kawaramachi', '중앙공원·리쓰린 방면': 'chuo-park'}},
+  {slug: 'shizuoka', name: '시즈오카', en: 'SHIZUOKA', file: 'shizuoka.html', added: true, newer: true, geo: {lat: 34.971728, lng: 138.389241, label: 'r'}, data: 'data/shizuoka-hotels.js',
+    areas: {'시즈오카역 앞': 'station', '고후쿠초 번화가': 'downtown', '시미즈': 'shimizu', '니혼다이라': 'nihondaira'}},
 ];
 // 렌터카로 다니는 도시만 같은 운영자의 렌트카 정보 사이트(로드트립위키) 해당 지역 글로 한 번 연결한다.
 // 링크 문구는 도시마다 다르게 두고, 호텔 상세 페이지에는 넣지 않는다(도시 페이지·무료 주차 페이지만).
@@ -128,6 +130,7 @@ const familyUrl = c => `${BASE}/${c.slug}/family/`;
 const parkingUrl = c => `${BASE}/${c.slug}/free-parking/`;   // 주차 정보(details.parking 객체)가 있는 도시만 생긴다
 // FAQ 재료: 검색창 자동완성·관련 질문(대욕장 이용방법·옷·문신·준비물·아기, 3인/4인, 숙박세, 객실 유형 차이)에 맞춘 공통 답변.
 const TAX = {
+  shizuoka: '시즈오카시는 숙박세를 걷지 않습니다. 온천 욕장을 이용하는 숙박객에게는 입탕세가 1인 1일 150엔 붙으며 13세 미만은 면제됩니다. (2026년 12월 기준, 예약 화면의 세금 안내도 확인하세요)',
   takamatsu: '가가와현 숙박세(1인 1박 200엔)는 2026년 12월에 의견을 받으려고 공개한 검토안 단계로, 시행일이 정해지지 않았습니다. 다카마쓰시에서 온천(광천) 대욕장이 있는 곳에 묵으면 입탕세(1인 1일 150엔, 12세 미만과 초등학생 이하 면제)가 붙을 수 있습니다. (2026년 12월 기준, 예약 화면의 세금 안내도 확인하세요)',
   nagasaki: '나가사키시는 숙박세로 1인 1박 요금이 1만 엔 미만이면 100엔, 1만 엔 이상 2만 엔 미만이면 200엔, 2만 엔 이상이면 500엔을 받으며, 2027년 4월 1일 숙박분부터는 6천 엔 미만 100엔, 6천 엔 이상 2만 엔 미만 300엔, 2만 엔 이상 500엔으로 바뀝니다. 온천(광천) 욕장이 있는 숙소에 묵으면 입탕세 1인 1박 150엔이 따로 붙으며 12세 미만은 면제됩니다. (2026년 12월 기준, 예약 화면의 세금 안내도 확인하세요)',
   kagoshima: '가고시마시에는 현재 숙박세가 없지만, 2027년 4월 1일 숙박분부터 1인 1박 200엔이 부과될 예정입니다. 그전에 예약했더라도 4월 1일 이후 숙박에는 적용됩니다(2026년 12월 기준, 예약 화면의 세금 안내도 확인하세요).',

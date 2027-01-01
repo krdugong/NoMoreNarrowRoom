@@ -13,7 +13,7 @@ const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&
 const paxCell = n => h => h[`pax${n}`] == null ? '미확인' : h[`pax${n}`] ? `${escapeHTML(h[`roomType${n}Pax`] || `${n}인 객실`)}${Number.isFinite(h[`minRoom${n}Pax`]) ? ` ${h[`minRoom${n}Pax`]}㎡` : ''}` : `${n}인 플랜 없음`;
 const hasFeature = (h, key) => key === 'all' || Boolean(h.bath === true && h.bathFeatures && h.bathFeatures[key]);
 // 호텔 페이지 주소. scripts/build-seo.cjs의 hotelSlug와 같은 규칙이에요(후쿠오카만 id에 도시 이름이 없어요).
-const hotelSlug = h => /^(tokyo|osaka|kyoto|sapporo|nagoya|okinawa|kumamoto|beppu|matsuyama|kagoshima|nagasaki|takamatsu)_/.test(h.id) ? h.id.replace(/_/g, '-') : `fukuoka-${h.id}`;
+const hotelSlug = h => /^(tokyo|osaka|kyoto|sapporo|nagoya|okinawa|kumamoto|beppu|matsuyama|kagoshima|nagasaki|takamatsu|shizuoka)_/.test(h.id) ? h.id.replace(/_/g, '-') : `fukuoka-${h.id}`;
 const hotelUrl = h => `/hotel/${hotelSlug(h)}/`;
 // trip_sub2로 어느 자리에서 눌렀는지 구분해요.
 const tripLink = (h, slot) => h.tripUrl ? `<a class="price-button" href="${escapeHTML(`${h.tripUrl}&trip_sub2=${slot}`)}" data-track="${escapeHTML(h.name)}" target="_blank" rel="sponsored nofollow noopener" aria-label="${escapeHTML(h.name)} 트립닷컴에서 가격 보기 · 새 탭">가격 보기</a>` : '';
