@@ -6983,6 +6983,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 74,
     "tripHotelId": "703513",
+    "naverUrl": "https://naver.me/GB3GPvzv",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=35773&hotelId=703513&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오타루역 도보 5분 안팎 · 미스트 사우나 대욕장, 3~4인실 있음",
     "location": {
@@ -7094,6 +7095,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선(공식 자료를 볼 수 없으면 현지 예약 사이트 객실 정보) · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 75,
     "tripHotelId": "703475",
+    "naverUrl": "https://naver.me/58qCujcr",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=35773&hotelId=703475&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "운하 쪽 객실·오타루역 도보 7분 · 대욕장은 없고 30~57㎡ 대형 객실로 3~5인 가능",
     "location": {

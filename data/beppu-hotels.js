@@ -14,6 +14,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 1,
     "tripHotelId": "703533",
+    "naverUrl": "https://naver.me/xXnRXbXf",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=703533&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역에서 무료 셔틀 약 10분 · 벳푸만이 보이는 전망 노천온천 다나유",
     "location": {
@@ -103,6 +104,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 2,
     "tripHotelId": "112864248",
+    "naverUrl": "https://naver.me/xHE5OobZ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=112864248&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역 도보 1분 · 최상층 천연온천 노천탕과 셀프 로일리 사우나",
     "location": {
@@ -335,6 +337,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 4,
     "tripHotelId": "706107",
+    "naverUrl": "https://naver.me/xeFdm9h4",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=706107&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역 도보 5분 · 길 건너 편의점, 무료 주차와 온천 대욕장",
     "location": {
@@ -442,6 +445,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 5,
     "tripHotelId": "6319522",
+    "naverUrl": "https://naver.me/xNpFStCt",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=6319522&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "전 객실 원천 가케나가시 온천 · 옆 자매 호텔의 인피니티 노천탕도 이용",
     "location": {
@@ -527,6 +531,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 6,
     "tripHotelId": "703833",
+    "naverUrl": "https://naver.me/GJZ2KvfN",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=703833&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역 도보 10분 · 전 객실에 온천, 7층 전망 노천탕과 사우나",
     "location": {
@@ -630,6 +635,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 7,
     "tripHotelId": "81344670",
+    "naverUrl": "https://naver.me/xEX5D2n5",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=81344670&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역 동쪽 출구 도보 3분 · 옆 자매 호텔의 온천 노천탕 무료 이용",
     "location": {
@@ -728,6 +734,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 8,
     "tripHotelId": "703530",
+    "naverUrl": "https://naver.me/G3vqD4tj",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=703530&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역 도보 8분 · 6층에서 벳푸만을 보는 원천 가케나가시 대욕장",
     "location": {
@@ -826,6 +833,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 9,
     "tripHotelId": "27391867",
+    "naverUrl": "https://naver.me/GsBrEWwK",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=27391867&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역에서 무료 셔틀 약 20분 · 묘반온천 노천탕과 인피니티 풀",
     "location": {
@@ -928,6 +936,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 10,
     "tripHotelId": "706136",
+    "naverUrl": "https://naver.me/xM5VIpXO",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=706136&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역 서쪽 출구 도보 7분 · 원천 가케나가시 노천탕과 목욕 후 아이스캔디",
     "location": {
@@ -1034,6 +1043,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 11,
     "tripHotelId": "61630645",
+    "naverUrl": "https://naver.me/xQJfahns",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=61630645&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역 동쪽 출구 도보 1분 · 천연온천 대욕장이 있는 비즈니스 호텔",
     "location": {
@@ -1136,6 +1146,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 12,
     "tripHotelId": "1652289",
+    "naverUrl": "https://naver.me/G5kiTIIZ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=1652289&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역 도보 10분 · 전 객실 38㎡ 이상, 6층 노천탕과 대욕장 온천",
     "location": {
@@ -1253,6 +1264,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 13,
     "tripHotelId": "705345",
+    "naverUrl": "https://naver.me/xCjTVOYq",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=705345&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역 도보 7분 · 11층 노천탕에서 벳푸만 전망, 객실도 넓은 편",
     "location": {
@@ -1365,6 +1377,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 14,
     "tripHotelId": "1182137",
+    "naverUrl": "https://naver.me/FtoJFpQX",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=1182137&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역 도보 8분 · 2층 온천 대욕장에 노천탕, 기타하마 버스정류장 바로 앞",
     "location": {
@@ -1473,6 +1486,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 15,
     "tripHotelId": "71958122",
+    "naverUrl": "https://naver.me/x2YRWy9h",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=71958122&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역 바로 앞 · 원천 그대로 흘리는 뿌연 온천수, 무료 주차",
     "location": {
@@ -1580,6 +1594,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 16,
     "tripHotelId": "706100",
+    "naverUrl": "https://naver.me/xIFmcOA1",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=706100&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역 도보 3분 · 원천 온천 대욕장에 사우나와 냉탕, 남탕에는 노천 항아리탕",
     "location": {
@@ -1707,6 +1722,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 17,
     "tripHotelId": "2512687",
+    "naverUrl": "https://naver.me/xB7Z8P29",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=2512687&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역 도보 1분 · 원천 온천 대욕장, 자매 숙소 온천도 무료",
     "location": {
@@ -1809,6 +1825,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 18,
     "tripHotelId": "63424430",
+    "naverUrl": "https://naver.me/58qCcpoZ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=63424430&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역 택시 약 15분 · 전 객실 오션뷰에 원천 반노천탕이 딸린 아트 리조트",
     "location": {
@@ -1890,6 +1907,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 19,
     "tripHotelId": "703864",
+    "naverUrl": "https://naver.me/FYrSTXzq",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=703864&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역 서쪽 출구 도보 1분 · 17㎡부터 시작하는 2인 객실, 가족용 화양실",
     "location": {
@@ -1988,6 +2006,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 20,
     "tripHotelId": "121758577",
+    "naverUrl": "https://naver.me/Ge7uIrYo",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=4828&hotelId=121758577&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "벳푸역 도보 1분 · 역 바로 앞 아파호텔, 객실 욕실만 있음",
     "location": {

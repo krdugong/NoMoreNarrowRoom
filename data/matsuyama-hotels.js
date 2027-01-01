@@ -14,6 +14,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 1,
     "tripHotelId": "13728087",
+    "naverUrl": "https://naver.me/GFsK9ZV6",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1698&hotelId=13728087&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오카이도역 도보 2분 · 13층 천연온천 노천탕과 사우나",
     "location": {
@@ -131,6 +132,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 2,
     "tripHotelId": "5518655",
+    "naverUrl": "https://naver.me/xTyNhqCR",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1698&hotelId=5518655&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오카이도역 바로 앞 · 최상층 노천탕과 사우나, 온천수는 아님",
     "location": {
@@ -352,6 +354,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 4,
     "tripHotelId": "134224048",
+    "naverUrl": "https://naver.me/FsojApNz",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1698&hotelId=134224048&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오카이도역 도보 1분 · 대욕장은 없고 3~4인용 객실이 있음",
     "location": {
@@ -444,6 +447,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 5,
     "tripHotelId": "60103226",
+    "naverUrl": "https://naver.me/xllHRrZ1",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1698&hotelId=60103226&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오카이도역 도보 1분 · 전 객실 씻는 곳이 따로 있는 욕실",
     "location": {
@@ -532,6 +536,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 6,
     "tripHotelId": "704863",
+    "naverUrl": "https://naver.me/5CC5a8T2",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1698&hotelId=704863&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "도고온천역 도보 5분 · 도고 시내를 내려다보는 전망 노천탕",
     "location": {
@@ -756,6 +761,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 8,
     "tripHotelId": "2195121",
+    "naverUrl": "https://naver.me/5wrRyfvk",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1698&hotelId=2195121&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "도고온천역 도보 3분 · 도고온천 노천탕과 사우나를 갖춘 노포 료칸",
     "location": {
@@ -866,6 +872,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 9,
     "tripHotelId": "4124724",
+    "naverUrl": "https://naver.me/FWTM2O2L",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1698&hotelId=4124724&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오카이도역 도보 1분 · 대욕장은 없음, 별관에 넓은 가족용 객실",
     "location": {
@@ -959,6 +966,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 10,
     "tripHotelId": "704859",
+    "naverUrl": "https://naver.me/x52s4puO",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1698&hotelId=704859&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "도고온천역 도보 9분(무료 송영) · 여러 노천탕을 도는 도고온천 료칸",
     "location": {
@@ -1178,6 +1186,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 12,
     "tripHotelId": "1647352",
+    "naverUrl": "https://naver.me/xM5VIV6q",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1698&hotelId=1647352&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "도고온천 본관 바로 앞 · 도고온천역 도보 5분",
     "location": {
@@ -1265,6 +1274,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 13,
     "tripHotelId": "63300992",
+    "naverUrl": "https://naver.me/xZKSywae",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1698&hotelId=63300992&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "마쓰야마시역 도보 4분 · 무료 조식을 주는 비즈니스호텔",
     "location": {
@@ -1345,6 +1355,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 14,
     "tripHotelId": "1643114",
+    "naverUrl": "https://naver.me/xTyNtD2e",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1698&hotelId=1643114&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오카이도 정류장 바로 앞 · ANA 계열 대형 호텔",
     "location": {
@@ -1438,6 +1449,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 15,
     "tripHotelId": "705815",
+    "naverUrl": "https://naver.me/58qCuxog",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1698&hotelId=705815&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오카이도 정류장 도보 4분 · 원천 그대로 흘려보내는 천연온천 대욕장",
     "location": {
@@ -1551,6 +1563,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 16,
     "tripHotelId": "704040",
+    "naverUrl": "https://naver.me/GjyN5BnG",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1698&hotelId=704040&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "가쓰야마초 정류장 도보 1분",
     "location": {
@@ -1637,6 +1650,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 17,
     "tripHotelId": "1182002",
+    "naverUrl": "https://naver.me/xfbv66Go",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1698&hotelId=1182002&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "마쓰야마시역 도보 8분 · 마쓰야마성이 보이는 객실",
     "location": {
@@ -1729,6 +1743,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 18,
     "tripHotelId": "1498408",
+    "naverUrl": "https://naver.me/x9VygCLQ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1698&hotelId=1498408&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "도고온천역 도보 5분 · 온천 대욕장과 노천탕, 로우류 사우나",
     "location": {
@@ -1840,6 +1855,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 19,
     "tripHotelId": "1650264",
+    "naverUrl": "https://naver.me/xXnRX9DI",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1698&hotelId=1650264&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "가쓰야마초 정류장 도보 5분 · 신관 8층 대욕장과 노천탕",
     "location": {

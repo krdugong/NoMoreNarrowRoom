@@ -4559,6 +4559,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://dormy-hotels.com/dormyinn/hotels/ginza/rooms/",
     "reviewNote": "긴자 일정 중심으로 비교할 대욕장 호텔",
     "tripHotelId": "76219489",
+    "naverUrl": "https://naver.me/xKywm0Jp",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=76219489&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad380644/",
     "location": {
@@ -4773,6 +4774,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://dormy-hotels.com/dormyinn/hotels/kanda/rooms/",
     "reviewNote": "간다 일정 중심으로 비교할 대욕장 호텔",
     "tripHotelId": "6654236",
+    "naverUrl": "https://naver.me/xxoMjdAV",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=6654236&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad377788/",
     "location": {
@@ -4997,6 +4999,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://dormy-hotels.com/dormyinn/hotels/asakusa/rooms/",
     "reviewNote": "아사쿠사 일정 중심으로 비교할 대욕장 호텔",
     "tripHotelId": "686843",
+    "naverUrl": "https://naver.me/GKICwteF",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=686843&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad320300/",
     "location": {
@@ -5187,6 +5190,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://dormy-hotels.com/dormyinn/hotels/ikebukuro/rooms/",
     "reviewNote": "이케부쿠로 일정 중심으로 비교할 대욕장 호텔",
     "tripHotelId": "60161497",
+    "naverUrl": "https://naver.me/5NeGD9NK",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=60161497&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad316836/",
     "location": {
@@ -5293,6 +5297,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://dormy-hotels.com/dormyinn/hotels/nono_asakusa/rooms/",
     "reviewNote": "아사쿠사 일정 중심으로 비교할 대욕장 호텔",
     "tripHotelId": "37973913",
+    "naverUrl": "https://naver.me/FEgV5W3d",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=37973913&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad334364/",
     "location": {
@@ -5393,6 +5398,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://dormy-hotels.com/dormyinn/hotels/nono_asakusabettei/rooms/",
     "reviewNote": "아사쿠사 일정 중심으로 비교할 대욕장 호텔",
     "tripHotelId": "111981165",
+    "naverUrl": "https://naver.me/5vJyNJli",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=111981165&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad330455/",
     "location": {
@@ -5882,6 +5888,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.uds-hotels.com/yuen/shinjuku/",
     "reviewNote": "신주쿠 일정 중심으로 비교할 대욕장 호텔",
     "tripHotelId": "32579406",
+    "naverUrl": "https://naver.me/5mvRnV42",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=32579406&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad315830/",
     "location": {
@@ -6876,6 +6883,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.jalan.net/yad375033/room/",
     "reviewNote": "롯폰기역 5번 출구 도보 6분 · 최상층 대욕장과 노천탕",
     "tripHotelId": "123268818",
+    "naverUrl": "https://naver.me/5FD68Yz6",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=123268818&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad375033/",
     "location": {
@@ -7464,6 +7472,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.jalan.net/yad390378/room/",
     "reviewNote": "쿠라마에역 도보 2분 · 최상층 대욕장과 노천탕",
     "tripHotelId": "22936059",
+    "naverUrl": "https://naver.me/5LQJRdap",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=22936059&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad390378/",
     "location": {
@@ -7570,6 +7579,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://kanzashi-tokyoasakusa.com/rooms/",
     "reviewNote": "아사쿠사역(쓰쿠바 익스프레스) 도보 4분 · 24㎡ 트리플룸과 옥상 테라스",
     "tripHotelId": "72148412",
+    "naverUrl": "https://naver.me/GHLaAcrY",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=72148412&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad372875/",
     "location": {
@@ -7913,6 +7923,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.superhotel.co.jp/h_links/ikebukuro/gallery.html",
     "reviewNote": "이케부쿠로역 도보 약 7분 · 고농도 인공 탄산천 대욕장(천연온천 아님), 트리플룸 13㎡",
     "tripHotelId": "2863616",
+    "naverUrl": "https://naver.me/5K6XxtWz",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=2863616&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad351775/",
     "location": {
@@ -8304,6 +8315,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.jalan.net/yad333633/room/",
     "reviewNote": "신주쿠교엔마에역 도보 1분 · 지하 1층 대욕장",
     "tripHotelId": "22936682",
+    "naverUrl": "https://naver.me/5Hyl3uR9",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=22936682&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad333633/",
     "location": {
@@ -8521,6 +8533,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://nippon-seinenkan.or.jp/room/room_superior.html",
     "reviewNote": "가이엔마에역 도보 5분 · 10층 대욕장, 1층 패밀리마트",
     "tripHotelId": "8592221",
+    "naverUrl": "https://naver.me/5Hyl34hG",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=8592221&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://nippon-seinenkan.or.jp/facility/",
     "location": {
@@ -8638,6 +8651,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.panpacific.com/ja/hotels-and-resorts/hotel-groove-shinjuku/sleep/superior-room.html",
     "reviewNote": "서부신주쿠역 도보 1분 · 2023년 개관, 슈페리어 21~22㎡부터",
     "tripHotelId": "104599557",
+    "naverUrl": "https://naver.me/FkaBFrvQ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=104599557&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad350894/",
     "location": {
@@ -9010,6 +9024,7 @@ window.NMNR_HOTELS = [
     "officialSourceUrl": "https://www.centurion-hotel.com/ikebukuro/rooms/",
     "reviewNote": "이케부쿠로역 도보 3분 · 1층 편의점, 스탠더드 더블 14㎡부터",
     "tripHotelId": "2199152",
+    "naverUrl": "https://naver.me/x4l58Ydi",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=228&hotelId=2199152&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad393933/",
     "location": {
@@ -9099,6 +9114,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "reviewNote": "바샤미치역 도보 3분 · 대욕전 노천탕, 더블 11㎡부터 · 15㎡ 트리플",
     "tripHotelId": "123269106",
+    "naverUrl": "https://naver.me/5c8Rrxna",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=123269106&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad302874/",
     "location": {
@@ -9203,6 +9219,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "reviewNote": "간나이역 도보 1분 · 사우나·노천탕 대욕장, 세미더블 9㎡부터",
     "tripHotelId": "123274404",
+    "naverUrl": "https://naver.me/GgUbwpzU",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=123274404&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad316084/",
     "location": {
@@ -9410,6 +9427,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "reviewNote": "요코하마역 서쪽 출구 도보 7분 · 대욕장, 스탠더드 더블 16㎡부터, 24㎡ 3인·46㎡ 4인",
     "tripHotelId": "706207",
+    "naverUrl": "https://naver.me/F3EcnkRW",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=706207&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://hotel-plumm.jp/publicbath/",
     "location": {
@@ -9513,6 +9531,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "reviewNote": "미나토미라이역 도보 1분 · 36㎡ 킹부터, 38.7㎡ 3인실·92.6㎡ 스위트 4인",
     "tripHotelId": "704012",
+    "naverUrl": "https://naver.me/FXnyMEoT",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=704012&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad336041/",
     "location": {
@@ -9606,6 +9625,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "reviewNote": "고가네초역 도보 2분 · 세미더블 12㎡, 23㎡ 트리플·34㎡ 4인실",
     "tripHotelId": "993487",
+    "naverUrl": "https://naver.me/FXnyMnKr",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=993487&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad375000/",
     "location": {
@@ -9704,6 +9724,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "reviewNote": "신타카시마역 도보 7분 · 2026년 4월 개업, 34㎡ 트윈 패밀리룸(3인)",
     "tripHotelId": "133091249",
+    "naverUrl": "https://naver.me/FRoaqhgK",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=133091249&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad386213/",
     "location": {
@@ -9797,6 +9818,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "reviewNote": "미나토미라이역 도보 5분 · 전 객실 21층 이상, 스카이 풀, 32.6㎡ 3인실",
     "tripHotelId": "101018444",
+    "naverUrl": "https://naver.me/xjYSIx3V",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=101018444&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad366664/",
     "location": {
@@ -9880,6 +9902,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "reviewNote": "사쿠라기초역 도보 1분 · 22㎡ 더블부터, 바다 쪽 30㎡ 트리플·48㎡ 4베드룸",
     "tripHotelId": "704013",
+    "naverUrl": "https://naver.me/5QsmlIsD",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=271&hotelId=704013&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "bathSourceUrl": "https://www.jalan.net/yad362198/",
     "location": {

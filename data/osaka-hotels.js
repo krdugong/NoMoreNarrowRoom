@@ -6606,6 +6606,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 69,
     "tripHotelId": "60051844",
+    "naverUrl": "https://naver.me/FetmuNeK",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=423&hotelId=60051844&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "산노미야역 도보 7분 · 인공 탄산천 대욕장 무료, 트윈(22㎡)에 3~4인 숙박 가능(침대 하나에 2명)",
     "location": {
@@ -6818,6 +6819,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2026-12-15)",
     "popularityRank": 71,
     "tripHotelId": "56976008",
+    "naverUrl": "https://naver.me/F8lEtuN4",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=423&hotelId=56976008&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "모토마치역 도보 4분 · 난킨마치 바로 옆, 최상층 천연온천 노천탕과 고온 사우나",
     "location": {

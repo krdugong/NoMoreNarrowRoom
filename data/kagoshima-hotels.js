@@ -14,6 +14,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 1,
     "tripHotelId": "705443",
+    "naverUrl": "https://naver.me/5JqjMd3W",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=705443&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "고지대 전망 노천온천에서 사쿠라지마 조망 · 무료 셔틀버스 운행",
     "location": {
@@ -133,6 +134,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 2,
     "tripHotelId": "105156451",
+    "naverUrl": "https://naver.me/xUZdCcv8",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=105156451&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "전 객실 35㎡ 이상 · 투숙객 전용 원천 온천",
     "location": {
@@ -242,6 +244,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 3,
     "tripHotelId": "705553",
+    "naverUrl": "https://naver.me/FvTpxwpD",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=705553&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "가고시마추오역 도보 3분 · 1층에서 공항버스 이용",
     "location": {
@@ -330,6 +333,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 4,
     "tripHotelId": "705566",
+    "naverUrl": "https://naver.me/xjYSICVH",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=705566&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "최상층 천연온천 노천탕과 고온 사우나 · 텐몬칸 인근",
     "location": {
@@ -441,6 +445,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 5,
     "tripHotelId": "705441",
+    "naverUrl": "https://naver.me/FIcHleRD",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=705441&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "텐몬칸도리 전차 정류장 도보 약 1분",
     "location": {
@@ -529,6 +534,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 6,
     "tripHotelId": "705506",
+    "naverUrl": "https://naver.me/FiPcT7Ky",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=705506&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "텐몬칸 위치 · 칫솔·면도기는 객실에 두지 않음",
     "location": {
@@ -610,6 +616,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 7,
     "tripHotelId": "97354692",
+    "naverUrl": "https://naver.me/xXnRXIDs",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=97354692&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "텐몬칸도리 전차 정류장 도보 1분 · 전 객실 의류관리기",
     "location": {
@@ -700,6 +707,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 8,
     "tripHotelId": "705431",
+    "naverUrl": "https://naver.me/FHOEsxtL",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=705431&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "가고시마추오역 직결",
     "location": {
@@ -783,6 +791,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 9,
     "tripHotelId": "124582676",
+    "naverUrl": "https://naver.me/IMZ6bH47",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=124582676&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "타타미룸·벙크룸 등 넓은 객실 · 일부 객실에 전용 사우나",
     "location": {
@@ -876,6 +885,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 10,
     "tripHotelId": "704056",
+    "naverUrl": "https://naver.me/GahWmHcp",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=704056&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "아사히도리 전차 정류장 바로 앞 · 자체 주차장",
     "location": {
@@ -969,6 +979,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 11,
     "tripHotelId": "91787999",
+    "naverUrl": "https://naver.me/5t7nBPYW",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=91787999&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "텐몬칸도리 전차 정류장 도보 1분 · 전 객실 21㎡ 이상에 욕실과 화장실 분리",
     "location": {
@@ -1051,6 +1062,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 12,
     "tripHotelId": "124751758",
+    "naverUrl": "https://naver.me/FBMPAf30",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=124751758&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "다카미바바 전차 정류장 바로 앞 · 투숙객 무료 인공 탄산천 대욕장",
     "location": {
@@ -1167,6 +1179,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 13,
     "tripHotelId": "71957985",
+    "naverUrl": "https://naver.me/FqInjgGe",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=71957985&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "가고시마추오역 도보 5분 · 원천을 그대로 흘려 쓰는 천연온천",
     "location": {
@@ -1282,6 +1295,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 14,
     "tripHotelId": "704878",
+    "naverUrl": "https://naver.me/xNpFSMjc",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=704878&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "13층 전망 온천에서 사쿠라지마 조망 · 중앙역 무료 셔틀",
     "location": {
@@ -1398,6 +1412,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 15,
     "tripHotelId": "704167",
+    "naverUrl": "https://naver.me/GdTDFXzt",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=704167&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "사쿠라지마 조망 객실과 수영복을 입고 들어가는 야외 온천 스파",
     "location": {
@@ -1494,6 +1509,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 16,
     "tripHotelId": "705440",
+    "naverUrl": "https://naver.me/5qLQYeaW",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=705440&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "다카미바바 전차 정류장 도보 2분 · 텐몬칸 도보 5분",
     "location": {
@@ -1597,6 +1613,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 17,
     "tripHotelId": "705445",
+    "naverUrl": "https://naver.me/5ECz50Hg",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=705445&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "텐몬칸 가까이 · 남성 대욕장·사우나와 여성 예약제 암반욕",
     "location": {
@@ -1840,6 +1857,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 19,
     "tripHotelId": "705544",
+    "naverUrl": "https://naver.me/5Z1Q2VJx",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=705544&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "다카미바바 전차 정류장 도보 1분 · 남녀 인공온천 대욕장과 조식 뷔페",
     "location": {
@@ -1954,6 +1972,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 20,
     "tripHotelId": "2503327",
+    "naverUrl": "https://naver.me/5vJy67tU",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=735&hotelId=2503327&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "가고시마추오역 서쪽 출구 도보 1분",
     "location": {
