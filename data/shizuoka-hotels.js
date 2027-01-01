@@ -14,6 +14,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 1,
     "tripHotelId": "57324600",
+    "naverUrl": "https://naver.me/xxoMDMrZ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=57324600&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "시즈오카역 북쪽 출구 도보 10분 · 꼭대기 14층에 노천탕 딸린 천연온천",
     "location": {
@@ -136,6 +137,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 2,
     "tripHotelId": "1636257",
+    "naverUrl": "https://naver.me/x9VyMg6e",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=1636257&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "니혼다이라 언덕 위 26㎡부터 시작하는 넉넉한 객실 · 시즈오카역에서 셔틀버스 운행",
     "location": {
@@ -223,6 +225,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 3,
     "tripHotelId": "704675",
+    "naverUrl": "https://naver.me/5AuBEod4",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=704675&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "역 도보 1분 시티호텔 · 18㎡ 더블부터 68㎡ 스위트까지 객실 선택 폭이 넓음",
     "location": {
@@ -316,6 +319,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 4,
     "tripHotelId": "105833927",
+    "naverUrl": "https://naver.me/xiLaNRyz",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=105833927&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "9층 대욕장은 시간대별 남녀 교대 · 여럿이 묵는 75㎡ 객실이 1실",
     "location": {
@@ -428,6 +432,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 5,
     "tripHotelId": "6413373",
+    "naverUrl": "https://naver.me/xnORkDhF",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=6413373&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "일본식 정원 후게쓰로가 내다보이는 객실이 있는 역 도보 5분 호텔 · 시몬스 침대",
     "location": {
@@ -516,6 +521,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 6,
     "tripHotelId": "704620",
+    "naverUrl": "https://naver.me/x0OgTW0S",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=704620&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "남쪽 출구 바로 앞, 객실은 18층 이상 · 싱글도 24㎡로 여유로운 편",
     "location": {
@@ -608,6 +614,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 7,
     "tripHotelId": "28689814",
+    "naverUrl": "https://naver.me/GxriFMbf",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=28689814&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "신시즈오카역 코앞 번화가 · 트윈 객실은 씻는 공간이 딸린 욕실",
     "location": {
@@ -700,6 +707,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 8,
     "tripHotelId": "1674316",
+    "naverUrl": "https://naver.me/Fjm08X3h",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=1674316&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "역 남쪽 출구 도보 2분 · 싱글에도 더블 침대, 디럭스 트윈은 욕실과 화장실 분리",
     "location": {
@@ -783,6 +791,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 9,
     "tripHotelId": "1642080",
+    "naverUrl": "https://naver.me/FSvG2Cli",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=1642080&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "고후쿠초 번화가 · 44㎡ 트윈은 미니 싱크와 전자레인지를 갖춰 길게 묵기 좋음",
     "location": {
@@ -870,6 +879,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 10,
     "tripHotelId": "2199090",
+    "naverUrl": "https://naver.me/5Jqj63nF",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=2199090&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "저녁 해피아워와 무료 조식이 있는 역 도보 3분 숙소 · 남녀 따로 쓰는 대욕장",
     "location": {
@@ -976,6 +986,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 11,
     "tripHotelId": "706553",
+    "naverUrl": "https://naver.me/FKGWCTsb",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=706553&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "시미즈역 서구 도보 2분 · 로비에서 와인과 지역 술, 시즈오카 차를 웰컴 드링크로 내줘요",
     "location": {
@@ -1064,6 +1075,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 12,
     "tripHotelId": "76325095",
+    "naverUrl": "https://naver.me/5DZzfez7",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=76325095&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "키즈룸과 남녀 대욕장을 갖췄고 저녁마다 무료 해피아워가 열려요",
     "location": {
@@ -1280,6 +1292,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 14,
     "tripHotelId": "6999162",
+    "naverUrl": "https://naver.me/Ghw6xypk",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=6999162&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "1층이 편의점이고, 2층에서는 시즈오카 차와 지역 맥주를 즐길 수 있어요",
     "location": {
@@ -1362,6 +1375,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 15,
     "tripHotelId": "1636179",
+    "naverUrl": "https://naver.me/5hoqnmmH",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=1636179&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "다다미 화양실이 있는 역 도보 3분 숙소, 아침 식사는 무료예요",
     "location": {
@@ -1455,6 +1469,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 16,
     "tripHotelId": "13661194",
+    "naverUrl": "https://naver.me/GEdogDuO",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=13661194&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "13㎡ 방은 흡연실이고 금연실은 15㎡부터예요. 옥상 정원에서 쉬어 갈 수 있어요",
     "location": {
@@ -1536,6 +1551,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 17,
     "tripHotelId": "123269696",
+    "naverUrl": "https://naver.me/GYDIHhO6",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=123269696&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "료가에초 번화가가 걸어갈 거리라 저녁 먹으러 나가기 좋아요",
     "location": {
@@ -1627,6 +1643,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 18,
     "tripHotelId": "703963",
+    "naverUrl": "https://naver.me/GfrlYojR",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=703963&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "JR 시미즈역에서 3분 · 전 객실이 욕실과 화장실 분리형이에요",
     "location": {
@@ -1709,6 +1726,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 19,
     "tripHotelId": "70279758",
+    "naverUrl": "https://naver.me/xxoMeqEv",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=70279758&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "아침 6시 30분부터 현지산 고시히카리 주먹밥 조식을 무료로 먹을 수 있어요",
     "location": {
@@ -1790,6 +1808,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 20,
     "tripHotelId": "23198422",
+    "naverUrl": "https://naver.me/xzHNSzAe",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=1176&hotelId=23198422&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "야이즈산 다시를 부어 먹는 오차즈케가 무료 뷔페 조식에 나와요",
     "location": {

@@ -14,6 +14,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 1,
     "tripHotelId": "52527045",
+    "naverUrl": "https://naver.me/GzdyeWH8",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=52527045&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "차이나타운 구경 뒤 노천탕에서 시가지 야경 보기 좋은 위치 · 대욕장에는 수건이 없어 객실에서 챙겨 가야 해요",
     "location": {
@@ -134,6 +135,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 2,
     "tripHotelId": "59411022",
+    "naverUrl": "https://naver.me/FIcH3GZZ",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=59411022&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "맨 위층 온천에 노천탕과 항아리탕까지 있어요 · 밤에는 야식 소바, 목욕 뒤에는 아이스크림 제공",
     "location": {
@@ -256,6 +258,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 3,
     "tripHotelId": "2199712",
+    "naverUrl": "https://naver.me/G9UMBaDW",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=2199712&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "간코도리 전차 정류장 바로 앞 · 객실에 마사지 기기를 갖춰 많이 걸은 날 쓰기 좋아요",
     "location": {
@@ -344,6 +347,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 4,
     "tripHotelId": "76114194",
+    "naverUrl": "https://naver.me/Ix0Fotyv",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=76114194&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "나가사키역에서 보행 데크로 이어져 짐이 많아도 편해요 · 가장 작은 객실도 30㎡를 넘어요",
     "location": {
@@ -448,6 +452,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 5,
     "tripHotelId": "704182",
+    "naverUrl": "https://naver.me/5qLQxpRT",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=704182&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "JR 나가사키역 바로 옆 대형 호텔 · 56㎡ 화실과 화양실이 있어 아이 동반 가족이 고를 만해요",
     "location": {
@@ -541,6 +546,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 6,
     "tripHotelId": "115931073",
+    "naverUrl": "https://naver.me/x3cKBh1L",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=115931073&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "역 건물에 붙은 호텔로 전 객실 36㎡ 이상 · 프리미엄 객실은 발코니에서 항구나 산을 볼 수 있어요",
     "location": {
@@ -629,6 +635,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 7,
     "tripHotelId": "121203156",
+    "naverUrl": "https://naver.me/5rewadkF",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=121203156&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "축구장 전망 객실이 있는 스타디움 복합시설 · 사우나와 수영장 쪽은 수영복이 필요해요",
     "location": {
@@ -751,6 +758,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 8,
     "tripHotelId": "1935870",
+    "naverUrl": "https://naver.me/FaeYmLzt",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=1935870&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "역 동쪽 출구에서 몇 분 거리 · 객실 대부분을 차지하는 스탠다드 더블은 15㎡로 아담해요",
     "location": {
@@ -832,6 +840,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 9,
     "tripHotelId": "704185",
+    "naverUrl": "https://naver.me/FnsOPAYE",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=704185&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "포르투갈풍 인테리어와 테라코타 바닥 객실 · 오우라 지역 관광에 편한 전차 정류장 앞",
     "location": {
@@ -915,6 +924,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 10,
     "tripHotelId": "1679023",
+    "naverUrl": "https://naver.me/GEdogRI9",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=1679023&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "신치 차이나타운 산책이 쉬운 위치 · 객실 선택 폭이 넓은 171실 시티호텔",
     "location": {
@@ -1003,6 +1013,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 11,
     "tripHotelId": "1646013",
+    "naverUrl": "https://naver.me/5Gc1iKDy",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=1646013&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "5층 라돈 인공온천과 냉탕 딸린 사우나 · 6층 모던 화실은 4명까지",
     "location": {
@@ -1100,6 +1111,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 12,
     "tripHotelId": "44993982",
+    "naverUrl": "https://naver.me/Ix0FoyMW",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=44993982&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "11층 노천탕이 있는 콤팩트 호텔 · 공항버스 정류장에서 걸어서 1분",
     "location": {
@@ -1212,6 +1224,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 13,
     "tripHotelId": "3123187",
+    "naverUrl": "https://naver.me/FFqD24O5",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=3123187&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "시안바시 전차 정류장 코앞의 번화가 숙소예요. 18㎡ 방의 공식 안내 정원은 1명이에요",
     "location": {
@@ -1300,6 +1313,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 14,
     "tripHotelId": "1642091",
+    "naverUrl": "https://naver.me/xUZdIAAi",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=1642091&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "객실이 모두 46㎡ 이상인 언덕 위 리조트 · 나가사키역 무료 셔틀과 인피니티 풀",
     "location": {
@@ -1377,6 +1391,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 15,
     "tripHotelId": "120039678",
+    "naverUrl": "https://naver.me/FHOE4biC",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=120039678&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "미나미야마테의 옛 건물을 되살린 본관 · 흰 아치창과 스테인드글라스 조식당",
     "location": {
@@ -1442,6 +1457,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 16,
     "tripHotelId": "2158536",
+    "naverUrl": "https://naver.me/xzHNpG39",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=2158536&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "오우라천주당·글로버가든 관광에 편한 언덕 아래 호텔 · 4명용 프리미엄 트윈 있음",
     "location": {
@@ -1535,6 +1551,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 17,
     "tripHotelId": "704175",
+    "naverUrl": "https://naver.me/5FD6Ce1P",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=704175&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "이나사야마 중턱 전망 온천에서 보는 야경 · 2026년 4월 새 단장, 화실 중심",
     "location": {
@@ -1634,6 +1651,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 18,
     "tripHotelId": "21145029",
+    "naverUrl": "https://naver.me/xCjTN7QX",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=21145029&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "나가사키역 동쪽 출구에서 4분 · 잠자리 위주로 고르는 9㎡ 초소형 객실",
     "location": {
@@ -1726,6 +1744,7 @@ window.NMNR_HOTELS = [
     "verification": "공식 객실 자료 우선 · 대욕장 여부: 현지 예약 사이트 온천·목욕 시설정보 확인(2027-01-01)",
     "popularityRank": 19,
     "tripHotelId": "2134894",
+    "naverUrl": "https://naver.me/G5kia6F7",
     "tripUrl": "https://kr.trip.com/hotels/detail/?cityId=205&hotelId=2134894&adult=2&children=0&crn=1&curr=KRW&locale=ko-KR&Allianceid=9983863&SID=328153393&trip_sub1=nmnr&trip_sub3=D20191775",
     "reviewNote": "서타 매트리스를 쓰는 역 앞 200실 · 초등학생 이하 침대 함께 쓰기는 무료",
     "location": {
