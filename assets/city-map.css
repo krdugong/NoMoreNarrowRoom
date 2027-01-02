@@ -36,6 +36,12 @@
 .map-message p{margin:0}
 .map-message button{min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:8px;background:#fff}
 .map-again{position:absolute;left:50%;top:12px;z-index:8;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;background:#fff;box-shadow:0 1px 6px #0003;color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap;transform:translateX(-50%)}
+.map-tools{position:absolute;left:12px;top:12px;z-index:6;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.map-tools button,.map-places button{min-height:44px;padding:0 12px;border:1px solid #c9ced2;border-radius:8px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap}
+.map-tools button{border-color:var(--ink)}
+.map-note{max-width:210px;margin:0;padding:6px 10px;border-radius:8px;background:#fff;box-shadow:0 1px 3px #0003;color:var(--ink);font-size:13px;line-height:1.4;word-break:keep-all}
+.map-places{display:flex;flex:none;gap:8px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}
+.map-places button{flex:none;min-height:40px;border-radius:999px;font-weight:600}
 .map-pick{position:absolute;left:12px;right:12px;bottom:calc(34px + env(safe-area-inset-bottom));z-index:9}
 .map-pick .rail-card{width:auto;border-color:var(--ink);box-shadow:0 2px 12px #0003;cursor:auto}
 .map-pick .rail-card h3{padding-right:36px;white-space:normal}
@@ -46,6 +52,9 @@
 .mpin i{font-style:normal;color:var(--bath)}
 .mpin.wide{background:var(--accent);color:#fff}
 .mpin.wide i{color:#ffc3a8}
+.mpin em{display:none}
+.mpin.full{max-width:150px;border-radius:8px;line-height:1.3;text-align:center}
+.mpin.full em{display:block;width:max-content;max-width:132px;font-size:12px;font-style:normal;font-weight:600;white-space:normal;word-break:keep-all}
 .mpin.dot{width:12px;height:12px;padding:0;border-width:2px}
 .mpin.dot>*{display:none}
 .mpin.dot.wide{border-color:#fff;box-shadow:0 0 0 1px var(--accent)}
@@ -57,6 +66,7 @@
 .mstation.on{padding:3px 9px;background:#ffe27a;color:var(--ink);font-size:14px;font-weight:700}
 #cityMap .maplibregl-ctrl-attrib{font-size:11px;color:#565b60}
 #cityMap .maplibregl-ctrl-group button{width:40px;height:40px}
+#cityMap .maplibregl-ctrl-top-right{z-index:6}
 
 @media(max-width:900px){.with-map .nearbar{margin:0 -20px;padding-left:20px;padding-right:20px}}
 @media(max-width:640px){
