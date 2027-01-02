@@ -41,6 +41,13 @@
 .set-chips button[hidden]{display:none}
 .set-chips:has(#areaExtra:not([hidden])){flex-wrap:nowrap;gap:4px}.set-chips:has(#areaExtra:not([hidden])) button{padding:0;font-size:12px}
 .set-chips button.active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.set-name small{display:block;font-size:12px;font-weight:400;color:#5f6368}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.count{display:flex;align-items:center;min-height:40px;border:1px solid #d3d7db;border-radius:8px;background:#fff;font-size:13px}
+.count-name{flex:1;padding-left:9px;white-space:nowrap}
+.count output{min-width:14px;text-align:center;font-size:15px;font-weight:600}
+.count button{width:34px;height:40px;padding:0;border:0;background:none;color:var(--ink);font-size:19px;line-height:1}
+.count button:disabled{color:#b9bec3;cursor:default}
 
 .more{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:14px}
 .more summary{padding:12px 0;font-size:14px;font-weight:600}
@@ -97,7 +104,7 @@ body.sim-reel{background:#000;overflow:hidden}
 .reel-overlay{position:absolute;inset:0;pointer-events:none;z-index:3;color:#1c2429}.reel-overlay[hidden]{display:none}
 .reel-caption{position:absolute;top:7%;left:0;right:0;text-align:center}
 .reel-caption strong{display:block;font-size:17cqw;line-height:1;letter-spacing:-.04em;font-weight:800;text-shadow:0 2px 0 #fff,0 0 18px #fff}
-.reel-caption span{display:inline-block;margin-top:2.5cqw;font-size:4.6cqw;font-weight:700;background:#1c2429;color:#fff;padding:1.4cqw 3cqw;border-radius:999px}
+.reel-caption span{display:inline-block;margin-top:2.5cqw;font-size:4.6cqw;font-weight:700;background:#1c2429;color:#fff;padding:1.4cqw 4cqw;border-radius:5cqw;white-space:pre-line}
 .reel-stamp{position:absolute;top:50%;left:50%;opacity:0;transform:translate(-50%,-50%) rotate(-9deg) scale(2.4);font-size:9.5cqw;font-weight:900;letter-spacing:-.03em;padding:2cqw 4cqw;border:1.1cqw solid currentColor;border-radius:2cqw;background:#fffc;white-space:nowrap;color:#c62f2f}
 .reel-stamp.show{animation:stampIn .38s cubic-bezier(.2,1.5,.45,1) forwards}
 .reel-stamp.clear{color:#1f8a4c}.reel-stamp.side{color:#c77d12}.reel-stamp.blocked,.reel-stamp.out{color:#c62f2f}

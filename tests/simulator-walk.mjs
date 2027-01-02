@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {simulate,normalize,allowed,overlap,bodyOf,spawn,walkMove,dragCase,refitCases,caseFits} from '../assets/simulator-core.mjs';
+import {simulate,normalize,allowed,overlap,bodyOf,spawn,walkMove,dragCase,refitCases,caseFits,companions,toParams,crewText,extraBedsNeeded} from '../assets/simulator-core.mjs';
 
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const radius=p=>p.side?p.body.side:p.body.full;
@@ -77,3 +77,32 @@ for(const area of [12,15,24])for(const cases of [2,4])for(const opened of [true,
   assert.ok(overlap(block,{x:l.bedGoal[0],z:l.bedGoal[1],w:.01,d:.01})&&!overlap(moved,block));
 }
 console.log(`캐리어를 ${drags}번 끌어도 겹치지 않고, 펼침·접힘과 옆걸음·막힘 판정이 맞아요.`);
+
+let crews=0;
+{ // 어른·아이 조합: 고른 수만큼 나오고, 추가 침대가 무엇과도 겹치지 않고, 시작 자리에 갇히지 않는다
+  const hit=(a,b)=>overlap(a,b,-1e-9);
+  for(const area of [12,15,18,24,30])for(let people=1;people<=4;people++)for(let kids=0;kids<=Math.min(3,4-people);kids++)for(const cases of [0,2,4])for(const opened of [true,false])for(const build of ['standard','broad']){
+    const s=normalize({area,people,kids,cases,opened,build}),{l,p:p0}=start(s),name=`${area}㎡ ${crewText(s)} 캐리어 ${cases}개 ${build}`;crews++;
+    assert.deepEqual([s.people,s.kids],[people,kids]);
+    const mates=companions(s,l);
+    assert.equal(mates.filter(m=>m.kind==='adult').length+1,people,name+': 어른 수');assert.equal(mates.filter(m=>m.kind==='kid').length,kids,name+': 아이 수');
+    for(const m of mates)assert.ok([l.bed,...l.extraBeds].some(b=>m.x>b.x&&m.x<b.x+b.w&&m.z>b.z&&m.z<b.z+b.d),name+': 동행은 침대 위에 있다');
+    for(let i=0;i<mates.length;i++)for(let j=i+1;j<mates.length;j++)assert.ok(Math.hypot(mates[i].x-mates[j].x,mates[i].z-mates[j].z)>.4,name+': 동행끼리 겹치지 않는다');
+    const things=[l.bed,l.bath,...l.extraBeds,...l.bags];
+    for(let i=0;i<things.length;i++){const a=things[i];assert.ok(a.x>=0&&a.z>=0&&a.x+a.w<=l.W&&a.z+a.d<=l.D,name+': 방 안');for(let j=i+1;j<things.length;j++)assert.ok(!hit(a,things[j]),name+': 겹치지 않는다');}
+    assert.ok(l.extraBeds.length<=extraBedsNeeded(s));if(people+kids<=2)assert.equal(l.extraBeds.length,0);
+    if(area===12)assert.equal(l.extraBeds.length,0);if(area>=18)assert.equal(l.extraBeds.length,extraBedsNeeded(s),name+': 추가 침대');
+    if(!cases)assert.equal(l.kind,'clear',name+': 추가 침대만으로 길이 막히지 않는다');
+    assert.ok(allowed(p0.x,p0.z,p0.body.full,l));assert.equal(p0.body.full,bodyOf(s).full);
+    let p=p0,far=0;for(let i=0;i<120;i++){const a=Math.floor(rnd()*16)*Math.PI/8;for(let k=0;k<6;k++){p=step(p,a,.05,l);far=Math.max(far,Math.hypot(p.x-p0.x,p.z-p0.z));}}
+    assert.ok(far>.3,name+': 갇히지 않는다');
+    for(const c of refitCases(asPlaced(l),{...s,opened:!opened},l,p))if(!c.out)assert.ok(l.extraBeds.every(b=>!hit(c,b)),name+': 다시 놓아도 추가 침대와 겹치지 않는다');
+  }
+  const l=simulate(normalize({area:15,people:2,kids:1,cases:0})),b=l.extraBeds[0],body=bodyOf(normalize({}));
+  assert.equal(walkMove({x:b.x-body.full-.019,z:b.z+1,side:false,body},1,0,.05,l).hit.kind,'extra');
+  // 예전 주소의 숫자 하나는 어른 수, 새 주소는 그대로 되돌아온다
+  for(const n of [1,2,3,4])assert.deepEqual([normalize({people:String(n)}).people,normalize({people:String(n)}).kids],[n,0]);
+  for(const [people,kids] of [[2,1],[2,2],[1,3],[3,0]]){const s=normalize({people,kids});assert.deepEqual(normalize(Object.fromEntries(toParams(s))),s);assert.ok(!toParams(s).has('kids'));}
+  assert.equal(normalize({people:3,kids:3}).kids,1);assert.equal(normalize({people:'x'}).people,2);assert.equal(toParams(normalize({people:2,kids:1})).get('people'),'2-1');
+}
+console.log(`${crews}가지 인원·방 조합에서 어른과 아이 수가 맞고, 추가 침대가 겹치거나 길을 막지 않아요.`);

@@ -1,4 +1,4 @@
-import {presets,defaults,normalize,simulate,tripPlan,bodyOf,spawn,walkMove,dragCase,refitCases,allowed} from './simulator-core.mjs?v=20270102walk';
+import {presets,defaults,normalize,simulate,tripPlan,bodyOf,spawn,walkMove,dragCase,refitCases,allowed,companions,toParams,crewText} from './simulator-core.mjs?v=20270102crew';
 const $=id=>document.getElementById(id);
 let state=normalize(Object.fromEntries(new URLSearchParams(location.search))),model,group,walker,legs=[],arms=[],shoppingBags=[],trip=null,elapsed=0,route=[],routeLength=0,renderer,scene,camera,controls,THREE,mode='3d',imageURL=null;
 // placed: 캐리어가 지금 놓인 자리(사용자가 옮기면 바뀐다). player: 직접 걷는 사람. auto: 자동으로 보기.
@@ -17,6 +17,8 @@ function syncChips(){
   const extra=$('areaExtra'),known=[...document.querySelectorAll('[data-set=area]')].some(b=>b!==extra&&Number(b.dataset.value)===state.area);
   extra.hidden=known;if(!known){extra.dataset.value=state.area;extra.textContent=state.area+'㎡';}
   document.querySelectorAll('[data-set]').forEach(b=>{const on=b.dataset.value===String(state[b.dataset.set])&&!b.hidden;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
+  for(const key of ['people','kids'])$('count-'+key).textContent=state[key];
+  document.querySelectorAll('[data-step]').forEach(b=>{const key=b.dataset.step;b.disabled=b.dataset.by==='1'?state.people+state.kids>=4:state[key]<=(key==='people'?1:0);});
 }
 // 화면에 없는 값(키 등)은 주소로 받은 그대로 둔다.
 function read(){
@@ -32,7 +34,10 @@ function resultTitle(){
   if(model.kind==='blocked')return model.bags.length?'캐리어에 걸려요':'짐을 들고는 못 지나가요';
   return model.kind==='side'?'옆으로 돌면 지나가요':'지나갈 수 있어요';
 }
-function resultDetail(){
+// 추가 침대를 필요한 만큼 못 놓은 방이면 그 사실을 말해 준다.
+const bedNote=()=>{const n=model.extraBeds.length;return n>=model.extraNeeded?'':n?`이 크기에는 추가 침대가 ${n}개만 들어가요.`:'이 크기에는 추가 침대 자리가 없어요.';};
+const resultDetail=()=>[bedNote(),walkDetail()].filter(Boolean).join(' ');
+function walkDetail(){
   if(model.outside.length)return`캐리어 ${model.outside.length}개는 놓을 자리가 없어서 입구 밖에 뒀어요.`;
   if(!auto&&!reel&&goal===2)return moved?'캐리어를 옮긴 자리 그대로 걸어서 통과했어요.':'이 배치 그대로 걸어서 통과했어요.';
   if(model.kind==='clear')return'침대 옆에서 욕실 앞까지 이어지는 길이 있어요.';
@@ -43,12 +48,12 @@ function updateText(){
   const open=state.opened?'펼침':'접힘',bag=state.cases?`${isCustomCase()?'직접 입력한':state.size+'인치'} 캐리어 ${state.cases}개 ${open}`:'캐리어 없음';
   syncChips();
   $('sceneTitle').textContent=`${state.area}㎡ 방`;
-  $('resultLabel').textContent=[state.people===2?'둘이':'혼자',bag,state.shopping&&'쇼핑백',state.konbini&&'편의점 봉투'].filter(Boolean).join(' · ');
+  $('resultLabel').textContent=[crewText(state),model.extraBeds.length&&`추가 침대 ${model.extraBeds.length}개`,bag,state.shopping&&'쇼핑백',state.konbini&&'편의점 봉투'].filter(Boolean).join(' · ');
   $('resultTitle').textContent=resultTitle();$('resultDetail').textContent=resultDetail();
   document.querySelector('.sim-result').classList.toggle('blocked',resultTitle()!=='침대 옆, 욕실 앞 모두 지나갔어요'&&model.kind==='blocked');
   ['goalBed','goalBath'].forEach((id,i)=>{$(id).classList.toggle('done',goal>i);$(id).classList.toggle('now',goal===i);});
   $('shareStatus').textContent='';document.querySelectorAll('.share-actions input').forEach(el=>el.remove());
-  if(embedded)window.parent.postMessage({type:'nmnr:simulator',params:new URLSearchParams(state).toString()},location.origin);
+  if(embedded)window.parent.postMessage({type:'nmnr:simulator',params:toParams(state).toString()},location.origin);
 }
 function mat(color){return new THREE.MeshStandardMaterial({color,roughness:.78});}
 // 캔버스로 만드는 간단한 질감(카펫·벽지·야경·나무)과 얼굴 사진. dispose()에서 지우지 않도록 keepTex에 모아둔다.
@@ -61,21 +66,22 @@ function loadFace(key,file){if(!THREE)return;if(!file){faces[key]=null;build();r
 $('faceMe').addEventListener('change',e=>loadFace('me',e.target.files[0]));$('faceMate').addEventListener('change',e=>loadFace('mate',e.target.files[0]));
 function box(w,h,d,x,y,z,color,parent=group){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
 function label(text,x,y,z,{h=.28,bg='#ffffffeb',ink='#39454c',parent=group}={}){const c=document.createElement('canvas'),ctx=c.getContext('2d'),font='600 72px sans-serif';ctx.font=font;c.width=Math.ceil(ctx.measureText(text).width)+64;c.height=128;ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,128);ctx.font=font;ctx.fillStyle=ink;ctx.textAlign='center';ctx.fillText(text,c.width/2,90);const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,depthTest:false,toneMapped:false}));sprite.position.set(x,y,z);sprite.scale.set(h*c.width/128,h,1);parent.add(sprite);return sprite;}
-const SKIN={light:'#f2d9c4',medium:'#e3b995',tan:'#c48e62',deep:'#8d5a3b'},HAIRC={black:'#1d1a18',brown:'#4a3326',blond:'#c9a25d',gray:'#9a9a9a'},TOPS={navy:'#3c6b7c',white:'#f2f2ee',black:'#2a2d31',beige:'#d9c8a8',pink:'#e8a2b4',green:'#5f8a6a'},BOTTOMS={jeans:'#4b5e7a',black:'#2b2f35',beige:'#cdbb9b',gray:'#777b82'};
+const SKIN={light:'#f2d9c4',medium:'#e3b995',tan:'#c48e62',deep:'#8d5a3b'},HAIRC={black:'#1d1a18',brown:'#4a3326',blond:'#c9a25d',gray:'#9a9a9a'},TOPS={navy:'#3c6b7c',white:'#f2f2ee',black:'#2a2d31',beige:'#d9c8a8',pink:'#e8a2b4',green:'#5f8a6a',yellow:'#e6b84a'},BOTTOMS={jeans:'#4b5e7a',black:'#2b2f35',beige:'#cdbb9b',gray:'#777b82'};
 const MATES={'long-pink':{hair:'long',hairColor:'brown',top:'pink',bottom:'beige'},'short-white':{hair:'short',hairColor:'black',top:'white',bottom:'jeans'},'cap-black':{hair:'cap',hairColor:'black',top:'black',bottom:'black'},'bob-beige':{hair:'bob',hairColor:'brown',top:'beige',bottom:'gray'}};
+const KIDS=[{height:1.15,hair:'short',hairColor:'black',top:'yellow',bottom:'jeans'},{height:1.06,hair:'bob',hairColor:'brown',top:'green',bottom:'beige'},{height:1.2,hair:'long',hairColor:'black',top:'pink',bottom:'gray'}];
 // 사람 모델: 피부·머리·옷을 고를 수 있고, 사진이 없으면 눈·입이 있는 기본 얼굴을 그린다. 팔은 어깨, 다리는 엉덩이를 축으로 돌아간다(넘어지는 연출에서 사용).
-function person(height,width,look,seated=false,shopping=false,konbini=false,face=null){const g=new THREE.Group();const skin=mat(SKIN[look.skin]||SKIN.light),shirt=mat(TOPS[look.top]||TOPS.navy),pants=mat(BOTTOMS[look.bottom]||BOTTOMS.jeans),hairM=mat(HAIRC[look.hairColor]||HAIRC.black);
+function person(height,width,look,seated=false,shopping=false,konbini=false,face=null,headScale=1){const g=new THREE.Group(),H=new THREE.Group();H.scale.setScalar(headScale);H.position.y=height*.83*(1-headScale);g.add(H);const skin=mat(SKIN[look.skin]||SKIN.light),shirt=mat(TOPS[look.top]||TOPS.navy),pants=mat(BOTTOMS[look.bottom]||BOTTOMS.jeans),hairM=mat(HAIRC[look.hairColor]||HAIRC.black);
  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(width*.35,height*.24,4,12),shirt);torso.position.y=height*.62;torso.scale.z=.65;g.add(torso);
  const neck=new THREE.Mesh(new THREE.CylinderGeometry(height*.03,height*.035,height*.06,10),skin);neck.position.y=height*.80;g.add(neck);
- const head=new THREE.Mesh(new THREE.SphereGeometry(height*.085,18,14),skin);head.position.y=height*.91;g.add(head);
- for(const s of [-1,1]){const ear=new THREE.Mesh(new THREE.SphereGeometry(height*.018,8,6),skin);ear.position.set(s*height*.083,height*.905,0);g.add(ear);}
- if(face){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:face,transparent:true}));sp.position.set(0,height*.915,0);sp.scale.set(height*.24,height*.24,1);sp.renderOrder=2;g.add(sp);}
- else{for(const s of [-1,1]){const eye=new THREE.Mesh(new THREE.SphereGeometry(height*.009,8,6),mat('#1b1b1b'));eye.position.set(s*height*.03,height*.925,height*.078);g.add(eye);}const mouth=new THREE.Mesh(new THREE.TorusGeometry(height*.018,height*.004,6,12,Math.PI),mat('#b8655a'));mouth.position.set(0,height*.89,height*.08);mouth.rotation.z=Math.PI;g.add(mouth);}
+ const head=new THREE.Mesh(new THREE.SphereGeometry(height*.085,18,14),skin);head.position.y=height*.91;H.add(head);
+ for(const s of [-1,1]){const ear=new THREE.Mesh(new THREE.SphereGeometry(height*.018,8,6),skin);ear.position.set(s*height*.083,height*.905,0);H.add(ear);}
+ if(face){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:face,transparent:true}));sp.position.set(0,height*.915,0);sp.scale.set(height*.24,height*.24,1);sp.renderOrder=2;H.add(sp);}
+ else{for(const s of [-1,1]){const eye=new THREE.Mesh(new THREE.SphereGeometry(height*.009,8,6),mat('#1b1b1b'));eye.position.set(s*height*.03,height*.925,height*.078);H.add(eye);}const mouth=new THREE.Mesh(new THREE.TorusGeometry(height*.018,height*.004,6,12,Math.PI),mat('#b8655a'));mouth.position.set(0,height*.89,height*.08);mouth.rotation.z=Math.PI;H.add(mouth);}
  const hy=height*.915,hs=look.hair||'short';
- if(['short','long','bob'].includes(hs)){const cap=new THREE.Mesh(new THREE.SphereGeometry(height*.09,18,14,0,Math.PI*2,0,Math.PI*(hs==='short'?.5:.6)),hairM);cap.position.set(0,hy,-height*.008);g.add(cap);}
- if(hs==='bob'){const side=new THREE.Mesh(new THREE.CylinderGeometry(height*.093,height*.088,height*.1,18,1,true,Math.PI*.22,Math.PI*1.56),hairM);side.material=hairM.clone();side.material.side=THREE.DoubleSide;side.position.set(0,hy-height*.045,-height*.008);g.add(side);}
- if(hs==='long'){const back=new THREE.Mesh(new THREE.BoxGeometry(height*.15,height*.24,height*.05),hairM);back.position.set(0,hy-height*.13,-height*.075);g.add(back);for(const s of [-1,1]){const strand=new THREE.Mesh(new THREE.BoxGeometry(height*.035,height*.2,height*.07),hairM);strand.position.set(s*height*.085,hy-height*.1,-height*.01);g.add(strand);}}
- if(hs==='cap'){const capM=mat('#c23b3b');const crown=new THREE.Mesh(new THREE.SphereGeometry(height*.093,18,14,0,Math.PI*2,0,Math.PI*.5),capM);crown.position.set(0,hy+height*.004,0);g.add(crown);const brim=new THREE.Mesh(new THREE.BoxGeometry(height*.1,height*.01,height*.085),capM);brim.position.set(0,hy+height*.012,height*.11);g.add(brim);}
+ if(['short','long','bob'].includes(hs)){const cap=new THREE.Mesh(new THREE.SphereGeometry(height*.09,18,14,0,Math.PI*2,0,Math.PI*(hs==='short'?.5:.6)),hairM);cap.position.set(0,hy,-height*.008);H.add(cap);}
+ if(hs==='bob'){const side=new THREE.Mesh(new THREE.CylinderGeometry(height*.093,height*.088,height*.1,18,1,true,Math.PI*.22,Math.PI*1.56),hairM);side.material=hairM.clone();side.material.side=THREE.DoubleSide;side.position.set(0,hy-height*.045,-height*.008);H.add(side);}
+ if(hs==='long'){const back=new THREE.Mesh(new THREE.BoxGeometry(height*.15,height*.24,height*.05),hairM);back.position.set(0,hy-height*.13,-height*.075);H.add(back);for(const s of [-1,1]){const strand=new THREE.Mesh(new THREE.BoxGeometry(height*.035,height*.2,height*.07),hairM);strand.position.set(s*height*.085,hy-height*.1,-height*.01);H.add(strand);}}
+ if(hs==='cap'){const capM=mat('#c23b3b');const crown=new THREE.Mesh(new THREE.SphereGeometry(height*.093,18,14,0,Math.PI*2,0,Math.PI*.5),capM);crown.position.set(0,hy+height*.004,0);H.add(crown);const brim=new THREE.Mesh(new THREE.BoxGeometry(height*.1,height*.01,height*.085),capM);brim.position.set(0,hy+height*.012,height*.11);H.add(brim);}
  const limbs=[],armMeshes=[],bags=[];
  for(const sign of [-1,1]){const leg=new THREE.Group();leg.position.set(sign*width*.2,height*.42,0);const m=new THREE.Mesh(new THREE.CapsuleGeometry(width*.13,height*.30,3,8),pants);m.position.y=-height*.18;leg.add(m);const shoe=new THREE.Mesh(new THREE.BoxGeometry(width*.22,.08,.26),mat('#34414a'));shoe.position.set(0,-height*.36,.06);leg.add(shoe);g.add(leg);limbs.push(leg);
   const arm=new THREE.Group();arm.position.set(sign*width*.4,height*.74,0);const upper=new THREE.Mesh(new THREE.CapsuleGeometry(width*.11,height*.09,3,8),shirt);upper.position.y=-height*.07;arm.add(upper);const fore=new THREE.Mesh(new THREE.CapsuleGeometry(width*.09,height*.1,3,8),skin);fore.position.y=-height*.19;arm.add(fore);const hand=new THREE.Mesh(new THREE.SphereGeometry(width*.1,8,6),skin);hand.position.y=-height*.27;arm.add(hand);arm.rotation.z=sign*.12;g.add(arm);armMeshes.push(arm);
@@ -83,6 +89,21 @@ function person(height,width,look,seated=false,shopping=false,konbini=false,face
   if(konbini){const kb=konbiniBag(sign,width,height,shopping);g.add(kb);kb.userData.home=kb.position.clone();kb.userData.sign=sign;bags.push(kb);}}
  if(seated){for(const leg of limbs)leg.rotation.x=-Math.PI/2;g.scale.setScalar(.88);}group.add(g);return{g,limbs,arms:armMeshes,bags};}
 // 캐리어 하나를 묶음(Group)으로 만들어 끌 때 통째로 움직인다. 보이지 않는 상자는 손가락으로 잡기 쉽게 넉넉히 둔 영역이다.
+// 동행은 침대 위에 앉는다. 첫 번째 어른만 고른 차림과 얼굴 사진을 쓰고, 나머지는 서로 다르게 입힌다.
+function seatCompanions(){
+  const others=Object.keys(MATES).filter(k=>k!==state.mate);
+  for(const c of companions(state,model)){
+    const kid=c.kind==='kid',look=kid?KIDS[c.nth]:MATES[c.nth?others[c.nth-1]:state.mate],height=kid?look.height:1.65;
+    const {g}=person(height,kid?.32:.46,{skin:state.skin,...look},true,false,false,!kid&&!c.nth?faces.mate:null,kid?1.35:1);
+    g.position.set(c.x,(c.extra?.43:.55)-height*.42*.88,c.z);g.rotation.y=c.turn;
+  }
+}
+function extraBed(b){
+  const flat=b.w>b.d,cx=b.x+b.w/2,cz=b.z+b.d/2,foot=flat?box(1.1,.03,b.d,b.x+b.w-.55,.405,cz,'#c9b98f'):box(b.w,.03,1.1,cx,.405,b.z+.55,'#c9b98f');
+  const pillow=flat?box(.3,.09,.52,b.x+.22,.43,cz,'#f2f2ef'):box(.52,.09,.3,cx,.43,b.z+b.d-.22,'#f2f2ef');
+  label('추가 침대',flat?b.x+b.w-.5:cx,.72,flat?cz:b.z+.45,{h:.28});
+  return[box(b.w,.2,b.d,cx,.14,cz,'#a39c92'),box(b.w,.15,b.d,cx,.315,cz,'#fffefe'),foot,pillow];
+}
 function caseModel(a,index){
   const g=new THREE.Group(),cw=state.caseW/100,ch=state.caseH/100,cd=state.caseD/100,color=a.out?'#bb8a74':index%2?'#6b8b99':'#c48c67';
   g.position.set(a.x+a.w/2,0,a.z+a.d/2);group.add(g);
@@ -108,14 +129,14 @@ function build(resetCamera=false){model=simulate(state,placed);trip=tripPlan(mod
  const lamp=new THREE.PointLight('#ffd9a8',5,9,2);lamp.position.set(W/2,2.0,D/2);group.add(lamp);parts={left:wallLeft,back:wallBack};parts.bath=[box(bath.w,.06,bath.d,bath.w/2,.02,bath.d/2,'#dce5e8'),box(.08,1.0,.25,bath.w,.5,.125,'#d0d9dd'),box(.08,1.0,.50,bath.w,.5,1.30,'#d0d9dd'),box(bath.w,1.0,.08,bath.w/2,.5,bath.d,'#d0d9dd')];box(.62,.30,1.06,.56,.18,.71,'#f7f9fa');label('욕실',.6,1.12,.7);parts.bed=[box(bed.w,.28,bed.d,bed.x+bed.w/2,.17,bed.z+bed.d/2,'#8c857c'),box(bed.w,.18,bed.d,bed.x+bed.w/2,.4,bed.z+bed.d/2,'#fffefe'),box(bed.w,.035,1.15,bed.x+bed.w/2,.505,bed.z+.65,'#b3c1c6')];
  // 벽에 닿으면 그쪽 바닥 가장자리에 띠를 켠다(앞쪽 두 벽은 안이 보이도록 그리지 않으므로).
  const edge=(w,d,x,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,.05,d),new THREE.MeshBasicMaterial({color:'#d9481c'}));o.position.set(x,.04,z);o.visible=false;group.add(o);return o;};parts.edges={left:edge(.07,D,.035,D/2),right:edge(.07,D,W-.035,D/2),front:edge(W,.07,W/2,.035),back:edge(W,.07,W/2,D-.035)};
- for(const dx of [.36,1.13])box(.54,.10,.32,bed.x+dx,.52,bed.z+bed.d-.32,'#f2f2ef');parts.areaLabel=label(`${state.area}㎡ · 욕실 포함`,W/2,.2,-.38);caseGroups=placed.map(caseModel);const actor=person(state.height/100,model.width,state,false,state.shopping,state.konbini,faces.me);walker=actor.g;walker.position.set(player.x,0,player.z);walker.rotation.y=heading;legs=actor.limbs;arms=actor.arms;shoppingBags=actor.bags;walker.rotation.order='YXZ';if(state.people===2){const companion=person(1.65,.46,{skin:state.skin,...MATES[state.mate]},true,false,false,faces.mate);companion.g.position.set(.5,-.06,D-.5);companion.g.rotation.y=Math.PI;}
+ for(const dx of [.36,1.13])box(.54,.10,.32,bed.x+dx,.52,bed.z+bed.d-.32,'#f2f2ef');parts.areaLabel=label(`${state.area}㎡ · 욕실 포함`,W/2,.2,-.38);caseGroups=placed.map(caseModel);const actor=person(state.height/100,model.width,state,false,state.shopping,state.konbini,faces.me);walker=actor.g;walker.position.set(player.x,0,player.z);walker.rotation.y=heading;legs=actor.limbs;arms=actor.arms;shoppingBags=actor.bags;walker.rotation.order='YXZ';parts.extra=model.extraBeds.map(extraBed);seatCompanions();
  route=model.path.map(p=>new THREE.Vector3(p[0],.022,p[1]));routeLength=0;for(let i=1;i<route.length;i++)routeLength+=route[i].distanceTo(route[i-1]);if(route.length>1){const geometry=new THREE.BufferGeometry().setFromPoints(route);routeLine=new THREE.Line(geometry,new THREE.LineBasicMaterial({color:model.kind==='blocked'?'#a46b51':'#528592',transparent:true,opacity:.75}));routeLine.visible=auto||reel;group.add(routeLine);}else routeLine=null;
  placeMarker();if(auto||reel)elapsed=0;reelPhase='walk';if(resetCamera)setCamera();}
 let routeLine=null,glowing=null,heading=0;
 
 // ---- 릴스 모드: 세로 화면에서 방 크기를 차례로 바꿔가며 자동 재생한다. 결과가 나오는 순간 도장을 찍고, 넘어지면 화면을 흔든다. ----
 let reel=false,reelSizes=[12,15,18,24],reelIndex=0,reelPhase='walk',shakeUntil=0;
-function reelCaption(){const parts=[state.people===2?'둘이':'혼자'];if(state.cases)parts.push(`${state.size}인치 ${state.cases}개${state.opened?' 펼침':''}`);if(state.shopping)parts.push('돈키 쇼핑백');if(state.konbini)parts.push('편의점 봉투');$('reelArea').textContent=`${state.area}㎡`;$('reelSub').textContent=parts.join(' · ');$('reelDots').innerHTML=reelSizes.map((s,i)=>`<span class="${i===reelIndex?'on':''}">${s}㎡</span>`).join('');}
+function reelCaption(){const crew=[crewText(state)],parts=[];if(model.extraBeds.length<model.extraNeeded)crew.push(model.extraBeds.length?`추가 침대 ${model.extraBeds.length}개만`:'추가 침대 자리 없음');if(state.cases)parts.push(`${state.size}인치 ${state.cases}개${state.opened?' 펼침':''}`);if(state.shopping)parts.push('돈키 쇼핑백');if(state.konbini)parts.push('편의점 봉투');$('reelArea').textContent=`${state.area}㎡`;const one=[...crew,...parts].join(' · ');$('reelSub').textContent=one.length>24&&parts.length?crew.join(' · ')+'\n'+parts.join(' · '):one;$('reelDots').innerHTML=reelSizes.map((s,i)=>`<span class="${i===reelIndex?'on':''}">${s}㎡</span>`).join('');}
 function reelStamp(show){const el=$('reelStamp');if(!show){el.className='reel-stamp';el.textContent='';return;}const k=model.outside.length?'out':model.kind;el.textContent={clear:'통과!',side:'옆으로 겨우 통과',blocked:'캐리어에 걸림!',out:'짐이 안 들어감'}[k];el.className=`reel-stamp show ${k}`;}
 let areaBeforeReel=null;
 function setReel(on){if(on===reel)return;reel=on;document.body.classList.toggle('sim-reel',on);$('reelOverlay').hidden=!on;$('reelMode').setAttribute('aria-pressed',String(on));releaseInput();if(on){mode='3d';syncView();areaBeforeReel=state.area;reelIndex=0;state.area=reelSizes[0];if(controls){controls.autoRotate=true;controls.autoRotateSpeed=.5;}}else{state.area=areaBeforeReel;if(controls)controls.autoRotate=false;reelStamp(false);if(scene)scene.position.set(0,0,0);}fill();resize(true);restart(true);if(on)reelCaption();}
@@ -169,14 +190,14 @@ function walkTick(delta,now){
   shoppingBags.forEach(b=>{b.position.copy(b.userData.home);b.rotation.set(0,0,0);});
   if(marker){marker.userData.pin.position.y=.98+Math.sin(now/260)*.05;}
 }
-const objectOf=hit=>hit.kind==='case'?caseGroups[placed.findIndex(c=>c.x===hit.box.x&&c.z===hit.box.z&&!c.out)]:hit.kind==='wall'?parts.edges[hit.wall]:parts[hit.kind];
+const objectOf=hit=>hit.kind==='case'?caseGroups[placed.findIndex(c=>c.x===hit.box.x&&c.z===hit.box.z&&!c.out)]:hit.kind==='wall'?parts.edges[hit.wall]:hit.kind==='extra'?parts.extra[model.extraBeds.indexOf(hit.box)]:parts[hit.kind];
 // 걸린 물건을 붉게 물들인다.
 function glow(target){
   if(glowing===target)return;
   const paint=(t,on)=>{if(!t)return;if(Object.values(parts.edges).includes(t)){t.visible=on;return;}for(const o of Array.isArray(t)?t:[t])o.traverse(m=>{if(m.material?.emissive){m.material.emissive.set(on?'#d9481c':'#000000');m.material.emissiveIntensity=on?.55:1;}});};
   paint(glowing,false);paint(target,true);glowing=target;
 }
-const STUCK={case:'캐리어에 걸렸어요. 끌어서 옮겨 보세요.',bed:'침대에 막혔어요.',bath:'욕실 벽에 막혔어요.',wall:'벽에 막혔어요.'};
+const STUCK={case:'캐리어에 걸렸어요. 끌어서 옮겨 보세요.',bed:'침대에 막혔어요.',extra:'추가 침대에 막혔어요.',bath:'욕실 벽에 막혔어요.',wall:'벽에 막혔어요.'};
 function showStuck(hit,now){glow(objectOf(hit));glowUntil=now+1100;say(STUCK[hit.kind],1500,'stuck');}
 let sayTimer=0;
 function say(text,ms,kind=''){const el=$('toast');clearTimeout(sayTimer);if(el.textContent!==text)el.textContent=text;el.className='toast show '+kind;if(ms)sayTimer=setTimeout(()=>{el.className='toast '+kind;el.textContent='';},ms);}
@@ -241,7 +262,7 @@ function dragMove(e){
   const at=rayAt(e).ray.intersectPlane(drag.plane,new THREE.Vector3());if(!at)return;
   const c=dragCase(placed[drag.index],at.x+drag.dx,at.z+drag.dz,model,inside(drag.index),player);
   placed[drag.index]=c;caseGroups[drag.index].position.set(c.x+c.w/2,.05,c.z+c.d/2);
-  model.bags=inside(-1);model.obstacles=[model.bed,model.bath,...model.bags];
+  model.bags=inside(-1);model.obstacles=[...model.furniture,...model.bags];
 }
 function dragEnd(e){
   touching.delete(e.pointerId);if(!drag||e.pointerId!==drag.id)return;
@@ -251,13 +272,21 @@ function dragEnd(e){
 }
 function resize(force=false){if(!renderer)return;const el=$('viewer'),key=el.clientWidth+'x'+el.clientHeight;if(!el.clientWidth||(key===resize.key&&force!==true))return;resize.key=key;renderer.setSize(el.clientWidth,el.clientHeight);camera.aspect=el.clientWidth/el.clientHeight;camera.updateProjectionMatrix();if(controls&&model)setCamera();}
 const syncView=()=>{$('view3d').setAttribute('aria-pressed',String(mode==='3d'));$('viewTop').setAttribute('aria-pressed',String(mode==='top'));};
+// 인원이 바뀌어 추가 침대가 달라지면 입구에서 다시 시작하고, 옮겨 둔 캐리어는 되도록 그 자리에 둔다.
+function recrew(){
+  const l=simulate(state);
+  if(JSON.stringify(l.extraBeds)===JSON.stringify(model.extraBeds))build();
+  else{goal=0;elapsed=0;player=spawn(l,bodyOf(state));if(moved)placed=refitCases(placed,state,l,player);else placed=casesOf(l);build();}
+  const note=bedNote();if(note)say(note,2600);
+}
 // 무엇이 바뀌었는지에 따라: 방·개수·캐리어 크기는 처음부터, 펼침은 짐만 다시 놓기, 꾸미기는 모습만 바꾸기.
-function apply(key){say('',1);if(['area','cases','size'].includes(key))restart(key==='area');else if(key==='opened'||NUMBERS.includes(key))refit();else build();}
+function apply(key){say('',1);if(['area','cases','size'].includes(key))restart(key==='area');else if(key==='people'||key==='kids')recrew();else if(key==='opened'||NUMBERS.includes(key))refit();else build();}
 document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{
   const key=b.dataset.set,next={...state,[key]:b.dataset.value};
   if(key==='size')[next.caseH,next.caseW,next.caseD]=presets[b.dataset.value];
   state=normalize(next);fill();apply(key);
 }));
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.step;state=normalize({...state,[key]:state[key]+Number(b.dataset.by)});fill();apply(key);}));
 $('settings').addEventListener('input',e=>{if(e.target.type==='number'){read();apply(e.target.id==='roomArea'?'area':e.target.id);}});
 $('settings').addEventListener('change',e=>{if(e.target.type==='file')return;if(e.target.type==='number'){fill();return;}read();fill();apply(e.target.id);});
 $('resetSim').addEventListener('click',()=>{state={...defaults};fill();restart(true);});
@@ -265,9 +294,9 @@ $('replay').addEventListener('click',()=>{heading=0;restart(true);say('',1);});
 $('autoWalk').addEventListener('click',()=>setAuto(!auto));
 for(const[id,v]of[['view3d','3d'],['viewTop','top']])$(id).addEventListener('click',()=>{mode=v;syncView();if(controls)setCamera();});
 fill();restart();
-function shareURL(){read();const u=new URL(location.href);u.search=new URLSearchParams(Object.entries(state).map(([k,v])=>[k,String(v)])).toString();u.hash='';return u;}
+function shareURL(){read();const u=new URL(location.href);u.search=toParams(state).toString();u.hash='';return u;}
 $('shareLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareURL().href);$('shareStatus').textContent='같은 조건으로 열리는 링크를 복사했어요.';}catch{document.querySelectorAll('.share-actions input').forEach(el=>el.remove());const input=document.createElement('input');input.value=shareURL().href;input.setAttribute('aria-label','공유 링크');input.style.width='100%';document.querySelector('.share-actions').append(input);input.select();$('shareStatus').textContent='표시된 링크를 복사해 주세요.';}});
-$('saveImage').addEventListener('click',()=>{read();if(!renderer){$('shareStatus').textContent='3D 화면이 준비되면 저장할 수 있어요.';return;}renderer.render(scene,camera);const c=document.createElement('canvas');c.width=1200;c.height=1060;const ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#202124';ctx.font='bold 38px sans-serif';ctx.fillText('객실 공간 시뮬레이션',40,65);ctx.font='24px sans-serif';const caseLabel=isCustomCase()?`${state.caseH}×${state.caseW}×${state.caseD}cm`:state.size+'인치';ctx.fillText(`${state.area}㎡ / ${state.height!==defaults.height?state.height+'cm / ':''}${state.people}명 / ${caseLabel} ${state.cases}개 ${state.opened?'펼침':'접힘'}${state.shopping?' / 쇼핑백':''}${state.konbini?' / 편의점 봉투':''}`,40,112);const source=renderer.domElement;const scale=Math.min(1120/source.width,690/source.height),w=source.width*scale,h=source.height*scale;ctx.drawImage(source,(1200-w)/2,150,w,h);ctx.fillStyle='#315e70';ctx.font='bold 31px sans-serif';ctx.fillText(resultTitle(),40,900);ctx.fillStyle='#686b70';ctx.font='20px sans-serif';ctx.fillText('실제 호텔 도면이 아니라 면적에 맞춘 예시 배치예요',40,950);ctx.font='bold 23px sans-serif';ctx.fillText('NoMoreNarrowRoom',40,1010);c.toBlob(blob=>{if(!blob)return;if(imageURL)URL.revokeObjectURL(imageURL);imageURL=URL.createObjectURL(blob);$('sharingImage').src=imageURL;$('downloadImage').href=imageURL;$('downloadImage').download=`nmnr-${state.area}sqm.png`;$('imagePreview').showModal();$('shareStatus').textContent='공유 이미지를 만들었어요.';},'image/png');});
+$('saveImage').addEventListener('click',()=>{read();if(!renderer){$('shareStatus').textContent='3D 화면이 준비되면 저장할 수 있어요.';return;}renderer.render(scene,camera);const c=document.createElement('canvas');c.width=1200;c.height=1060;const ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#202124';ctx.font='bold 38px sans-serif';ctx.fillText('객실 공간 시뮬레이션',40,65);ctx.font='24px sans-serif';const caseLabel=isCustomCase()?`${state.caseH}×${state.caseW}×${state.caseD}cm`:state.size+'인치';ctx.fillText(`${state.area}㎡ / ${state.height!==defaults.height?state.height+'cm / ':''}${crewText(state)} / ${caseLabel} ${state.cases}개 ${state.opened?'펼침':'접힘'}${state.shopping?' / 쇼핑백':''}${state.konbini?' / 편의점 봉투':''}`,40,112);const source=renderer.domElement;const scale=Math.min(1120/source.width,690/source.height),w=source.width*scale,h=source.height*scale;ctx.drawImage(source,(1200-w)/2,150,w,h);ctx.fillStyle='#315e70';ctx.font='bold 31px sans-serif';ctx.fillText([resultTitle(),bedNote().slice(0,-1)].filter(Boolean).join(' · '),40,900);ctx.fillStyle='#686b70';ctx.font='20px sans-serif';ctx.fillText('실제 호텔 도면이 아니라 면적에 맞춘 예시 배치예요',40,950);ctx.font='bold 23px sans-serif';ctx.fillText('NoMoreNarrowRoom',40,1010);c.toBlob(blob=>{if(!blob)return;if(imageURL)URL.revokeObjectURL(imageURL);imageURL=URL.createObjectURL(blob);$('sharingImage').src=imageURL;$('downloadImage').href=imageURL;$('downloadImage').download=`nmnr-${state.area}sqm.png`;$('imagePreview').showModal();$('shareStatus').textContent='공유 이미지를 만들었어요.';},'image/png');});
 $('closePreview').addEventListener('click',()=>$('imagePreview').close());$('downloadImage').addEventListener('click',()=>{$('shareStatus').textContent='이미지 다운로드를 시작했어요.';});
 try{THREE=await import('three');const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');scene=new THREE.Scene();scene.background=new THREE.Color('#eef1f3');renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;$('viewer').append(renderer.domElement);renderer.domElement.setAttribute('aria-label','사람과 캐리어가 배치된 3D 객실');camera=new THREE.PerspectiveCamera(36,1,.1,100);controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=4;controls.maxDistance=18;controls.maxPolarAngle=Math.PI/2.03;const ambient=new THREE.HemisphereLight('#ffffff','#a5a3a0',1.7);scene.add(ambient);const light=new THREE.DirectionalLight('#fff6ea',2.6);light.position.set(3,9,-3);light.castShadow=true;light.shadow.mapSize.set(1024,1024);Object.assign(light.shadow.camera,{left:-8,right:8,top:8,bottom:-8});light.shadow.bias=-.001;scene.add(light);resize();new ResizeObserver(()=>resize()).observe($('viewer'));build(true);$('loadMessage').hidden=true;$('viewer').classList.add('ready');
   // 부모(#viewer)에서 먼저 받아, 캐리어를 잡은 손가락은 시점 조작(OrbitControls)으로 넘기지 않는다.
